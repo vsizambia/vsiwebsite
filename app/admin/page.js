@@ -42,7 +42,8 @@ const groups=[
 
 const metricCards=[
   {title:"Approved volunteers",path:"volunteers",key:"approved",tone:"blue"},
-  {title:"Pending applications",path:"volunteers",key:"pending",tone:"amber"},
+  {title:"Pending review (verified)",path:"volunteers",key:"pending",tone:"amber"},
+  {title:"Awaiting email verification",path:"volunteers",key:"awaitingEmailVerification",tone:"amber"},
   {title:"People reached",path:"impact",key:"people",tone:"green"},
   {title:"Activities recorded",path:"impact",key:"activities",tone:"violet"},
   {title:"Verified volunteer hours",path:"volunteers",key:"verifiedHours",tone:"blue",hours:true},
