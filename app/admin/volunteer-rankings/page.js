@@ -49,7 +49,7 @@ export default function VolunteerRankings(){
   const all=applications.map(a=>{
    const t=totals.get(String(a.id))||{service:0,pd:0};
    const service=Number(t.service.toFixed(2)),pd=Number(t.pd.toFixed(2));
-   return {name:a.full_name||"Unnamed volunteer",service,pd,total:Number((service+pd).toFixed(2))};
+   return {id:a.id,volunteerId:a.volunteer_id||"",name:a.full_name||"Unnamed volunteer",service,pd,total:Number((service+pd).toFixed(2))};
   }).filter(x=>(x.service+x.pd)>0);
   const sortKey=metric==="service"?"service":metric==="pd"?"pd":"total";
   all.sort((a,b)=>b[sortKey]-a[sortKey]||a.name.localeCompare(b.name));
@@ -69,7 +69,7 @@ export default function VolunteerRankings(){
   return {service:Number(sums.service.toFixed(2)),pd:Number(sums.pd.toFixed(2)),total:Number(sums.total.toFixed(2))};
  },[activities,from,to]);
  function exportCsv(){
-  const lines=[["Rank","Volunteer","Service hours","Professional development hours","Combined hours"],...rows.map((r,i)=>[i+1,r.name,r.service.toFixed(2),r.pd.toFixed(2),r.total.toFixed(2)])];
+  const lines=[["Rank","Volunteer ID","Volunteer","Service hours","Professional development hours","Combined hours"],...rows.map((r,i)=>[i+1,r.volunteerId,r.name,r.service.toFixed(2),r.pd.toFixed(2),r.total.toFixed(2)])];
   const csv=lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
   const blob=new Blob(["\\uFEFF",csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="VSI-volunteer-rankings.csv";a.click();URL.revokeObjectURL(url);
  }
@@ -97,7 +97,7 @@ export default function VolunteerRankings(){
    </section>
    <section style={{background:"#fff",border:"1px solid #e1e8ef",borderRadius:18,overflow:"hidden"}}>
     <div style={{padding:18,borderBottom:"1px solid #e8edf2",display:"flex",justifyContent:"space-between",gap:10,flexWrap:"wrap"}}><div><h2 style={{margin:0,color:NAVY,fontSize:18}}>Leaderboard</h2><p style={{margin:"5px 0 0",fontSize:12,color:"#718397"}}>Sorted by {metric==="pd"?"professional-development":metric==="service"?"service":"combined"} hours, highest first.</p></div><span style={{fontSize:11,color:"#718397",alignSelf:"center"}}>{loading?"Refreshing…":"Verified activity records"}</span></div>
-    <div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",minWidth:650,fontSize:13}}><thead><tr style={{background:"#f7f9fb",color:"#718397",textAlign:"left"}}>{["RANK","VOLUNTEER","SERVICE HOURS","PROFESSIONAL DEVELOPMENT","TOTAL"].map(x=><th key={x} style={{padding:"13px 16px",fontSize:10,letterSpacing:".08em"}}>{x}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={r.name} style={{borderTop:"1px solid #edf1f5"}}><td style={{padding:"14px 16px",fontWeight:850,color:NAVY}}>{i+1}</td><td style={{padding:"14px 16px",fontWeight:750}}>{r.name}</td><td style={{padding:"14px 16px",fontVariantNumeric:"tabular-nums"}}>{fmt(r.service)}</td><td style={{padding:"14px 16px",fontVariantNumeric:"tabular-nums"}}>{fmt(r.pd)}</td><td style={{padding:"14px 16px",fontWeight:850,color:NAVY,fontVariantNumeric:"tabular-nums"}}>{fmt(r.total)}</td></tr>)}{!rows.length&&<tr><td colSpan={5} style={{padding:30,textAlign:"center",color:"#718397"}}>{loading?"Loading rankings…":"No verified volunteer hours match these filters."}</td></tr>}</tbody></table></div>
+    <div style={{overflowX:"auto"}}><table style={{width:"100%",borderCollapse:"collapse",minWidth:650,fontSize:13}}><thead><tr style={{background:"#f7f9fb",color:"#718397",textAlign:"left"}}>{["RANK","VSI ID","VOLUNTEER","SERVICE HOURS","PROFESSIONAL DEVELOPMENT","TOTAL","PROFILE"].map(x=><th key={x} style={{padding:"13px 16px",fontSize:10,letterSpacing:".08em"}}>{x}</th>)}</tr></thead><tbody>{rows.map((r,i)=><tr key={r.name} style={{borderTop:"1px solid #edf1f5"}}><td style={{padding:"14px 16px",fontWeight:850,color:NAVY}}>{i+1}</td><td style={{padding:"14px 16px",fontWeight:750,color:"#52677b"}}>{r.volunteerId||"—"}</td><td style={{padding:"14px 16px",fontWeight:750}}>{r.name}</td><td style={{padding:"14px 16px",fontVariantNumeric:"tabular-nums"}}>{fmt(r.service)}</td><td style={{padding:"14px 16px",fontVariantNumeric:"tabular-nums"}}>{fmt(r.pd)}</td><td style={{padding:"14px 16px",fontWeight:850,color:NAVY,fontVariantNumeric:"tabular-nums"}}>{fmt(r.total)}</td><td style={{padding:"14px 16px"}}><Link href={`/admin/volunteers/profile/${encodeURIComponent(r.id)}`} style={{display:"inline-block",padding:"7px 11px",borderRadius:8,background:"#edf4ff",color:NAVY,textDecoration:"none",fontWeight:800,whiteSpace:"nowrap"}}>View volunteer</Link></td></tr>)}{!rows.length&&<tr><td colSpan={7} style={{padding:30,textAlign:"center",color:"#718397"}}>{loading?"Loading rankings…":"No verified volunteer hours match these filters."}</td></tr>}</tbody></table></div>
    </section>
    <p style={{fontSize:11,lineHeight:1.6,color:"#7b8b99",marginTop:16}}>Service hours are verified non-FAHR activity entries. Professional-development hours are verified FAHR-coded activity entries. Date filters apply to the activity register. Only approved, email-verified volunteers are included. Confirm that each FAHR entry qualifies as a completed VSI certification course before formal publication.</p>
   </div>
