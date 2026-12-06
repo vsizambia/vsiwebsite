@@ -19,6 +19,7 @@ const groups=[
   ]},
   {label:"PEOPLE",items:[
     ["Volunteers","/admin/volunteers"],
+    ["Volunteer Rankings","/admin/volunteer-rankings"],
     ["Volunteer Portal","/volunteer/portal"],
     ["Recruitment","/admin/recruitment"],
     ["Safeguarding Accounts","/admin/safeguarding-accounts"],
