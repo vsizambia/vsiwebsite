@@ -51,11 +51,23 @@ export default function VolunteerRankings(){
    const service=Number(t.service.toFixed(2)),pd=Number(t.pd.toFixed(2));
    return {name:a.full_name||"Unnamed volunteer",service,pd,total:Number((service+pd).toFixed(2))};
   }).filter(x=>(x.service+x.pd)>0);
-  all.sort((a,b)=>b[metric]-a[metric]||a.name.localeCompare(b.name));
+  const sortKey=metric==="service"?"service":metric==="pd"?"pd":"total";
+  all.sort((a,b)=>b[sortKey]-a[sortKey]||a.name.localeCompare(b.name));
   const searched=all.filter(x=>x.name.toLowerCase().includes(query.trim().toLowerCase()));
   return limit==="all"?searched:searched.slice(0,Number(limit));
  },[applications,activities,from,to,metric,limit,query]);
- const totals=useMemo(()=>rows.reduce((t,r)=>({service:t.service+r.service,pd:t.pd+r.pd,total:t.total+r.total}),{service:0,pd:0,total:0}),[rows]);
+ const totals=useMemo(()=>{
+  const sums={service:0,pd:0,total:0};
+  for(const a of activities){
+   if(!(a.verified===true||a.verified===1||a.verified==="true"))continue;
+   const date=String(a.activity_date||"").slice(0,10);
+   if(from&&date<from)continue;if(to&&date>to)continue;
+   const code=String(a.activity_code||"").trim().toUpperCase();
+   if(code.startsWith("FAHR"))sums.pd+=Number(a.hours||0);else sums.service+=Number(a.hours||0);
+  }
+  sums.total=sums.service+sums.pd;
+  return {service:Number(sums.service.toFixed(2)),pd:Number(sums.pd.toFixed(2)),total:Number(sums.total.toFixed(2))};
+ },[activities,from,to]);
  function exportCsv(){
   const lines=[["Rank","Volunteer","Service hours","Professional development hours","Combined hours"],...rows.map((r,i)=>[i+1,r.name,r.service.toFixed(2),r.pd.toFixed(2),r.total.toFixed(2)])];
   const csv=lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
