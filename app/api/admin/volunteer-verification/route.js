@@ -57,3 +57,27 @@ export async function POST(request){
  }catch(error){console.error("VSI verification resend request failed:",error);return NextResponse.json({error:"Unable to resend the verification email."},{status:500});}
  finally{client?.release();}
 }
+
+
+export async function DELETE(request){
+ if(!isAdminAuthenticated(request))return unauthorized();
+ let client;
+ try{
+  const body=await request.json();
+  const applicationId=Number(body.applicationId);
+  if(!Number.isSafeInteger(applicationId)||applicationId<1)return NextResponse.json({error:"A valid application ID is required."},{status:400});
+  await ensureVolunteerTable();
+  client=await pool.connect();
+  await client.query("BEGIN");
+  const found=await client.query("SELECT id,full_name,email,email_verified_at FROM public.volunteer_applications WHERE id=$1 FOR UPDATE",[applicationId]);
+  if(!found.rowCount){await client.query("ROLLBACK");return NextResponse.json({error:"Application not found. Refresh the list."},{status:404});}
+  if(found.rows[0].email_verified_at){await client.query("ROLLBACK");return NextResponse.json({error:"This applicant has already verified their email. Verified applications cannot be deleted from this queue."},{status:409});}
+  await client.query("DELETE FROM public.volunteer_applications WHERE id=$1 AND email_verified_at IS NULL",[applicationId]);
+  await client.query("COMMIT");
+  return NextResponse.json({ok:true,message:"Unverified application deleted."});
+ }catch(error){
+  if(client)await client.query("ROLLBACK").catch(()=>{});
+  console.error("VSI unverified application deletion failed:",error);
+  return NextResponse.json({error:"Unable to delete this unverified application."},{status:500});
+ }finally{client?.release();}
+}
