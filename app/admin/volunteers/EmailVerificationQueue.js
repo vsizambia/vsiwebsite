@@ -29,7 +29,7 @@ export default function EmailVerificationQueue(){
      <div style={{fontSize:"10px",color:"#829ab1",marginTop:"5px"}}>Applied: {dateLabel(item.created_at)} · {item.link_status}</div>
      <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:"8px",marginTop:"9px"}}>
       <span style={{fontSize:"10px",color:item.link_status==="Link active"?"#17633b":"#8a6200",fontWeight:800}}> {item.link_status==="Link active"?"Active link":"Needs a new link"}</span>
-      <button type="button" disabled={busyId===item.id} onClick={()=>resend(item)} style={{border:"1px solid #c5d9e9",background:"#f4f8fb",color:"#0b4678",borderRadius:"8px",padding:"8px 10px",fontSize:"11px",fontWeight:850,cursor:busyId===item.id?"wait":"pointer",opacity:busyId===item.id?.6:1}}>{busyId===item.id?"Sending…":"Resend verification"}</button>
+      <button type="button" disabled={busyId===item.id} onClick={()=>resend(item)} style={{border:"1px solid #c5d9e9",background:"#f4f8fb",color:"#0b4678",borderRadius:"8px",padding:"8px 10px",fontSize:"11px",fontWeight:850,cursor:busyId===item.id?"wait":"pointer",opacity:busyId===item.id ? .6 : 1}}>{busyId===item.id?"Sending…":"Resend verification"}</button>
      </div>
     </article>)}
     <button type="button" onClick={refresh} disabled={loading} style={{marginTop:"12px",border:"1px solid #d5dde5",background:"#fff",color:"#52606d",borderRadius:"8px",padding:"8px 12px",fontSize:"11px",fontWeight:800,cursor:"pointer"}}>Refresh list</button>
