@@ -1,6 +1,7 @@
 import "./admin-brand.css";
 import "./activity-register.css";
 import "./profile-sections.css";
+import EmailVerificationQueue from "./EmailVerificationQueue";
 
 export const metadata = {
   title: "Volunteer Management | Admin",
@@ -18,5 +19,5 @@ const stickyHeaderCss = `
 `;
 
 export default function VolunteerAdminLayout({ children }) {
-  return <div className="vsi-admin-root"><style dangerouslySetInnerHTML={{__html:stickyHeaderCss}} />{children}</div>;
+  return <div className="vsi-admin-root"><style dangerouslySetInnerHTML={{__html:stickyHeaderCss}} />{children}<EmailVerificationQueue /></div>;
 }
