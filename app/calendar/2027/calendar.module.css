@@ -52,8 +52,7 @@
 .printButton:hover{background:#f3f7fa;border-color:#8faec7}
 @page{size:A4 landscape;margin:12mm}
 @media print{
-  :global(body){background:#fff!important;color:#172b3a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  :global(header),:global(footer),.outlookToolbar,.sidebar,.detailsBackdrop{display:none!important}
+  .outlookToolbar,.sidebar,.detailsBackdrop{display:none!important}
   .page{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
   .hero{padding:0 0 10px!important;margin:0 0 10px!important;background:#fff!important;border-bottom:1px solid #aebdca!important}
   .hero h1{font-size:20pt!important;color:#172b3a!important;margin:0!important}
