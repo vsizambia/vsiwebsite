@@ -7,9 +7,8 @@ import styles from "./calendar.module.css";
 const monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
 function weekOf(value){const d=new Date(keyDate(value)+"T00:00:00"),start=new Date(2027,0,1);return Math.max(0,Math.min(52,Math.floor((d-start)/604800000)))}
 const weekdays=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-const activityPalette=["#2563EB","#D9480F","#16845B","#9333EA","#C0265B","#0E7490","#A16207","#4F46E5","#65A30D","#BE123C","#0369A1","#7C3AED","#0F766E","#B45309","#DB2777","#475569","#15803D","#7E22CE","#C2410C","#1D4ED8","#0D9488","#A21CAF","#854D0E","#4338CA","#4D7C0F","#9F1239"];
-function buildActivityColours(events){const codes=[...new Set(events.map(e=>e.activity_code).filter(Boolean))].sort();return Object.fromEntries(codes.map((code,i)=>[code,activityPalette[i%activityPalette.length]]))}
-
+function activityColour(code){let hash=0;for(const ch of String(code||""))hash=(hash*31+ch.charCodeAt(0))>>>0;const hue=hash%360;return "hsl("+hue+" 72% 42%)"}
+function buildActivityColours(items){return Object.fromEntries([...new Set(items.map(a=>a.activity_code).filter(Boolean))].map(code=>[code,activityColour(code)]))}
 function keyDate(value){return value?String(value).slice(0,10):""}
 function niceDate(value){return value?new Date(keyDate(value)+"T00:00:00").toLocaleDateString("en-ZM",{day:"numeric",month:"long",year:"numeric"}):"Date to be confirmed"}
 function eventSpan(e,scale){if(scale==="week"){const start=weekOf(e.start_date),end=weekOf(e.end_date||e.start_date);return {start,end}}const start=new Date(keyDate(e.start_date)+"T00:00:00"),end=new Date(keyDate(e.end_date||e.start_date)+"T00:00:00");return {start:start.getMonth(),end:end.getMonth()};}
