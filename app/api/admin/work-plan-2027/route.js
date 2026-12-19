@@ -25,6 +25,9 @@ function eventValues(body){
     constituency:clean(body.constituency),ward:clean(body.ward),
     deliveryMethod:clean(body.deliveryMethod),responsibleTeam:clean(body.responsibleTeam),
     targetParticipants:body.targetParticipants===""||body.targetParticipants==null?null:Number(body.targetParticipants),
+    targetFemaleChildren:body.targetFemaleChildren===""||body.targetFemaleChildren==null?0:Number(body.targetFemaleChildren),targetMaleChildren:body.targetMaleChildren===""||body.targetMaleChildren==null?0:Number(body.targetMaleChildren),
+    targetFemaleYouth:body.targetFemaleYouth===""||body.targetFemaleYouth==null?0:Number(body.targetFemaleYouth),targetMaleYouth:body.targetMaleYouth===""||body.targetMaleYouth==null?0:Number(body.targetMaleYouth),
+    targetFemaleAdults:body.targetFemaleAdults===""||body.targetFemaleAdults==null?0:Number(body.targetFemaleAdults),targetMaleAdults:body.targetMaleAdults===""||body.targetMaleAdults==null?0:Number(body.targetMaleAdults),
     partnerNames:list(body.partnerNames),
     implementationStatus:status,
     publicVisible:Boolean(body.publicVisible),
@@ -39,6 +42,11 @@ function validate(v){
   if(!v.activityCode||!v.eventTitle)return "Select a 2027 catalogue activity and enter an event title.";
   if(!statuses.has(v.implementationStatus))return "Select a valid implementation status.";
   if(v.targetParticipants!==null&&(!Number.isInteger(v.targetParticipants)||v.targetParticipants<0))return "Participant target must be a whole number of zero or more.";
+  const disaggregated=[v.targetFemaleChildren,v.targetMaleChildren,v.targetFemaleYouth,v.targetMaleYouth,v.targetFemaleAdults,v.targetMaleAdults];
+  if(disaggregated.some(n=>!Number.isInteger(n)||n<0))return "Each age- and sex-disaggregated participant target must be a whole number of zero or more.";
+  const participantTotal=disaggregated.reduce((sum,n)=>sum+n,0);
+  if(v.targetParticipants!==null&&v.targetParticipants!==participantTotal)return "The total participant target must equal the sum of the six age- and sex-disaggregated targets.";
+  v.targetParticipants=participantTotal;
   if(v.startDate&&v.endDate&&v.endDate<v.startDate)return "The end date cannot be earlier than the start date.";
   if(v.publicApproved&&(!v.publicVisible||!v.startDate||!v.publicTitle||!v.publicSummary))return "To approve public publication, enable public visibility and provide a start date, public title and public summary.";
   return null;
@@ -46,14 +54,14 @@ function validate(v){
 const columns=[
   "activity_code","event_title","internal_notes","needs_assessment","resource_assessment",
   "start_date","end_date","start_time","end_time","venue","province","district","constituency","ward",
-  "delivery_method","responsible_team","target_participants","partner_names","implementation_status",
+  "delivery_method","responsible_team","target_participants","target_female_children","target_male_children","target_female_youth","target_male_youth","target_female_adults","target_male_adults","partner_names","implementation_status",
   "public_visible","public_approved","public_title","public_summary","public_description","public_venue",
   "public_location","public_delivery_method","public_partner_names","public_contact"
 ];
 function params(v){return [
   v.activityCode,v.eventTitle,v.internalNotes,v.needsAssessment,v.resourceAssessment,v.startDate,v.endDate,
   v.startTime,v.endTime,v.venue,v.province,v.district,v.constituency,v.ward,v.deliveryMethod,v.responsibleTeam,
-  v.targetParticipants,v.partnerNames,v.implementationStatus,v.publicVisible,v.publicApproved,v.publicTitle,
+  v.targetParticipants,v.targetFemaleChildren,v.targetMaleChildren,v.targetFemaleYouth,v.targetMaleYouth,v.targetFemaleAdults,v.targetMaleAdults,v.partnerNames,v.implementationStatus,v.publicVisible,v.publicApproved,v.publicTitle,
   v.publicSummary,v.publicDescription,v.publicVenue,v.publicLocation,v.publicDeliveryMethod,v.publicPartnerNames,v.publicContact
 ];}
 
