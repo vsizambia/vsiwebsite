@@ -44,7 +44,7 @@ export default function WorkPlan2027(){
  const gridStyle={gridTemplateColumns:`260px repeat(${unitCount},minmax(${scale==="month"?"55px":"24px"},1fr))`};
  function eventSpan(e){
   const startDate=e.start_date?String(e.start_date).slice(0,10):"";
-  if(!/^202[7]-\\d{2}-\\d{2}$/.test(startDate))return null;
+  if(!/^202[7]-\d{2}-\d{2}$/.test(startDate))return null;
   const endDate=e.end_date?String(e.end_date).slice(0,10):startDate;
   const startParts=startDate.split("-").map(Number);
   const endParts=endDate.split("-").map(Number);
