@@ -78,3 +78,5 @@
   .card span,.card p{font-size:7pt!important}
   .empty{padding:18px!important}
 }
+
+.activityLegend{display:grid;gap:8px;margin:0 0 14px}.activityLegendItem{display:grid;grid-template-columns:10px minmax(0,1fr);gap:7px;align-items:start;color:#52616f;font-size:10px;line-height:1.35}.activityLegendItem i{width:10px;height:10px;border-radius:3px;margin-top:2px}.activityLegendItem strong{color:#334e68;font-weight:850}@media(max-width:850px){.activityLegend{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}}
