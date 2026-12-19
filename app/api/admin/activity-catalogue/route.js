@@ -37,7 +37,7 @@ export async function GET(request){
     await seedCatalogue();
     const qs=new URL(request.url).searchParams;
     const active=qs.get("active");
-    const year=Number(qs.get("year")||2026);
+    const year=2026;
     if(!Number.isInteger(year)||year<2026||year>2100)return NextResponse.json({error:"Invalid catalogue year."},{status:400});
     const params=[year];let where="WHERE catalogue_year=$1";
     if(active!==null){params.push(active!=="false");where+=" AND active=$2";}
@@ -50,7 +50,7 @@ export async function POST(request){
   if(!isAdminAuthenticated(request))return unauthorized();
   try{
     await seedCatalogue();
-    const b=await request.json();const year=Number(b.catalogueYear||2026);const directorate=clean(b.directorate),programme=clean(b.programme),project=clean(b.project),activityCode=clean(b.activityCode),activity=clean(b.activity),sdgs=clean(b.sdgs),au=clean(b.auAgenda2063);
+    const b=await request.json();const year=2026;const directorate=clean(b.directorate),programme=clean(b.programme),project=clean(b.project),activityCode=clean(b.activityCode),activity=clean(b.activity),sdgs=clean(b.sdgs),au=clean(b.auAgenda2063);
     if(!Number.isInteger(year)||year<2026||year>2100)return NextResponse.json({error:"Invalid catalogue year."},{status:400});
     if(!directorate||!activityCode||!activity)return NextResponse.json({error:"Directorate, activity code and activity are required."},{status:400});
     const r=await pool.query(`INSERT INTO vsi_master_activity_catalogue (catalogue_year,directorate,programme,project,activity_code,activity,sdgs,au_agenda_2063) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,[year,directorate,programme,project,activityCode,activity,sdgs,au]);
@@ -61,7 +61,7 @@ export async function POST(request){
 export async function PUT(request){
   if(!isAdminAuthenticated(request))return unauthorized();
   try{
-    const b=await request.json();const id=Number(b.id);const year=Number(b.catalogueYear||2026);const directorate=clean(b.directorate),programme=clean(b.programme),project=clean(b.project),activityCode=clean(b.activityCode),activity=clean(b.activity),sdgs=clean(b.sdgs),au=clean(b.auAgenda2063);
+    const b=await request.json();const id=Number(b.id);const year=2026;const directorate=clean(b.directorate),programme=clean(b.programme),project=clean(b.project),activityCode=clean(b.activityCode),activity=clean(b.activity),sdgs=clean(b.sdgs),au=clean(b.auAgenda2063);
     if(!Number.isInteger(year)||year<2026||year>2100)return NextResponse.json({error:"Invalid catalogue year."},{status:400});
     if(!id||!directorate||!activityCode||!activity)return NextResponse.json({error:"ID, directorate, activity code and activity are required."},{status:400});
     const r=await pool.query(`UPDATE vsi_master_activity_catalogue SET catalogue_year=$1,directorate=$2,programme=$3,project=$4,activity_code=$5,activity=$6,sdgs=$7,au_agenda_2063=$8,updated_at=NOW() WHERE id=$9 RETURNING *`,[year,directorate,programme,project,activityCode,activity,sdgs,au,id]);
