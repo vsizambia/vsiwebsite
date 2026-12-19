@@ -8,7 +8,8 @@ const monthNames=["January","February","March","April","May","June","July","Augu
 function weekOf(value){const d=new Date(keyDate(value)+"T00:00:00"),start=new Date(2027,0,1);return Math.max(0,Math.min(52,Math.floor((d-start)/604800000)))}
 const weekdays=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 function dateParts(value){const d=new Date(keyDate(value)+"T00:00:00");return {day:d.getDate(),month:d.toLocaleDateString("en",{month:"short"}).toUpperCase(),weekday:d.toLocaleDateString("en",{weekday:"long"}),full:d.toLocaleDateString("en-ZM",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}}
-function totalTarget(e){return ["target_female_children","target_male_children","target_female_youth","target_male_youth","target_female_adults","target_male_adults"].reduce((n,k)=>n+Number(e[k]||0),0)}\nfunction childTarget(e){return Number(e.target_female_children||0)+Number(e.target_male_children||0)}
+function totalTarget(e){return ["target_female_children","target_male_children","target_female_youth","target_male_youth","target_female_adults","target_male_adults"].reduce((n,k)=>n+Number(e[k]||0),0)}
+function childTarget(e){return Number(e.target_female_children||0)+Number(e.target_male_children||0)}
 function LineIcon({name,size=16}){const common={width:size,height:size,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:"1.8",strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":true};const paths={calendar:<><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></>,pin:<><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,users:<><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></>,share:<><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></>,layers:<><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></>};return <svg {...common}>{paths[name]}</svg>}
 function activityColour(code){let hash=0;for(const ch of String(code||""))hash=(hash*31+ch.charCodeAt(0))>>>0;const hue=hash%360;return "hsl("+hue+" 82% 34%)"}
 function buildActivityColours(items){return Object.fromEntries([...new Set(items.map(a=>a.activity_code).filter(Boolean))].map(code=>[code,activityColour(code)]))}
@@ -19,7 +20,9 @@ function eventSpan(e,scale){if(scale==="week"){const start=weekOf(e.start_date),
 
 function EventListCard({event:e,colour,onDetails}){
  const date=e.start_date?dateParts(e.start_date):null;
- const target=totalTarget(e);\n const children=childTarget(e);\n const targetLabel=children>0?children.toLocaleString()+" children":target.toLocaleString()+" participants";
+ const target=totalTarget(e);
+ const children=childTarget(e);
+ const targetLabel=children>0?children.toLocaleString()+" children":target.toLocaleString()+" participants";
  const location=e.public_venue||e.public_location||"Location to be confirmed";
  const time=e.start_time?new Date("2027-01-01T"+String(e.start_time).slice(0,8)).toLocaleTimeString("en-ZM",{hour:"2-digit",minute:"2-digit"}):"Time to be confirmed";
  const addToCalendar=()=>{const stamp=v=>v?String(v).replaceAll("-",""):"20270101";const dt=stamp(e.start_date)+"T"+(e.start_time?String(e.start_time).replaceAll(":","").slice(0,6):"090000");const end=stamp(e.end_date||e.start_date)+"T"+(e.end_time?String(e.end_time).replaceAll(":","").slice(0,6):"100000");const esc=v=>String(v||"").replaceAll("\\","\\\\").replaceAll(",","\\,").replaceAll(";","\\;").replaceAll("\n","\\n");const content=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VSI Zambia//2027 Activity Calendar//EN","BEGIN:VEVENT","UID:vsi-2027-"+e.id+"@vsizambia.org","DTSTART:"+dt,"DTEND:"+end,"SUMMARY:"+esc(e.public_title),"LOCATION:"+esc(location),"DESCRIPTION:"+esc(e.public_summary),"END:VEVENT","END:VCALENDAR"].join("\r\n");const url=URL.createObjectURL(new Blob([content],{type:"text/calendar;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="vsi-activity-"+e.id+".ics";a.click();URL.revokeObjectURL(url)};
