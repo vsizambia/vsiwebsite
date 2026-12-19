@@ -8,7 +8,7 @@ import styles from "./work-plan.module.css";
 import {ECZ_2026_LOCATION_HIERARCHY} from "../../data/ecz-2026-location-hierarchy";
 
 const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-function activityColour(code){let hash=0;for(const ch of String(code||""))hash=(hash*31+ch.charCodeAt(0))>>>0;const hue=hash%360;return "hsl("+hue+" 72% 42%)"}
+function activityColour(code){let hash=0;for(const ch of String(code||""))hash=(hash*31+ch.charCodeAt(0))>>>0;const hue=hash%360;return "hsl("+hue+" 82% 34%)"}
 function buildActivityColours(items){return Object.fromEntries([...new Set(items.map(a=>a.activity_code).filter(Boolean))].map(code=>[code,activityColour(code)]))}
 const emptyEvent={activityCode:"",eventTitle:"",internalNotes:"",needsAssessment:"",resourceAssessment:"",startDate:"",endDate:"",startTime:"",endTime:"",venue:"",province:"",district:"",constituency:"",ward:"",deliveryMethod:"",responsibleTeam:"",targetParticipants:"",targetFemaleChildren:"",targetMaleChildren:"",targetFemaleYouth:"",targetMaleYouth:"",targetFemaleAdults:"",targetMaleAdults:"",partnerNames:"",implementationStatus:"planned",publicVisible:false,publicApproved:false,publicTitle:"",publicSummary:"",publicDescription:"",publicVenue:"",publicLocation:"",publicDeliveryMethod:"",publicPartnerNames:"",publicContact:""};
 const statusLabel={planned:"Planned",approved:"Approved",in_progress:"In progress",completed:"Completed",delayed:"Delayed",cancelled:"Cancelled"};
@@ -98,7 +98,7 @@ export default function WorkPlan2027(){
        <div className={styles.timelineRow} style={gridStyle}><div className={styles.timelineName}><strong>{g.directorate}</strong><br/>{g.programmeCode} · {g.programme}</div>{units.map((u,i)=><div className={styles.timelineCell} key={i}/>)}</div>
        {g.activities.map(a=><div key={a.activity_code}>
         <div className={styles.timelineRow} style={gridStyle}><div className={styles.timelineName}><code>{a.activity_code}</code><br/>{a.activity}</div>{units.map((u,i)=>{const q="Q"+(quarterFor(i,scale)+1);return <div key={i} className={styles.timelineCell+(a.quarterly_focus?.[q]?" "+styles.plannedCell:"")}/>})}</div>
-        {events.filter(e=>e.activity_code===a.activity_code&&!e.archived_at).map(e=>{const pos=eventSpan(e);return <div className={styles.timelineRow} style={gridStyle} key={"event-"+e.id}><div className={styles.timelineName}>↳ {e.event_title}</div>{units.map((u,i)=><div className={styles.timelineCell} key={i}/>)}{pos&&<div className={styles.eventBar} style={{gridColumn:(pos.start+2)+" / span "+pos.span,background:activityColours[a.activity_code]||"#2873ae",color:"#fff"}}>{e.event_title}</div>}</div>})}
+        {events.filter(e=>e.activity_code===a.activity_code&&!e.archived_at).map(e=>{const pos=eventSpan(e);return <div className={styles.timelineRow} style={gridStyle} key={"event-"+e.id}><div className={styles.timelineName}>↳ {e.event_title}</div>{units.map((u,i)=><div className={styles.timelineCell} key={i}/>)}{pos&&<div className={styles.eventBar} style={{gridColumn:(pos.start+2)+" / span "+pos.span,backgroundColor:activityColours[a.activity_code]||"#1769aa",border:"1px solid rgba(0,0,0,.12)",color:"#fff"}}>{e.event_title}</div>}</div>})}
        </div>)}
       </div>)}
      </div></div>
