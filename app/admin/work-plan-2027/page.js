@@ -8,9 +8,8 @@ import styles from "./work-plan.module.css";
 import {ECZ_2026_LOCATION_HIERARCHY} from "../../data/ecz-2026-location-hierarchy";
 
 const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const activityPalette=["#2563EB","#D9480F","#16845B","#9333EA","#C0265B","#0E7490","#A16207","#4F46E5","#65A30D","#BE123C","#0369A1","#7C3AED","#0F766E","#B45309","#DB2777","#475569","#15803D","#7E22CE","#C2410C","#1D4ED8","#0D9488","#A21CAF","#854D0E","#4338CA","#4D7C0F","#9F1239"];
-function buildActivityColours(items){const codes=[...new Set(items.map(a=>a.activity_code).filter(Boolean))].sort();return Object.fromEntries(codes.map((code,i)=>[code,activityPalette[i%activityPalette.length]]))}
-
+function activityColour(code){let hash=0;for(const ch of String(code||""))hash=(hash*31+ch.charCodeAt(0))>>>0;const hue=hash%360;return "hsl("+hue+" 72% 42%)"}
+function buildActivityColours(items){return Object.fromEntries([...new Set(items.map(a=>a.activity_code).filter(Boolean))].map(code=>[code,activityColour(code)]))}
 const emptyEvent={activityCode:"",eventTitle:"",internalNotes:"",needsAssessment:"",resourceAssessment:"",startDate:"",endDate:"",startTime:"",endTime:"",venue:"",province:"",district:"",constituency:"",ward:"",deliveryMethod:"",responsibleTeam:"",targetParticipants:"",targetFemaleChildren:"",targetMaleChildren:"",targetFemaleYouth:"",targetMaleYouth:"",targetFemaleAdults:"",targetMaleAdults:"",partnerNames:"",implementationStatus:"planned",publicVisible:false,publicApproved:false,publicTitle:"",publicSummary:"",publicDescription:"",publicVenue:"",publicLocation:"",publicDeliveryMethod:"",publicPartnerNames:"",publicContact:""};
 const statusLabel={planned:"Planned",approved:"Approved",in_progress:"In progress",completed:"Completed",delayed:"Delayed",cancelled:"Cancelled"};
 function dateLabel(value){return value?new Date(value+"T00:00:00").toLocaleDateString("en-ZM",{day:"2-digit",month:"short",year:"numeric"}):"Not scheduled";}
