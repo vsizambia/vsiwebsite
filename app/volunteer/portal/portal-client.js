@@ -41,6 +41,8 @@ export default function VolunteerPortalClient() {
   const [volunteer,setVolunteer] = useState(null);
   const [statement,setStatement] = useState(null);
   const [profileDetails,setProfileDetails] = useState(null);
+  const [managedVolunteers,setManagedVolunteers] = useState([]);
+  const [managedVolunteersLoading,setManagedVolunteersLoading] = useState(false);
   const [tab,setTab] = useState("overview");
   const sectionContentRef = useRef(null);
 
@@ -49,6 +51,15 @@ export default function VolunteerPortalClient() {
     if (!response.ok) { setPhase("login"); return; }
     const data = await response.json();
     setVolunteer(data.volunteer);
+    if (data.volunteer?.volunteer_id === "VSIV042") {
+      setManagedVolunteersLoading(true);
+      try {
+        const managedResponse = await fetch("/api/volunteer-portal/managed-volunteers",{cache:"no-store"});
+        const managedData = managedResponse.ok ? await managedResponse.json() : { volunteers: [] };
+        setManagedVolunteers(Array.isArray(managedData.volunteers) ? managedData.volunteers : []);
+      } catch { setManagedVolunteers([]); }
+      finally { setManagedVolunteersLoading(false); }
+    } else { setManagedVolunteers([]); setManagedVolunteersLoading(false); }
     const detailResponse = await fetch("/api/volunteer-portal/profile-details",{cache:"no-store"});
     setProfileDetails(detailResponse.ok ? await detailResponse.json() : null);
     const statementResponse = await fetch("/api/volunteer-portal/statement",{cache:"no-store"});
@@ -117,7 +128,7 @@ export default function VolunteerPortalClient() {
   async function signOut() {
     setBusy(true);
     try { await fetch("/api/volunteer-portal/logout",{method:"POST"}); }
-    finally { setVolunteer(null); setStatement(null); setProfileDetails(null); setChallengeId(""); setCode(""); setPhase("login"); setMessage("You have signed out."); setBusy(false); }
+    finally { setVolunteer(null); setStatement(null); setProfileDetails(null); setManagedVolunteers([]); setChallengeId(""); setCode(""); setPhase("login"); setMessage("You have signed out."); setBusy(false); }
   }
 
   const assigned = useMemo(() => [
@@ -231,7 +242,8 @@ export default function VolunteerPortalClient() {
         </section>
         {message && <p className={styles.notice} role="status">{message}</p>}
         {tab==="overview" ? (
-          <section className={`${styles.metrics} ${styles.overviewMetrics}`} aria-label="Volunteer summary">
+          <>
+<section className={`${styles.metrics} ${styles.overviewMetrics}`} aria-label="Volunteer summary">
             <article className={styles.overviewServiceMetric}>
               <span>TOTAL VERIFIED SERVICE HOURS</span>
               <strong>{Number(profileDetails?.hours?.total||0).toFixed(2)}</strong>
@@ -257,6 +269,16 @@ export default function VolunteerPortalClient() {
               </div> : <small>Contribution statement unavailable.</small>}
             </article>
           </section>
+          {volunteer?.volunteer_id === "VSIV042" && (
+            <section className={styles.panel + " " + styles.managedVolunteersPanel} aria-label="Volunteers managed by Lisa Mutema">
+              <div className={styles.panelHeading}>
+                <div><div className={styles.eyebrow}>VOLUNTEER COORDINATION</div><h2>Volunteers I Manage</h2><p className={styles.muted}>A read-only list of volunteers assigned to your coordination.</p></div>
+                <span className={styles.managedCount}>{managedVolunteers.length}</span>
+              </div>
+              {managedVolunteersLoading ? <p className={styles.muted}>Loading assigned volunteers…</p> : managedVolunteers.length ? <ul className={styles.managedVolunteerList}>{managedVolunteers.map((person,index)=><li key={person.name + "-" + index}>{person.name}</li>)}</ul> : <p className={styles.muted}>No volunteers are currently assigned to you.</p>}
+            </section>
+          )}
+          </>
         ) : tab==="finance" ? (
           <section ref={sectionContentRef} className={`${styles.panel} ${styles.sectionContent}`}>
             <div className={styles.statementHeading}><div><div className={styles.eyebrow}>CONTRIBUTION STATEMENT · READ ONLY</div><h2>Membership contributions</h2><p>Expected contributions start in the month your application was submitted and run through the current calendar month.</p></div><button className={styles.refresh} onClick={()=>{setPhase("loading");loadPortal().then(()=>setTab("finance")).catch(()=>setPhase("portal"));}}>Refresh statement</button></div>
