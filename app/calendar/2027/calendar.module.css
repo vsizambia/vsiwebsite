@@ -39,3 +39,11 @@
 .event:hover{background:#d5e7f5}
 @media(max-width:850px){.calendarShell{grid-template-columns:1fr}.sidebar{display:none}.outlookToolbar{align-items:flex-start}.toolbarRight{width:100%;justify-content:flex-start}.search{flex:1;width:auto}.calendarShell{min-height:0}.day{min-height:96px}}
 @media(max-width:560px){.page{padding:18px 9px 40px}.outlookToolbar{padding:9px}.currentPeriod{font-size:15px}.tabs{width:100%;overflow-x:auto;flex-wrap:nowrap}.tab{white-space:nowrap}.monthCanvasHead{padding:13px 10px}.calendarGrid{min-width:650px}.monthCanvas{overflow-x:auto}.day{min-height:90px}.weekday{padding-left:7px}.search{min-width:140px}}
+
+/* Compact page heading to keep the calendar itself as the focus */
+.page{max-width:1500px;padding-top:22px}
+.hero{background:#fff;color:#263746;border:0;border-radius:0;padding:10px 4px 15px;box-shadow:none}
+.hero h1{font-size:30px;color:#263746;letter-spacing:-.025em;margin:5px 0}
+.hero p{color:#647789;font-size:13px}
+.hero .eyebrow{color:#627d98}
+.mark{display:none}
