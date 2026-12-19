@@ -8,9 +8,9 @@ BEGIN;
 INSERT INTO vsi_2027_activity_catalogue
   (directorate, programme_code, programme, project_code, project, activity_code, activity, sdgs, au_agenda_2063, zambia_8ndp_alignment)
 VALUES
-  ('Directorate of Finance and Administration','FAHR-PDP-27','Professional Development Programmes','FAHR-PDP-27-01','Professional Training and Skills Development','FAHR-PDP-27-004','Psychological First Aid','SDG 3 – Good Health and Well-being; SDG 4 – Quality Education','Aspiration 1; Aspiration 6','Human and Social Development'),
-  ('Directorate of Finance and Administration','FAHR-PDP-27','Professional Development Programmes','FAHR-PDP-27-01','Professional Training and Skills Development','FAHR-PDP-27-005','Anti-Money Laundering and Countering the Financing of Terrorism (AML/CFT)','SDG 4 – Quality Education; SDG 16 – Peace, Justice and Strong Institutions','Aspiration 3; Aspiration 4','Good Governance Environment'),
-  ('Directorate of Finance and Administration','FAHR-PDP-27','Professional Development Programmes','FAHR-PDP-27-01','Professional Training and Skills Development','FAHR-PDP-27-006','Civic Leadership','SDG 4 – Quality Education; SDG 16 – Peace, Justice and Strong Institutions','Aspiration 3; Aspiration 6','Good Governance Environment')
+  ('Directorate of Finance and Administration','FAHR-PDP-27','Professional Development Programmes','FAHR-PDP-27-01','Professional Training and Skills Development','FAHR-PDP-27-004','Psychological First Aid','SDG 3 – Good Health and Well-being, SDG 4 – Quality Education','Aspiration 1, Aspiration 6','Human and Social Development'),
+  ('Directorate of Finance and Administration','FAHR-PDP-27','Professional Development Programmes','FAHR-PDP-27-01','Professional Training and Skills Development','FAHR-PDP-27-005','Anti-Money Laundering and Countering the Financing of Terrorism (AML/CFT)','SDG 4 – Quality Education, SDG 16 – Peace, Justice and Strong Institutions','Aspiration 3, Aspiration 4','Good Governance Environment'),
+  ('Directorate of Finance and Administration','FAHR-PDP-27','Professional Development Programmes','FAHR-PDP-27-01','Professional Training and Skills Development','FAHR-PDP-27-006','Civic Leadership','SDG 4 – Quality Education, SDG 16 – Peace, Justice and Strong Institutions','Aspiration 3, Aspiration 6','Good Governance Environment')
 ON CONFLICT (activity_code) DO NOTHING;
 
 CREATE TABLE IF NOT EXISTS vsi_2027_annual_work_plan (
