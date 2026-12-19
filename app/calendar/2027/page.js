@@ -4,7 +4,8 @@ import {useEffect,useMemo,useState} from "react";
 import {SiteFooter,SiteHeader} from "../../components/SiteChrome";
 import styles from "./calendar.module.css";
 
-const monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];\nfunction weekOf(value){const d=new Date(keyDate(value)+"T00:00:00"),start=new Date(2027,0,1);return Math.max(0,Math.min(52,Math.floor((d-start)/604800000)))}
+const monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function weekOf(value){const d=new Date(keyDate(value)+"T00:00:00"),start=new Date(2027,0,1);return Math.max(0,Math.min(52,Math.floor((d-start)/604800000)))}
 const weekdays=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 function keyDate(value){return value?String(value).slice(0,10):""}
 function niceDate(value){return value?new Date(keyDate(value)+"T00:00:00").toLocaleDateString("en-ZM",{day:"numeric",month:"long",year:"numeric"}):"Date to be confirmed"}
