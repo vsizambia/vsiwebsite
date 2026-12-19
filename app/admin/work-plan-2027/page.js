@@ -8,6 +8,9 @@ import styles from "./work-plan.module.css";
 import {ECZ_2026_LOCATION_HIERARCHY} from "../../data/ecz-2026-location-hierarchy";
 
 const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const activityPalette=["#2563EB","#D9480F","#16845B","#9333EA","#C0265B","#0E7490","#A16207","#4F46E5","#65A30D","#BE123C","#0369A1","#7C3AED","#0F766E","#B45309","#DB2777","#475569","#15803D","#7E22CE","#C2410C","#1D4ED8","#0D9488","#A21CAF","#854D0E","#4338CA","#4D7C0F","#9F1239"];
+function buildActivityColours(items){const codes=[...new Set(items.map(a=>a.activity_code).filter(Boolean))].sort();return Object.fromEntries(codes.map((code,i)=>[code,activityPalette[i%activityPalette.length]]))}
+
 const emptyEvent={activityCode:"",eventTitle:"",internalNotes:"",needsAssessment:"",resourceAssessment:"",startDate:"",endDate:"",startTime:"",endTime:"",venue:"",province:"",district:"",constituency:"",ward:"",deliveryMethod:"",responsibleTeam:"",targetParticipants:"",targetFemaleChildren:"",targetMaleChildren:"",targetFemaleYouth:"",targetMaleYouth:"",targetFemaleAdults:"",targetMaleAdults:"",partnerNames:"",implementationStatus:"planned",publicVisible:false,publicApproved:false,publicTitle:"",publicSummary:"",publicDescription:"",publicVenue:"",publicLocation:"",publicDeliveryMethod:"",publicPartnerNames:"",publicContact:""};
 const statusLabel={planned:"Planned",approved:"Approved",in_progress:"In progress",completed:"Completed",delayed:"Delayed",cancelled:"Cancelled"};
 function dateLabel(value){return value?new Date(value+"T00:00:00").toLocaleDateString("en-ZM",{day:"2-digit",month:"short",year:"numeric"}):"Not scheduled";}
@@ -39,6 +42,7 @@ export default function WorkPlan2027(){
  function setField(key,value){setForm(old=>({...old,[key]:value}))}
  const publicCount=events.filter(e=>e.public_visible&&e.public_approved).length;
  const scheduledCount=events.filter(e=>e.start_date).length;
+ const activityColours=useMemo(()=>buildActivityColours(activities),[activities]);
  const unitCount=scale==="month"?12:53;
  const units=scale==="month"?months:Array.from({length:53},(_,i)=>"W"+String(i+1).padStart(2,"0"));
  const gridStyle={gridTemplateColumns:`260px repeat(${unitCount},minmax(${scale==="month"?"55px":"24px"},1fr))`};
@@ -88,14 +92,14 @@ export default function WorkPlan2027(){
     </div>
    </section>:<section className={styles.panel}>
     <div className={styles.panelHead}><div><h2>2027 implementation Gantt</h2><p>Annual activity priorities and scheduled events. Unscheduled event records do not receive invented dates.</p></div><div className={styles.scale}><button className={scale==="month"?styles.scaleActive:""} onClick={()=>setScale("month")}>Monthly</button><button className={scale==="week"?styles.scaleActive:""} onClick={()=>setScale("week")}>Weekly</button></div></div>
-    <div className={styles.panelBody}><div className={styles.note}>Blue indicates planned annual activity periods; green indicates completed events; yellow indicates in-progress events; red indicates delayed events. Event bars appear only after actual dates have been entered.</div>
+    <div className={styles.panelBody}><div className={styles.note}>Each catalogue activity has its own consistent colour across the public calendar and Gantt views. Event status remains available in the event register. Event bars appear only after actual dates have been entered.</div>
      <div className={styles.timelineWrap}><div className={styles.timeline}>
       <div className={styles.timelineHeader} style={gridStyle}><div>Directorate / programme / activity</div>{units.map((u,i)=><div key={i}>{u}</div>)}</div>
       {groups.map(g=><div key={g.key}>
        <div className={styles.timelineRow} style={gridStyle}><div className={styles.timelineName}><strong>{g.directorate}</strong><br/>{g.programmeCode} · {g.programme}</div>{units.map((u,i)=><div className={styles.timelineCell} key={i}/>)}</div>
        {g.activities.map(a=><div key={a.activity_code}>
         <div className={styles.timelineRow} style={gridStyle}><div className={styles.timelineName}><code>{a.activity_code}</code><br/>{a.activity}</div>{units.map((u,i)=>{const q="Q"+(quarterFor(i,scale)+1);return <div key={i} className={styles.timelineCell+(a.quarterly_focus?.[q]?" "+styles.plannedCell:"")}/>})}</div>
-        {events.filter(e=>e.activity_code===a.activity_code&&!e.archived_at).map(e=>{const pos=eventSpan(e);return <div className={styles.timelineRow} style={gridStyle} key={"event-"+e.id}><div className={styles.timelineName}>↳ {e.event_title}</div>{units.map((u,i)=><div className={styles.timelineCell} key={i}/>)}{pos&&<div className={styles.eventBar} style={{gridColumn:(pos.start+2)+" / span "+pos.span,background:e.implementation_status==="completed"?"#238653":e.implementation_status==="in_progress"?"#e5ad23":e.implementation_status==="delayed"?"#bd3c3c":e.implementation_status==="cancelled"?"#9aa9b8":"#2873ae",color:e.implementation_status==="in_progress"?"#3d2b00":"#fff"}}>{e.event_title}</div>}</div>})}
+        {events.filter(e=>e.activity_code===a.activity_code&&!e.archived_at).map(e=>{const pos=eventSpan(e);return <div className={styles.timelineRow} style={gridStyle} key={"event-"+e.id}><div className={styles.timelineName}>↳ {e.event_title}</div>{units.map((u,i)=><div className={styles.timelineCell} key={i}/>)}{pos&&<div className={styles.eventBar} style={{gridColumn:(pos.start+2)+" / span "+pos.span,background:activityColours[a.activity_code]||"#2873ae",color:"#fff"}}>{e.event_title}</div>}</div>})}
        </div>)}
       </div>)}
      </div></div>
