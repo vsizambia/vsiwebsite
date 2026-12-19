@@ -146,3 +146,15 @@
 .hero h1{margin:0!important;color:#fff!important;font-size:clamp(25px,4vw,38px)!important;line-height:1.15!important;letter-spacing:-.035em!important}
 .heroOrb{width:72px;height:72px;flex:0 0 72px;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:grid;place-items:center;color:#ffd60a;font-size:25px;font-weight:900}
 @media(max-width:560px){.hero{padding:18px 16px!important;border-radius:12px!important;gap:10px!important;margin-bottom:12px!important}.heroKicker{font-size:8px!important;letter-spacing:.12em!important;margin-bottom:7px!important}.hero h1{font-size:24px!important;line-height:1.18!important}.heroOrb{width:48px;height:48px;flex-basis:48px;font-size:18px}}
+
+
+/* Programme and location KPI tiles reuse the exact activity colours shown in the Gantt. */
+.groupKpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:11px;padding:16px 20px 4px}
+.groupKpi{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0;padding:13px 14px 12px;background:#fff;border:1px solid #dfe7ee;border-radius:11px;box-shadow:0 2px 7px rgba(16,42,67,.045);overflow:hidden}
+.groupKpiSwatches{height:5px;display:flex;gap:2px;margin:-13px -14px 8px;overflow:hidden}
+.groupKpiSwatches i{display:block;flex:1;min-width:5px}
+.groupKpiLabel{font-size:11px;font-weight:800;line-height:1.35;color:#334e68;overflow-wrap:anywhere}
+.groupKpiCount{font-size:25px;line-height:1.05;letter-spacing:-.04em;color:#102a43;font-weight:850}
+.groupKpi small{font-size:10px;color:#829ab1}
+@media(max-width:560px){.groupKpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 10px 2px}.groupKpi{padding:11px 10px 10px}.groupKpiSwatches{margin:-11px -10px 7px}.groupKpiLabel{font-size:10px}.groupKpiCount{font-size:22px}}
+@media(max-width:360px){.groupKpis{grid-template-columns:1fr 1fr;gap:6px}.groupKpi{padding:9px 8px}.groupKpiSwatches{margin:-9px -8px 6px}}
