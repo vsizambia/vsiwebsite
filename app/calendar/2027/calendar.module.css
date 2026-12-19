@@ -138,3 +138,11 @@
   .mobileAgendaDate{width:54px;flex-basis:54px;font-size:9px}
   .meta{grid-template-columns:1fr}
 }
+
+
+/* Match the 2027 catalogue's institutional header treatment. */
+.hero{background:#0b3052!important;color:#fff!important;border:0!important;border-radius:16px!important;padding:25px 28px!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:20px!important;box-shadow:none!important;margin-bottom:16px!important}
+.heroKicker{margin:0 0 8px!important;color:#c4d5e4!important;font-size:10px!important;font-weight:900!important;letter-spacing:.15em!important;text-transform:uppercase!important}
+.hero h1{margin:0!important;color:#fff!important;font-size:clamp(25px,4vw,38px)!important;line-height:1.15!important;letter-spacing:-.035em!important}
+.heroOrb{width:72px;height:72px;flex:0 0 72px;border:1px solid rgba(255,255,255,.3);border-radius:50%;display:grid;place-items:center;color:#ffd60a;font-size:25px;font-weight:900}
+@media(max-width:560px){.hero{padding:18px 16px!important;border-radius:12px!important;gap:10px!important;margin-bottom:12px!important}.heroKicker{font-size:8px!important;letter-spacing:.12em!important;margin-bottom:7px!important}.hero h1{font-size:24px!important;line-height:1.18!important}.heroOrb{width:48px;height:48px;flex-basis:48px;font-size:18px}}
