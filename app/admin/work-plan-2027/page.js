@@ -43,12 +43,20 @@ export default function WorkPlan2027(){
  const units=scale==="month"?months:Array.from({length:53},(_,i)=>"W"+String(i+1).padStart(2,"0"));
  const gridStyle={gridTemplateColumns:`260px repeat(${unitCount},minmax(${scale==="month"?"55px":"24px"},1fr))`};
  function eventSpan(e){
-  if(!e.start_date)return null;
-  const start=scale==="month"?new Date(e.start_date+"T00:00:00").getMonth():weekOf(String(e.start_date).slice(0,10));
-  const endDate=e.end_date?String(e.end_date).slice(0,10):String(e.start_date).slice(0,10);
-  const end=scale==="month"?new Date(endDate+"T00:00:00").getMonth():weekOf(endDate);
-  if(new Date(e.start_date+"T00:00:00").getFullYear()!==2027)return null;
-  return {start,span:Math.max(1,Math.min(unitCount-start,end-start+1))};
+  const startDate=e.start_date?String(e.start_date).slice(0,10):"";
+  if(!/^202[7]-\\d{2}-\\d{2}$/.test(startDate))return null;
+  const endDate=e.end_date?String(e.end_date).slice(0,10):startDate;
+  const startParts=startDate.split("-").map(Number);
+  const endParts=endDate.split("-").map(Number);
+  const startDay=new Date(Date.UTC(startParts[0],startParts[1]-1,startParts[2]));
+  const endDay=new Date(Date.UTC(endParts[0],endParts[1]-1,endParts[2]));
+  if(Number.isNaN(startDay.getTime())||Number.isNaN(endDay.getTime())||endDay<startDay)return null;
+  const start=scale==="month"?startParts[1]-1:weekOf(startDate);
+  const end=scale==="month"?endParts[1]-1:weekOf(endDate);
+  const visibleStart=Math.max(0,start);
+  const visibleEnd=Math.min(unitCount-1,end);
+  if(visibleEnd<visibleStart)return null;
+  return {start:visibleStart,span:visibleEnd-visibleStart+1};
  }
  return <><SiteHeader ctaLabel="Admin Dashboard" ctaHref="/admin"/><main className={base.page}><div className={base.shell}>
   <div className={base.topline}><span>VSI IMS <b>/</b> 2027 Annual Work Plan &amp; Activity Calendar</span><div><span className={base.connected}><i/> Separate 2027 workspace</span><button onClick={load}>Refresh ↻</button></div></div>
