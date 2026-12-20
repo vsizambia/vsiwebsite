@@ -44,3 +44,10 @@
 .scale .scaleActive{background:#0b3052;border-color:#0b3052}
 .publicLink{color:#8b7138}
 @media(max-width:620px){.workspace{padding:10px;gap:15px;border-radius:13px}.panelHead{padding:15px}.panelBody{padding:13px}.stats{gap:8px}.stat{padding:13px 12px}.stat strong{font-size:25px}}
+
+
+/* Keep the data area of tables crisp white; retain coloured headers and side panes. */
+.table tbody tr,
+.table tbody tr:nth-child(even),
+.table tbody tr:hover{background:#fff!important}
+.table tbody td{background:#fff!important}
