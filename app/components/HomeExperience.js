@@ -61,10 +61,9 @@ export default function HomeExperience() {
   const active = sections.find((item) => item.id === activeId) || sections[0];
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % heroSlides.length);
-    }, 8000);
+    }, 5500);
     return () => window.clearInterval(timer);
   }, []);
 
