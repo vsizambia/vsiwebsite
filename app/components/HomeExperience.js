@@ -70,13 +70,25 @@ export default function HomeExperience() {
       <section className="hero home-hero" aria-label={active.cardTitle}>
         <div className="hero-image home-hero-slideshow" aria-hidden="true">
           {heroSlides.map((slide, index) => (
-            <div className={`home-hero-slide ${activeSlide === index ? "is-active" : ""}`} key={slide.src}>
+            <div className={`home-hero-slide ${activeSlide === index ? "is-active" : ""} ${index === 1 ? "is-subject-focus" : ""}`} key={slide.src}>
+              {index === 1 && (
+                <Image
+                  src={slide.src}
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  priority={false}
+                  sizes="100vw"
+                  className="home-hero-slide-blur"
+                />
+              )}
               <Image
                 src={slide.src}
                 alt={slide.alt}
                 fill
                 priority={index === 0}
                 sizes="100vw"
+                className={index === 1 ? "home-hero-slide-subjects" : ""}
               />
             </div>
           ))}
