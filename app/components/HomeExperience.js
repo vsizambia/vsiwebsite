@@ -1,7 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+
+const heroSlides = [
+  { src: "/images/_MG_3787.jpg", alt: "VSI youth and community engagement" },
+  { src: "/images/vsi volunteers 1.jpg", alt: "VSI volunteers working together" },
+  { src: "/images/vsi-school-programme.jpg", alt: "VSI school-based youth programme" },
+  { src: "/images/vsi-community-dialogue.jpg", alt: "Young people taking part in a community dialogue" },
+  { src: "/images/vsi-parliament.jpg", alt: "Youth civic participation and public engagement" },
+  { src: "/images/vsi volunteers charity work.jpg", alt: "VSI volunteers supporting community action" },
+];
 
 const sections = [
   {
@@ -48,13 +57,32 @@ const sections = [
 
 export default function HomeExperience() {
   const [activeId, setActiveId] = useState("who-we-are");
+  const [activeSlide, setActiveSlide] = useState(0);
   const active = sections.find((item) => item.id === activeId) || sections[0];
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
     <div className="home-experience">
       <section className="hero home-hero" aria-label={active.cardTitle}>
-        <div className="hero-image">
-          <Image src="/images/_MG_3787.jpg" alt="VSI community and youth engagement" fill priority sizes="100vw" />
+        <div className="hero-image home-hero-slideshow" aria-hidden="true">
+          {heroSlides.map((slide, index) => (
+            <div className={`home-hero-slide ${activeSlide === index ? "is-active" : ""}`} key={slide.src}>
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                fill
+                priority={index === 0}
+                sizes="100vw"
+              />
+            </div>
+          ))}
         </div>
         <div className="hero-overlay" />
         <div className="section-shell hero-content home-hero-content">
