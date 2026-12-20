@@ -51,3 +51,8 @@
 .table tbody tr:nth-child(even),
 .table tbody tr:hover{background:#fff!important}
 .table tbody td{background:#fff!important}
+
+.planInput{display:block;width:100%;min-width:130px;min-height:66px;box-sizing:border-box;padding:8px 9px;border:1px solid #c9b98f;border-radius:8px;background:#fffdf8;color:#183b56;font:inherit;font-size:12px;line-height:1.45;resize:vertical}
+.planInput:focus{outline:none;border-color:#9a8050;box-shadow:0 0 0 3px rgba(210,189,152,.22)}
+.planActions{display:flex;flex-direction:column;gap:6px;min-width:76px}
+.planActions .primary,.planActions .secondary{padding:7px 9px;white-space:nowrap}
