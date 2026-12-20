@@ -45,3 +45,10 @@
 @media(min-width:601px){
 .home-hero-description,.home-hero-actions,.home-section-cards{display:none}
 }
+
+/* Slide two: keep the volunteer group crisp while softly defocusing the surrounding scene. */
+.home-hero-slide.is-subject-focus .home-hero-slide-blur{z-index:0;filter:blur(17px);transform:scale(1.09);opacity:1}
+.home-hero-slide.is-subject-focus .home-hero-slide-subjects{z-index:1;mask-image:radial-gradient(ellipse 43% 69% at 50% 48%,#000 48%,rgba(0,0,0,.92) 62%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 43% 69% at 50% 48%,#000 48%,rgba(0,0,0,.92) 62%,transparent 100%)}
+@media(max-width:600px){
+.home-hero-slide.is-subject-focus .home-hero-slide-subjects{mask-image:radial-gradient(ellipse 54% 64% at 50% 43%,#000 48%,rgba(0,0,0,.92) 64%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 54% 64% at 50% 43%,#000 48%,rgba(0,0,0,.92) 64%,transparent 100%)}
+}
