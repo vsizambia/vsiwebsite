@@ -6,9 +6,9 @@ import Image from "next/image";
 const heroSlides = [
   { src: "/images/_MG_3787.jpg", alt: "VSI youth and community engagement" },
   { src: "/images/vsi volunteers 1.jpg", alt: "VSI volunteers working together" },
-  { src: "/images/vsi-school-programme.jpg", alt: "VSI school-based youth programme" },
-  { src: "/images/vsi-community-dialogue.jpg", alt: "Young people taking part in a community dialogue" },
-  { src: "/images/vsi-parliament.jpg", alt: "Youth civic participation and public engagement" },
+  { src: "/images/cleaning programme.jpg", alt: "VSI volunteers taking part in a community cleaning programme" },
+  { src: "/images/cleaning programme1.jpg", alt: "VSI volunteers working together during a community clean-up" },
+  { src: "/images/cleaning programme2.jpg", alt: "Young people participating in environmental cleaning action" },
   { src: "/images/vsi volunteers charity work.jpg", alt: "VSI volunteers supporting community action" },
 ];
 
