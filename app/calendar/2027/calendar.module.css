@@ -208,3 +208,46 @@
 /* Strong, consistent navy headings across the 2027 calendar views. */
 .panelHead h2,.listPanelHead h2,.eventGroupHead h3{color:#094074!important;font-weight:900!important}
 .panelHead h2,.listPanelHead h2{letter-spacing:-.02em}
+
+
+/* VSI 2027 visual refresh: warm editorial calendar with restrained champagne-gold details. */
+.page{max-width:1540px;padding:25px 22px 52px;background:linear-gradient(180deg,#f5f1e7 0,#fafbfc 260px);border-radius:18px}
+.hero{background:linear-gradient(112deg,#082b49 0%,#10466b 68%,#183e58 100%)!important;border-radius:18px!important;padding:28px 32px!important;box-shadow:0 10px 28px rgba(8,43,73,.14)!important;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:270px;height:270px;right:80px;top:-175px;border:1px solid rgba(255,214,10,.23);border-radius:50%;box-shadow:0 0 0 26px rgba(255,214,10,.035),0 0 0 54px rgba(255,214,10,.025)}
+.heroOrb{position:relative;z-index:1;background:rgba(255,214,10,.08);border-color:rgba(255,214,10,.55);box-shadow:0 0 0 8px rgba(255,214,10,.045)}
+.outlookToolbar{background:linear-gradient(110deg,#fffdf8,#f4efe3);border:1px solid #e4dac5;border-radius:13px;box-shadow:0 5px 16px rgba(16,42,67,.055);padding:13px 15px}
+.newEvent{background:#0b4678}
+.today,.arrow,.printButton{border-color:#dfd4bd;background:#fffdf8;color:#435c70}
+.today:hover,.arrow:hover,.printButton:hover{background:#fff6df;border-color:#c9a33e}
+.currentPeriod{color:#0b3052;font-weight:850;letter-spacing:-.02em}
+.tab{border-color:#e1d8c7;background:#fffdf8;color:#526779}
+.tab:hover{background:#fff7e4;border-color:#c9a33e}
+.active{background:#0b3052!important;border-color:#0b3052!important;color:#fff!important}
+.search,.select{border-color:#ded5c5;background:#fffdfa}
+.calendarShell,.panel{border-color:#e4ddcf;border-radius:15px;box-shadow:0 8px 24px rgba(16,42,67,.055);background:#fffdfa}
+.sidebar{background:linear-gradient(180deg,#f6f1e6,#fbfaf6);border-right-color:#e7decb}
+.sidebar h3{color:#8b7138}
+.calendarDot{background:#c49b3b}
+.monthCanvasHead{background:linear-gradient(100deg,#f4eddd,#fffdfa);border-bottom-color:#e6ddca}
+.monthCanvasHead h2{color:#0b3052;font-weight:850;letter-spacing:-.025em}
+.weekday{background:#123d5c;color:#fff;border-bottom-color:#123d5c;font-weight:800}
+.day{background:#fffdfa;border-color:#eee8dc}
+.day:nth-child(7n){border-right:0}
+.dayMuted{background:#f8f6f0}
+.dayNumber{color:#0b3052;font-weight:800}
+.dayNumber[aria-current="date"]{background:#f4e5b7;color:#6e5317}
+.event{border-left-color:var(--event-accent,#c49b3b);background:color-mix(in srgb,var(--event-accent,#c49b3b) 11%,#fff);color:#163b5b;border-radius:5px}
+.event:hover{background:color-mix(in srgb,var(--event-accent,#c49b3b) 18%,#fff)}
+.eventListCard{background:linear-gradient(110deg,#fffdfa,#fff);border-color:#e8e0d2;box-shadow:0 3px 12px rgba(16,42,67,.035)}
+.eventDateTile{border-color:#e4dac5}
+.eventDateBody strong{color:#0b3052}
+.programmeBadge{background:color-mix(in srgb,var(--event-accent,#c49b3b) 14%,white)}
+.viewDetailsButton{border-color:#c6b58e;color:#173e5b;background:#fffdf8}
+.viewDetailsButton:hover{background:#f8f0dc;border-color:#b18c39}
+.impactChip{background:#f4edda;color:#765f2c}
+.listPanelHead{background:linear-gradient(100deg,#f4eddd,#fffdfa);border-bottom-color:#e6ddca}
+.eventGroup{border-bottom-color:#e9e1d2}
+.eventGroupHead h3{color:#0b3052}
+.groupCount{color:#8b7138}
+@media(max-width:560px){.page{padding:14px 10px 36px;border-radius:0}.hero{padding:18px 16px!important;border-radius:13px!important}.outlookToolbar{border-radius:11px}.monthCanvasHead{background:#f4eddd}.weekday{font-size:9px}.day{background:#fffdfa}}
+@media print{.page{background:#fff!important;padding:0!important}.hero{background:#fff!important;color:#172b3a!important;box-shadow:none!important;border-bottom:2px solid #c9a33e!important}.hero h1{color:#172b3a!important}.heroKicker{color:#526779!important}.heroOrb{color:#8b7138!important;border-color:#c9a33e!important}.monthCanvasHead,.listPanelHead{background:#f4eddd!important}.weekday{background:#e8edf1!important;color:#263746!important}}
