@@ -92,7 +92,18 @@ export async function POST(request){
 export async function PUT(request){
   if(!isAdminAuthenticated(request))return unauthorized();
   try{
-    const body=await request.json(),id=Number(body.id),v=eventValues(body),problem=validate(v);
+    const body=await request.json();
+    if(body.action==="update_plan"){
+      const activityCode=clean(body.activityCode);
+      const annualTarget=clean(body.annualTarget);
+      const quarterlyFocus=body.quarterlyFocus;
+      if(!activityCode||typeof annualTarget!=="string"||!annualTarget)return NextResponse.json({error:"An annual target is required."},{status:400});
+      if(!quarterlyFocus||typeof quarterlyFocus!=="object"||Array.isArray(quarterlyFocus)||["Q1","Q2","Q3","Q4"].some(q=>typeof quarterlyFocus[q]!=="string"))return NextResponse.json({error:"Enter a valid priority for each quarter."},{status:400});
+      const r=await pool.query("UPDATE vsi_2027_annual_work_plan SET annual_target=$2,quarterly_focus=$3,updated_at=NOW() WHERE activity_code=$1 RETURNING activity_code,annual_target,quarterly_focus",[activityCode,annualTarget,quarterlyFocus]);
+      if(!r.rowCount)return NextResponse.json({error:"Annual work plan activity not found."},{status:404});
+      return NextResponse.json({activity:r.rows[0]});
+    }
+    const id=Number(body.id),v=eventValues(body),problem=validate(v);
     if(!Number.isInteger(id)||id<=0)return NextResponse.json({error:"A valid event ID is required."},{status:400});
     if(problem)return NextResponse.json({error:problem},{status:400});
     const allowed=await pool.query("SELECT 1 FROM vsi_2027_annual_work_plan WHERE activity_code=$1",[v.activityCode]);
