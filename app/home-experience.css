@@ -1,7 +1,9 @@
 .home-experience{background:#fff}
 .home-hero{min-height:clamp(500px,52vh,620px);isolation:isolate}
-.home-hero .home-hero-slideshow{position:absolute;inset:0;overflow:hidden}\n.home-hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 2.4s cubic-bezier(.4,0,.2,1)}\n.home-hero-slide.is-active{opacity:1;z-index:1}\n.home-hero-slide img{object-fit:cover;object-position:50% 8%}
-/* A single, solid navy veil keeps the supplied photograph visible while protecting text contrast. */
+.home-hero .home-hero-slideshow{position:absolute;inset:0;overflow:hidden}
+.home-hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 2.2s ease-in-out}
+.home-hero-slide.is-active{opacity:1;z-index:1}
+.home-hero-slide img{object-fit:cover;object-position:50% 8%}
 .home-hero .hero-overlay{background:rgba(0,35,68,.62)}
 .home-hero-content{position:relative;z-index:2;padding-top:clamp(44px,6vh,68px);padding-bottom:clamp(44px,6vh,64px);max-width:1160px}
 .home-hero-content .kicker{color:#d2bd98;font-size:12px;font-weight:900;letter-spacing:.13em;margin:0 0 18px}
@@ -19,16 +21,17 @@
 .home-section-card-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:10px 13px}
 .home-section-card-title{display:block;color:#0b3052;font-size:14px;line-height:1.2;font-weight:900;letter-spacing:-.02em;overflow-wrap:anywhere}
 .home-section-card-description{display:block;margin-top:7px;color:#627d98;font-size:11.5px;line-height:1.4}
-@keyframes homeHeroFade{from{opacity:.78}to{opacity:1}}
 @media(min-width:1400px){.home-hero-content{width:min(1160px,calc(100% - 40px))}}
 @media(max-width:900px){
-.home-hero{min-height:500px}.home-hero-content{padding-top:62px;padding-bottom:58px}
+.home-hero{min-height:500px}
+.home-hero-content{padding-top:62px;padding-bottom:58px}
 .home-section-cards{grid-template-columns:repeat(5,minmax(145px,1fr));width:calc(100% - 28px);overflow-x:auto;gap:10px;margin-top:-20px;padding-bottom:24px;scrollbar-width:thin}
 .home-section-card{height:128px;border-radius:0}
-.home-section-card-copy{padding:13px}.home-section-card-title{font-size:15px}.home-section-card-description{font-size:11.5px;margin-top:6px}
+.home-section-card-copy{padding:13px}
+.home-section-card-title{font-size:15px}
+.home-section-card-description{font-size:11.5px;margin-top:6px}
 }
 @media(max-width:600px){
-/* Mobile keeps the same solid overlay and lets the photo remain visible behind the copy. */
 .home-hero{min-height:540px;align-items:flex-end}
 .home-hero .hero-overlay{background:rgba(0,35,68,.66)}
 .home-hero-slide img{object-position:50% 3%}
@@ -39,8 +42,6 @@
 .home-hero-actions .button{width:100%;min-width:0;min-height:48px;padding:10px 6px;font-size:11px;line-height:1.2;gap:5px;white-space:nowrap}
 .home-section-cards{display:none}
 }
-@media(prefers-reduced-motion:reduce){.home-hero-slide{transition:none}.home-section-card{animation:none;transition:none}}
-
 @media(min-width:601px){
 .home-hero-description,.home-hero-actions,.home-section-cards{display:none}
 }
