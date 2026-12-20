@@ -3,7 +3,7 @@
 .home-hero .hero-image img{object-fit:cover;object-position:50% 18%;animation:homeHeroFade .35s ease both}
 /* A single, solid navy veil keeps the supplied photograph visible while protecting text contrast. */
 .home-hero .hero-overlay{background:rgba(0,35,68,.62)}
-.home-hero-content{position:relative;z-index:2;padding-top:clamp(44px,6vh,68px);padding-bottom:clamp(70px,10vh,112px);max-width:1160px}
+.home-hero-content{position:relative;z-index:2;padding-top:clamp(44px,6vh,68px);padding-bottom:clamp(44px,6vh,64px);max-width:1160px}
 .home-hero-content .kicker{color:#d2bd98;font-size:12px;font-weight:900;letter-spacing:.13em;margin:0 0 18px}
 .home-hero-content h1{max-width:760px;color:#fff;font-size:clamp(40px,4.7vw,68px);font-weight:850;line-height:.99;letter-spacing:-.055em;margin:0}
 .home-hero-content h1 em{font-style:normal;color:#d2bd98}
@@ -22,7 +22,7 @@
 @keyframes homeHeroFade{from{opacity:.78}to{opacity:1}}
 @media(min-width:1400px){.home-hero-content{width:min(1160px,calc(100% - 40px))}}
 @media(max-width:900px){
-.home-hero{min-height:500px}.home-hero-content{padding-top:62px;padding-bottom:88px}
+.home-hero{min-height:500px}.home-hero-content{padding-top:62px;padding-bottom:58px}
 .home-section-cards{grid-template-columns:repeat(5,minmax(145px,1fr));width:calc(100% - 28px);overflow-x:auto;gap:10px;margin-top:-20px;padding-bottom:24px;scrollbar-width:thin}
 .home-section-card{height:128px;border-radius:0}
 .home-section-card-copy{padding:13px}.home-section-card-title{font-size:15px}.home-section-card-description{font-size:11.5px;margin-top:6px}
@@ -32,7 +32,7 @@
 .home-hero{min-height:540px;align-items:flex-end}
 .home-hero .hero-overlay{background:rgba(0,35,68,.66)}
 .home-hero .hero-image img{object-position:50% 14%}
-.home-hero-content{width:calc(100% - 36px);padding:225px 0 54px;margin:0 auto}
+.home-hero-content{width:calc(100% - 36px);padding:185px 0 28px;margin:0 auto}
 .home-hero-content .kicker,.home-hero-content h1{display:none}
 .home-hero-description{max-width:520px;font-size:15px;line-height:1.55;margin:0 0 20px}
 .home-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
