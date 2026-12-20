@@ -8,8 +8,6 @@ const sections = [
     id: "who-we-are",
     cardTitle: "Who We Are",
     cardDescription: "Our mission, values and the people behind VSI.",
-    eyebrow: "VISIONARY STUDENTS INITIATIVE",
-    title: <>Students at the centre of <em>national development.</em></>,
     description: "We promote policies and initiatives that give young people the knowledge, voice, skills and opportunities to participate meaningfully in Zambia’s future.",
     alt: "Students participating in a civic engagement activity",
     learnMore: "/discover",
@@ -68,8 +66,8 @@ export default function HomeExperience() {
         </div>
         <div className="hero-overlay" />
         <div className="section-shell hero-content home-hero-content">
-          <p className="kicker light">{active.eyebrow}</p>
-          <h1>{active.title}</h1>
+          {active.eyebrow && <p className="kicker light">{active.eyebrow}</p>}
+          {active.title && <h1>{active.title}</h1>}
           <p className="home-hero-description">{active.description}</p>
           <div className="hero-actions home-hero-actions">
             <a className="button button-yellow" href={active.learnMore}>Learn More</a>
