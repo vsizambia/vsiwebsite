@@ -40,3 +40,7 @@
 .home-section-cards{display:none}
 }
 @media(prefers-reduced-motion:reduce){.home-hero .hero-image img,.home-section-card{animation:none;transition:none}}
+
+@media(min-width:601px){
+.home-hero-description,.home-hero-actions,.home-section-cards{display:none}
+}
