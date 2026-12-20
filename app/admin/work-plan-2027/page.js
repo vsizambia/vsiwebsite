@@ -17,7 +17,7 @@ function weekOf(value){const d=new Date(value+"T00:00:00");const start=new Date(
 function quarterFor(index,scale){return scale==="month"?Math.floor(index/3):Math.min(3,Math.floor(index/13));}
 
 export default function WorkPlan2027(){
- const [activities,setActivities]=useState([]),[events,setEvents]=useState([]),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("plan"),[modal,setModal]=useState(null),[form,setForm]=useState(emptyEvent),[search,setSearch]=useState(""),[scale,setScale]=useState("month"),[collapsed,setCollapsed]=useState({});
+ const [activities,setActivities]=useState([]),[events,setEvents]=useState([]),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("plan"),[modal,setModal]=useState(null),[form,setForm]=useState(emptyEvent),[search,setSearch]=useState(""),[scale,setScale]=useState("month"),[collapsed,setCollapsed]=useState({}),[editingPlan,setEditingPlan]=useState(null),[planSaving,setPlanSaving]=useState(false);
  async function load(){
   setLoading(true);setError("");
   try{const r=await fetch("/api/admin/work-plan-2027",{cache:"no-store"}),d=await r.json();if(!r.ok)throw new Error(d.error||"Unable to load the 2027 Work Plan.");setActivities(d.activities||[]);setEvents(d.events||[]);}
@@ -39,6 +39,21 @@ export default function WorkPlan2027(){
  }
  async function archive(e){if(!window.confirm("Archive this event? It will be removed from the public calendar and retained in the database as an archived record."))return;try{const r=await fetch("/api/admin/work-plan-2027",{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:e.id})}),d=await r.json();if(!r.ok)throw new Error(d.error||"Unable to archive event.");await load()}catch(err){setError(err.message)}}
  function setField(key,value){setForm(old=>({...old,[key]:value}))}
+ function beginPlanEdit(activity){
+  setError("");
+  setEditingPlan({activityCode:activity.activity_code,annualTarget:activity.annual_target||"",quarterlyFocus:{Q1:activity.quarterly_focus?.Q1||"",Q2:activity.quarterly_focus?.Q2||"",Q3:activity.quarterly_focus?.Q3||"",Q4:activity.quarterly_focus?.Q4||""}});
+ }
+ async function savePlanEdit(){
+  if(!editingPlan)return;
+  setPlanSaving(true);setError("");
+  try{
+   const r=await fetch("/api/admin/work-plan-2027",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"update_plan",...editingPlan})});
+   const d=await r.json();
+   if(!r.ok)throw new Error(d.error||"Unable to update annual target.");
+   setActivities(old=>old.map(a=>a.activity_code===d.activity.activity_code?{...a,...d.activity}:a));
+   setEditingPlan(null);
+  }catch(e){setError(e.message)}finally{setPlanSaving(false)}
+ }
  const publicCount=events.filter(e=>e.public_visible&&e.public_approved).length;
  const scheduledCount=events.filter(e=>e.start_date).length;
  const activityColours=useMemo(()=>buildActivityColours(activities),[activities]);
@@ -81,7 +96,7 @@ export default function WorkPlan2027(){
    {loading?<div className={styles.empty}>Loading the 2027 Work Plan…</div>:tab==="plan"?<section className={styles.panel}>
     <div className={styles.panelHead}><div><h2>Approved annual targets</h2><p>26 activities across the two selected directorates and seven programmes.</p></div><span className={styles.status}>Targets approved</span></div>
     <div className={styles.panelBody}><div className={styles.note}>Annual targets and quarterly priorities are read-only in this workspace. Individual event dates, venues, participant targets, teams and partners are entered later, after needs and resource assessments.</div>
-     {groups.map(g=><section className={styles.group} key={g.key}><div className={styles.groupHead}><strong>{g.directorate}</strong><span>{g.programmeCode} · {g.programme} · {g.projectCode} · {g.project}</span></div><div className={styles.tableWrap}><table className={styles.table}><thead><tr><th>Activity code</th><th>Activity</th><th>Approved annual target</th><th>Strategic alignment</th><th>Q1 priority</th><th>Q2 priority</th><th>Q3 priority</th><th>Q4 priority</th></tr></thead><tbody>{g.activities.map(a=><tr key={a.activity_code}><td><code>{a.activity_code}</code></td><td><strong>{a.activity}</strong></td><td>{a.annual_target}</td><td className={styles.quarter}><small><strong>SDGs:</strong> {a.sdgs||"—"}<br/><strong>AU Agenda 2063:</strong> {a.au_agenda_2063||"—"}<br/><strong>Zambia 8NDP:</strong> {a.zambia_8ndp_alignment||"—"}</small></td>{["Q1","Q2","Q3","Q4"].map(q=><td className={styles.quarter} key={q}>{a.quarterly_focus?.[q]||<span className={styles.muted}>—</span>}</td>)}</tr>)}</tbody></table></div></section>)}
+     {groups.map(g=><section className={styles.group} key={g.key}><div className={styles.groupHead}><strong>{g.directorate}</strong><span>{g.programmeCode} · {g.programme} · {g.projectCode} · {g.project}</span></div><div className={styles.tableWrap}><table className={styles.table}><thead><tr><th>Activity code</th><th>Activity</th><th>Approved annual target</th><th>Strategic alignment</th><th>Q1 priority</th><th>Q2 priority</th><th>Q3 priority</th><th>Q4 priority</th><th>Actions</th></tr></thead><tbody>{g.activities.map(a=>{const editing=editingPlan?.activityCode===a.activity_code;return <tr key={a.activity_code}><td><code>{a.activity_code}</code></td><td><strong>{a.activity}</strong></td><td>{editing?<textarea className={styles.planInput} aria-label={"Annual target for "+a.activity} value={editingPlan.annualTarget} onChange={e=>setEditingPlan(old=>({...old,annualTarget:e.target.value}))}/>:a.annual_target}</td><td className={styles.quarter}><small><strong>SDGs:</strong> {a.sdgs||"—"}<br/><strong>AU Agenda 2063:</strong> {a.au_agenda_2063||"—"}<br/><strong>Zambia 8NDP:</strong> {a.zambia_8ndp_alignment||"—"}</small></td>{["Q1","Q2","Q3","Q4"].map(q=><td className={styles.quarter} key={q}>{editing?<textarea className={styles.planInput} aria-label={q+" priority for "+a.activity} value={editingPlan.quarterlyFocus[q]} onChange={e=>setEditingPlan(old=>({...old,quarterlyFocus:{...old.quarterlyFocus,[q]:e.target.value}}))}/>:a.quarterly_focus?.[q]||<span className={styles.muted}>—</span>}</td>)}<td>{editing?<div className={styles.planActions}><button type="button" className={styles.primary} disabled={planSaving} onClick={savePlanEdit}>{planSaving?"Saving…":"Save"}</button><button type="button" className={styles.secondary} disabled={planSaving} onClick={()=>setEditingPlan(null)}>Cancel</button></div>:<button type="button" className={styles.secondary} onClick={()=>beginPlanEdit(a)}>Edit</button>}</td></tr>})}</tbody></table></div></section>)}
     </div>
    </section>:tab==="schedule"?<section className={styles.panel}>
     <div className={styles.panelHead}><div><h2>Individual activity events</h2><p>Create event records only when implementation needs have been assessed.</p></div><button className={styles.primary} onClick={openAdd}>+ Add activity event</button></div>
