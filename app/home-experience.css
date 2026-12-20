@@ -1,6 +1,6 @@
 .home-experience{background:#fff}
 .home-hero{min-height:clamp(500px,52vh,620px);isolation:isolate}
-.home-hero .home-hero-slideshow{position:absolute;inset:0;overflow:hidden}\n.home-hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease}\n.home-hero-slide.is-active{opacity:1;z-index:1}\n.home-hero-slide img{object-fit:cover;object-position:50% 18%}
+.home-hero .home-hero-slideshow{position:absolute;inset:0;overflow:hidden}\n.home-hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 2.4s cubic-bezier(.4,0,.2,1)}\n.home-hero-slide.is-active{opacity:1;z-index:1}\n.home-hero-slide img{object-fit:cover;object-position:50% 8%}
 /* A single, solid navy veil keeps the supplied photograph visible while protecting text contrast. */
 .home-hero .hero-overlay{background:rgba(0,35,68,.62)}
 .home-hero-content{position:relative;z-index:2;padding-top:clamp(44px,6vh,68px);padding-bottom:clamp(44px,6vh,64px);max-width:1160px}
@@ -31,7 +31,7 @@
 /* Mobile keeps the same solid overlay and lets the photo remain visible behind the copy. */
 .home-hero{min-height:540px;align-items:flex-end}
 .home-hero .hero-overlay{background:rgba(0,35,68,.66)}
-.home-hero-slide img{object-position:50% 14%}
+.home-hero-slide img{object-position:50% 3%}
 .home-hero-content{width:calc(100% - 36px);padding:185px 0 28px;margin:0 auto}
 .home-hero-content .kicker,.home-hero-content h1{display:none}
 .home-hero-description{max-width:520px;font-size:15px;line-height:1.55;margin:0 0 20px}
