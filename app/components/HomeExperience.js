@@ -64,7 +64,7 @@ export default function HomeExperience() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setActiveSlide((current) => (current + 1) % heroSlides.length);
-    }, 6500);
+    }, 8000);
     return () => window.clearInterval(timer);
   }, []);
 
