@@ -11,8 +11,6 @@ const sections = [
     eyebrow: "VISIONARY STUDENTS INITIATIVE",
     title: <>Students at the centre of <em>national development.</em></>,
     description: "We promote policies and initiatives that give young people the knowledge, voice, skills and opportunities to participate meaningfully in Zambia’s future.",
-    image: "/images/vsi-parliament.jpg",
-    thumb: "/images/vsi what we stand on 1.jpg",
     alt: "Students participating in a civic engagement activity",
     learnMore: "/discover",
   },
@@ -23,8 +21,6 @@ const sections = [
     eyebrow: "LEARNING. LEADERSHIP. ACTION.",
     title: <>Young people turning ideas into <em>meaningful action.</em></>,
     description: "From school-based initiatives to community engagement, we create opportunities for young people to learn, lead and make a practical difference.",
-    image: "/images/cleaning programme.jpg",
-    thumb: "/images/cleaning programme1.jpg",
     alt: "VSI volunteers taking part in a community activity",
     learnMore: "/projects",
   },
@@ -35,8 +31,6 @@ const sections = [
     eyebrow: "EVIDENCE THAT INSPIRES CHANGE",
     title: <>Real work. Shared learning. <em>Lasting impact.</em></>,
     description: "Explore VSI projects, the people they reach and the lessons that help strengthen youth participation and community-led change.",
-    image: "/images/research.JPG",
-    thumb: "/images/research.JPG",
     alt: "VSI research and advocacy work",
     learnMore: "/impact",
   },
@@ -47,8 +41,6 @@ const sections = [
     eyebrow: "YOUNG PEOPLE. REAL STORIES.",
     title: <>Every young person has a voice worth <em>hearing.</em></>,
     description: "Discover stories, perspectives and updates from students, volunteers and communities working towards a more inclusive future.",
-    image: "/images/vsi-community-action.jpg",
-    thumb: "/images/vsi-community-action.jpg",
     alt: "Young people participating in community action",
     learnMore: "/news",
   },
@@ -59,8 +51,6 @@ const sections = [
     eyebrow: "YOUR TIME CAN MAKE A DIFFERENCE",
     title: <>Bring your skills. Share your ideas. <em>Take action.</em></>,
     description: "Join a community of young people and supporters contributing their time, energy and skills to youth-led change across Zambia.",
-    image: "/images/vsi volunteers 2.jpg",
-    thumb: "/images/vsi volunteers 3.jpg",
     alt: "VSI volunteers working together",
     learnMore: "/volunteer",
   },
@@ -74,7 +64,7 @@ export default function HomeExperience() {
     <div className="home-experience">
       <section className="hero home-hero" aria-label={active.cardTitle}>
         <div className="hero-image">
-          <Image key={active.image} src={active.image} alt={active.alt} fill priority sizes="100vw" />
+          <Image src="/images/_MG_3787.jpg" alt="VSI community and youth engagement" fill priority sizes="100vw" />
         </div>
         <div className="hero-overlay" />
         <div className="section-shell hero-content home-hero-content">
