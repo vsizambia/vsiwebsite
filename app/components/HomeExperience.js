@@ -1,25 +1,46 @@
 "use client";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-const nav=[["WHO WE ARE","who-we-are","#ef7622"],["OUR VISION","our-vision","#009bd7"],["OUR MISSION","our-mission","#419b49"],["OUR TARGET AUDIENCE","target-audience","#a7193d"],["SERVICE PILLARS","service-pillars","#079ed0"],["IMPACT & EVIDENCE","impact-evidence","#f5b82e"],["NEWS","news","#a7193d"],["PARTNERS","partners","#079ed0"],["TEAM","team","#a7193d"]];
-const pillars=["Advocacy and public policy engagement","Leadership development","Research and evidence generation","Innovation","Community engagement"];
-export default function HomeExperience(){return <div className="vsi-new-home">
-<section className="vsi-home-hero" aria-label="Visionary Students Initiative">
-<div className="vsi-home-hero-bg" role="img" aria-label="VSI team and community representatives"/><div className="vsi-home-hero-shade"/>
-<nav className="vsi-home-side-nav" aria-label="Explore VSI">{nav.map(([label,id,color])=><a key={id} href={`#${id}`} style={{backgroundColor:color}}>{label}</a>)}</nav>
-<a className="vsi-home-brand" href="/" aria-label="Visionary Students Initiative home"><Image src="/images/VSI LOGO white.png" alt="Visionary Students Initiative" width={300} height={120} priority/></a>
-<div className="vsi-home-hero-copy"><p>VISION. LEADERSHIP. ACTION.</p><h1>VISIONARY<br/>STUDENTS<br/>INITIATIVE</h1><a href="#who-we-are" className="vsi-home-explore">EXPLORE VSI</a></div>
-<div className="vsi-home-address"><address>Plot No. 9173, Ben Bella Road<br/>Peace Embassy, Lusaka</address><div className="vsi-home-legal"><a href="/privacy-policy">Privacy Policy</a><a href="/data-protection">Data Protection Policy</a><a href="/legal-status">Legal Status</a></div></div>
-</section>
-<main className="vsi-home-content">
-<section id="who-we-are" className="vsi-home-section vsi-home-who"><div className="vsi-home-section-inner"><p className="vsi-home-overline">VISIONARY STUDENTS INITIATIVE</p><h2>Who We Are</h2><p>We are a youth-focused organisation working to empower students and young people to participate meaningfully in Zambia’s development. We promote policies and initiatives that give young people the knowledge, voice, skills and opportunities to shape their future.</p><a href="/discover">Discover VSI</a></div></section>
-<section id="our-vision" className="vsi-home-section vsi-home-light"><div className="vsi-home-section-inner"><p className="vsi-home-overline">OUR ASPIRATION</p><h2>Our Vision</h2><p>A Zambia where every student is empowered to lead, influence public policy, and contribute meaningfully to inclusive and sustainable national development.</p></div></section>
-<section id="our-mission" className="vsi-home-section vsi-home-mission"><div className="vsi-home-section-inner"><p className="vsi-home-overline">OUR PURPOSE</p><h2>Our Mission</h2><p>To empower students through advocacy, leadership development, research, innovation, and community engagement so they can shape public policy, strengthen democratic governance, and drive sustainable development.</p></div></section>
-<section id="target-audience" className="vsi-home-section vsi-home-light"><div className="vsi-home-section-inner"><p className="vsi-home-overline">WHO WE SERVE</p><h2>Our Target Audience</h2><p>Students from all walks of life, out-of-school youth, the aged, and the general public.</p></div></section>
-<section id="service-pillars" className="vsi-home-section vsi-home-pillars"><div className="vsi-home-section-inner"><p className="vsi-home-overline">HOW WE WORK</p><h2>Service Pillars</h2><ul>{pillars.map(p=><li key={p}>{p}</li>)}</ul><a href="/projects">Explore our work</a></div></section>
-<section id="impact-evidence" className="vsi-home-section vsi-home-light"><div className="vsi-home-section-inner vsi-home-impact-layout"><div><p className="vsi-home-overline">RESULTS AND LEARNING</p><h2>Impact &amp; Evidence</h2><p>See the programmes, activities and community outcomes that demonstrate VSI’s work, and explore the evidence behind our efforts.</p><a href="/impact">View impact and evidence</a></div><Image src="/images/Partnerships.jpg" alt="VSI engagement with partners and stakeholders" width={620} height={400}/></div></section>
-<section id="news" className="vsi-home-section vsi-home-news"><div className="vsi-home-section-inner"><p className="vsi-home-overline">LATEST UPDATES</p><h2>News</h2><p>Read updates, announcements and stories from Visionary Students Initiative.</p><a href="/news">Visit VSI News</a></div></section>
-<section id="partners" className="vsi-home-section vsi-home-light"><div className="vsi-home-section-inner vsi-home-impact-layout"><div><p className="vsi-home-overline">WORKING TOGETHER</p><h2>Partners</h2><p>We value collaboration with public institutions, civil society, development partners, communities and the media in advancing our shared development goals.</p><a href="/discover">Learn about VSI</a></div><Image src="/images/Partnerships.jpg" alt="Partnership and stakeholder engagement" width={620} height={400}/></div></section>
-<section id="team" className="vsi-home-section vsi-home-team"><div className="vsi-home-section-inner"><p className="vsi-home-overline">THE PEOPLE BEHIND THE WORK</p><h2>Team</h2><p>Our work is advanced by a network of young leaders, volunteers and collaborators committed to student participation and community development.</p><a href="/volunteer">Join the VSI community</a></div></section>
-</main>
-<footer className="vsi-home-footer"><div className="vsi-home-footer-inner"><a href="/" aria-label="Visionary Students Initiative home"><Image src="/images/VSI LOGO white.png" alt="Visionary Students Initiative" width={210} height={84}/></a><address>Plot No. 9173, Ben Bella Road<br/>Peace Embassy, Lusaka</address><nav aria-label="Footer legal links"><a href="/privacy-policy">Privacy Policy</a><a href="/data-protection">Data Protection Policy</a><a href="/legal-status">Legal Status</a></nav><span>© {new Date().getFullYear()} Visionary Students Initiative</span></div></footer>
-</div>}
+
+const nav = [
+  { label: "WHO WE ARE", color: "#ef7622", title: "Who We Are", eyebrow: "VISIONARY STUDENTS INITIATIVE", body: "We are a youth-focused organisation working to empower students and young people to participate meaningfully in Zambia’s development. We promote policies and initiatives that give young people the knowledge, voice, skills and opportunities to shape their future.", link: "/discover", linkLabel: "DISCOVER VSI" },
+  { label: "OUR VISION", color: "#009bd7", title: "Our Vision", eyebrow: "OUR ASPIRATION", body: "A Zambia where every student is empowered to lead, influence public policy, and contribute meaningfully to inclusive and sustainable national development." },
+  { label: "OUR MISSION", color: "#419b49", title: "Our Mission", eyebrow: "OUR PURPOSE", body: "To empower students through advocacy, leadership development, research, innovation, and community engagement so they can shape public policy, strengthen democratic governance, and drive sustainable development." },
+  { label: "OUR TARGET AUDIENCE", color: "#a7193d", title: "Our Target Audience", eyebrow: "WHO WE SERVE", body: "Students from all walks of life, out-of-school youth, the aged, and the general public." },
+  { label: "SERVICE PILLARS", color: "#079ed0", title: "Service Pillars", eyebrow: "HOW WE WORK", body: "Our work is guided by five service pillars: Advocacy and public policy engagement; Leadership development; Research and evidence generation; Innovation; and Community engagement.", link: "/projects", linkLabel: "EXPLORE OUR WORK" },
+  { label: "IMPACT & EVIDENCE", color: "#f5b82e", title: "Impact & Evidence", eyebrow: "RESULTS AND LEARNING", body: "Explore the programmes, activities and community outcomes that demonstrate VSI’s work, and the evidence behind our efforts.", link: "/impact", linkLabel: "VIEW IMPACT & EVIDENCE" },
+  { label: "NEWS", color: "#a7193d", title: "News", eyebrow: "LATEST UPDATES", body: "Read updates, announcements and stories from Visionary Students Initiative.", link: "/news", linkLabel: "VISIT VSI NEWS" },
+  { label: "PARTNERS", color: "#079ed0", title: "Partners", eyebrow: "WORKING TOGETHER", body: "We value collaboration with public institutions, civil society, development partners, communities and the media in advancing our shared development goals.", link: "/discover", linkLabel: "LEARN ABOUT VSI" },
+  { label: "TEAM", color: "#a7193d", title: "Team", eyebrow: "THE PEOPLE BEHIND THE WORK", body: "Our work is advanced by a network of young leaders, volunteers and collaborators committed to student participation and community development.", link: "/volunteer", linkLabel: "JOIN THE VSI COMMUNITY" }
+];
+
+export default function HomeExperience() {
+  const [active, setActive] = useState(null);
+  useEffect(() => {
+    if (!active) return;
+    const onKeyDown = (event) => { if (event.key === "Escape") setActive(null); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [active]);
+  return <div className="vsi-new-home">
+    <section className="vsi-home-hero" aria-label="Visionary Students Initiative">
+      <div className="vsi-home-hero-bg" role="img" aria-label="VSI team and community representatives"/>
+      <div className="vsi-home-hero-shade"/>
+      <nav className="vsi-home-side-nav" aria-label="Explore VSI">
+        {nav.map((item) => <button key={item.label} type="button" style={{backgroundColor:item.color}} onClick={() => setActive(item)} aria-haspopup="dialog" aria-expanded={active?.label === item.label}>{item.label}</button>)}
+      </nav>
+      <a className="vsi-home-brand" href="/" aria-label="Visionary Students Initiative home"><Image src="/images/VSI LOGO white.png" alt="Visionary Students Initiative" width={300} height={120} priority/></a>
+      <div className="vsi-home-address"><address>Plot No. 9173, Ben Bella Road<br/>Peace Embassy, Lusaka</address><div className="vsi-home-legal"><a href="/privacy-policy">Privacy Policy</a><a href="/data-protection">Data Protection Policy</a><a href="/legal-status">Legal Status</a></div></div>
+      {active && <div className="vsi-home-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setActive(null); }}>
+        <section className="vsi-home-modal" role="dialog" aria-modal="true" aria-labelledby="vsi-home-modal-title" style={{"--popup-accent":active.color}}>
+          <button className="vsi-home-modal-close" type="button" onClick={() => setActive(null)} aria-label="Close popup">×</button>
+          <p className="vsi-home-modal-eyebrow">{active.eyebrow}</p>
+          <h2 id="vsi-home-modal-title">{active.title}</h2>
+          <div className="vsi-home-modal-rule"/>
+          <p className="vsi-home-modal-body">{active.body}</p>
+          {active.link && <a className="vsi-home-modal-link" href={active.link}>{active.linkLabel}</a>}
+        </section>
+      </div>}
+    </section>
+  </div>;
+}
