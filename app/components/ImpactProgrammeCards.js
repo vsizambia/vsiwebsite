@@ -117,19 +117,11 @@ export default function ImpactProgrammeCards({initialProgrammes}){
  const overview=useMemo(()=>{const people=activities.reduce((n,row)=>{const direct=Number(row.people_reached)||0;const gender=(Number(row.male_reached)||0)+(Number(row.female_reached)||0);const marketeers=Number(row.marketeers_reached)||0;return n+(direct||gender||marketeers)},0);const institutionKeys=new Set();activities.forEach(row=>{const name=String(row.institution_name||"").trim().toLowerCase();if(name)institutionKeys.add(name)});const institutions=institutionKeys.size;return{activities:activities.length,sessions:activities.reduce((n,row)=>n+(Number(row.sessions_conducted)||0),0),people,institutions,documents:activities.reduce((n,row)=>n+(Number(row.documents_contributed)||0),0)}},[activities]);
  if(!selected)return null;
  return <div className="impact-dashboard">
-  <div className="impact-dashboard-heading"><div><span className="impact-dashboard-kicker">IMPACT &amp; EVIDENCE</span><h2>Impact at a glance</h2></div><span className="impact-dashboard-status"><i/> Live programme register</span></div>
-  <div className="impact-kpi-grid" aria-label="Impact overview">
-   <div className="impact-kpi"><span className="impact-kpi-label">Activities conducted</span><strong><CountUp value={overview.activities}/></strong><small>Across tracked programmes</small></div>
-   <div className="impact-kpi"><span className="impact-kpi-label">Sessions conducted</span><strong><CountUp value={overview.sessions}/></strong><small>Recorded school and OVC sessions</small></div>
-   <div className="impact-kpi"><span className="impact-kpi-label">People reached</span><strong><CountUp value={overview.people}/></strong><small>Reported people reached</small></div>
-   <div className="impact-kpi"><span className="impact-kpi-label">Institutions &amp; facilities engaged</span><strong><CountUp value={overview.institutions}/></strong><small>Schools, health facilities &amp; organisations</small></div>
-   <div className="impact-kpi impact-kpi-accent"><span className="impact-kpi-label">Policy &amp; research outputs</span><strong><CountUp value={overview.documents}/></strong><small>Contributions recorded</small></div>
-  </div>
-  <div className="impact-section-heading"><div><span>PROGRAMME PERFORMANCE</span><h3>Where the work is happening</h3></div><span>{programmes.length} programmes tracked</span></div>
+  <div className="impact-section-heading impact-section-heading-primary"><div><span>PROGRAMME PERFORMANCE</span><h3>Where the work is happening</h3></div><span>{programmes.length} programmes tracked</span></div>
   <div className="impact-dashboard-shell">
    <aside className="impact-programme-nav" aria-label="Impact programmes">
     <div className="impact-nav-heading"><span>PROGRAMMES</span><small>Select a programme</small></div>
-    {programmes.map(programme=><button type="button" className={programme.programme_key===selectedKey?"is-active":""} onClick={()=>setSelectedKey(programme.programme_key)} key={programme.programme_key}><span className="impact-nav-number">{programme.number}</span><span><strong>{programme.title}</strong><small>{programme.category}</small></span><b>→</b></button>)}
+    {programmes.map(programme=><button type="button" className={programme.programme_key===selectedKey?"is-active":""} onClick={()=>setSelectedKey(programme.programme_key)} key={programme.programme_key}><span className="impact-nav-number">{programme.number}</span><span><strong>{programme.title}</strong><small>{programme.category}</small></span></button>)}
    </aside>
    <section className="impact-detail-panel">
     <header className="impact-detail-header"><div><span className="impact-detail-kicker">{selected.category}</span><h3>{selected.title}</h3><p>{selected.description}</p></div><span className="impact-live-chip"><CountUp value={detail.count}/> recorded {detail.count===1?"activity":"activities"}</span></header>
