@@ -320,3 +320,10 @@
     flex-direction:column;
   }
 }
+
+
+/* Full-width inner dashboards (2027 calendar and Impact & Evidence) soften
+   beneath the shared navigation popup while the sidebar and popup stay sharp. */
+.vsi-inner-dashboard-content{transition:filter .22s ease}
+.vsi-inner-page:has(.vsi-inner-modal) .vsi-inner-dashboard-content{filter:blur(4px)}
+@media(prefers-reduced-motion:reduce){.vsi-inner-dashboard-content{transition:none}}
