@@ -75,3 +75,14 @@
   .vsi-home-modal-backdrop{padding:12px}
   .vsi-home-modal{width:100%;max-width:100%}
 }
+
+
+/* Lower the mobile logo and navigation by one button-height step. */
+@media(max-width:760px){
+  .vsi-home-brand{top:64px}
+  .vsi-home-side-nav{top:136px}
+}
+@media(max-width:420px){
+  .vsi-home-brand{top:61px}
+  .vsi-home-side-nav{top:129px}
+}
