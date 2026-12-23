@@ -25,6 +25,18 @@ const slides = [
     src: "/images/vsi volunteers 1.jpg",
     alt: "VSI volunteers demonstrating youth volunteerism",
   },
+  {
+    src: "/images/vsi-parliament.jpg",
+    alt: "VSI engagement with Parliament and public institutions",
+  },
+  {
+    src: "/images/vsi-school-programme.jpg",
+    alt: "VSI school-based programme with students",
+  },
+  {
+    src: "/images/vsikzc (34).JPG",
+    alt: "VSI Keep Zambia Clean, Green and Healthy community activity",
+  },
 ];
 
 export default function ProjectsPage() {
