@@ -96,3 +96,8 @@
 }
 
 .vsi-home-modal-actions{position:relative;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+
+
+.vsi-home-hero-bg{background-image:none}
+.vsi-home-hero-bg img{object-fit:cover;object-position:center}
+@media(max-width:760px){.vsi-home-hero-bg img{object-position:58% center}}
