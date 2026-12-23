@@ -86,3 +86,11 @@
   .vsi-home-brand{top:61px}
   .vsi-home-side-nav{top:129px}
 }
+
+
+/* Desktop: hover previews stay interactive without covering the navigation;
+   clicking a section pins its popup until the close control is used. */
+@media(min-width:761px) and (hover:hover) and (pointer:fine){
+  .vsi-home-modal-backdrop{pointer-events:none}
+  .vsi-home-modal{pointer-events:auto}
+}
