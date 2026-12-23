@@ -167,3 +167,13 @@
     min-width:calc(100% + 2px);
   }
 }
+
+
+/* Inner pages use a clean HTML/CSS navy canvas, not a background image. */
+.vsi-inner-main{
+  background-image:none!important;
+  background-color:#0b2568!important;
+}
+.vsi-inner-main:before{
+  background:transparent!important;
+}
