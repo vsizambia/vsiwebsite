@@ -1,0 +1,42 @@
+.vsi-inner-page{min-height:100svh;display:grid;grid-template-columns:13.2% minmax(0,1fr);background:#173a82;color:#fff}
+.vsi-inner-sidebar{position:relative;z-index:2;min-height:100svh;padding:34px 0 22px;background:#fff;color:#173a82;display:flex;flex-direction:column;align-items:center}
+.vsi-inner-logo{display:block;width:82%;max-width:175px;margin:0 auto 42px}
+.vsi-inner-logo img{display:block;width:100%;height:auto;object-fit:contain}
+.vsi-inner-nav{width:42%;min-width:66px;display:flex;flex-direction:column}
+.vsi-inner-nav a{min-height:58px;padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:clamp(7px,.62vw,10px);font-weight:850;line-height:1.15;text-decoration:none;overflow-wrap:anywhere;transition:filter .2s ease}
+.vsi-inner-nav a:hover,.vsi-inner-nav a:focus-visible{filter:brightness(1.13);outline:2px solid #173a82;outline-offset:2px}
+.vsi-inner-contact{margin-top:auto;width:100%;padding:20px 8px 0;text-align:center}
+.vsi-inner-contact address{font-style:normal;font-size:clamp(8px,.72vw,11px);line-height:1.45;color:#173a82}
+.vsi-inner-legal{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:10px}
+.vsi-inner-legal a{padding:4px 5px;background:#d8bd80;color:#173a82;font-size:clamp(6px,.52vw,8px);line-height:1.15;text-decoration:none}
+.vsi-inner-legal a:nth-child(2){background:#54a8b2;color:#fff}
+.vsi-inner-legal a:nth-child(3){background:#e5a72c}
+.vsi-inner-main{position:relative;isolation:isolate;min-width:0;min-height:100svh;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,5fr);background:#173a82 url("/images/vsi-inner-pages-backgound.jpg") center/cover no-repeat}
+.vsi-inner-main:before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(13,43,111,.35)}
+.vsi-inner-copy{position:relative;z-index:1;min-width:0;min-height:100svh;padding:clamp(34px,4vw,64px) clamp(22px,2.6vw,42px);display:flex;flex-direction:column;justify-content:center;color:#fff}
+.vsi-inner-copy h1{margin:0 0 22px;color:#ffc629;font-size:clamp(34px,4.1vw,58px);line-height:1.04;letter-spacing:-.025em;font-weight:900;text-transform:uppercase}
+.vsi-inner-copy p{margin:0 0 18px;color:#fff;font-size:clamp(12px,1vw,15px);line-height:1.52}
+.vsi-inner-copy p strong{font-weight:900}
+.vsi-inner-slideshow{position:relative;min-width:0;min-height:100svh;overflow:hidden;background:rgba(16,49,123,.16)}
+.vsi-inner-slide{position:absolute;inset:0;opacity:0;animation:vsiInnerSlideFade 36s infinite;animation-delay:calc(var(--slide-index)*6s)}
+.vsi-inner-slide img{object-fit:cover;object-position:center}
+.vsi-inner-slide-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(17,49,119,.18),rgba(17,49,119,.04) 28%,rgba(17,49,119,.08))}
+@keyframes vsiInnerSlideFade{0%,3%{opacity:0}8%,19%{opacity:1}24%,100%{opacity:0}}
+@media(max-width:760px){
+ .vsi-inner-page{display:flex;flex-direction:column}
+ .vsi-inner-sidebar{min-height:0;padding:12px 12px 10px;display:grid;grid-template-columns:94px minmax(0,1fr);gap:10px;align-items:center}
+ .vsi-inner-logo{width:88px;margin:0}
+ .vsi-inner-nav{width:100%;min-width:0;display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:3px;padding:5px 0}
+ .vsi-inner-nav a{flex:0 0 68px;min-height:48px;font-size:7px;padding:5px 3px}
+ .vsi-inner-contact{grid-column:1/-1;margin:0;padding:4px 0 0;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .vsi-inner-contact address{font-size:9px}
+ .vsi-inner-legal{justify-content:flex-end;margin:0}
+ .vsi-inner-legal a{font-size:6px;padding:4px}
+ .vsi-inner-main{min-height:0;display:flex;flex-direction:column;background-position:center}
+ .vsi-inner-copy{min-height:0;padding:44px 24px 38px}
+ .vsi-inner-copy h1{font-size:clamp(36px,10vw,52px)}
+ .vsi-inner-copy p{font-size:14px;line-height:1.65}
+ .vsi-inner-slideshow{min-height:58vw;height:58vw;max-height:420px}
+ .vsi-inner-slide img{object-fit:cover}
+}
+@media(prefers-reduced-motion:reduce){.vsi-inner-slide{animation:none;opacity:0}.vsi-inner-slide:first-child{opacity:1}}
