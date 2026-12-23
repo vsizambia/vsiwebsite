@@ -245,3 +245,10 @@
 @media(max-width:640px){
   .vsi-inner-modal{width:100%;max-width:420px;padding:30px 21px}
 }
+
+
+/* When an inner-page navigation popup is open, soften only the editorial
+   content. Keep the photo slider and the entire sidebar/navigation crisp. */
+.vsi-inner-copy{transition:filter .22s ease}
+.vsi-inner-page:has(.vsi-inner-modal) .vsi-inner-copy{filter:blur(4px)}
+@media(prefers-reduced-motion:reduce){.vsi-inner-copy{transition:none}}
