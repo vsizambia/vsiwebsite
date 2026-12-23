@@ -3,15 +3,15 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 
 const nav = [
-  { label: "WHO WE ARE", color: "#ef7622", title: "Who We Are", eyebrow: "VISIONARY STUDENTS INITIATIVE", body: "We are a youth-focused organisation working to empower students and young people to participate meaningfully in Zambia’s development. We promote policies and initiatives that give young people the knowledge, voice, skills and opportunities to shape their future.", link: "/discover", linkLabel: "DISCOVER VSI" },
+  { label: "WHO WE ARE", color: "#ef7622", title: "Who We Are", eyebrow: "VISIONARY STUDENTS INITIATIVE", body: "We are a youth-focused organisation working to empower students and young people to participate meaningfully in Zambia’s development. We promote policies and initiatives that give young people the knowledge, voice, skills and opportunities to shape their future.", link: "/discover", linkLabel: "Learn more about us" },
   { label: "OUR VISION", color: "#009bd7", title: "Our Vision", eyebrow: "OUR ASPIRATION", body: "A Zambia where every student is empowered to lead, influence public policy, and contribute meaningfully to inclusive and sustainable national development." },
   { label: "OUR MISSION", color: "#419b49", title: "Our Mission", eyebrow: "OUR PURPOSE", body: "To empower students through advocacy, leadership development, research, innovation, and community engagement so they can shape public policy, strengthen democratic governance, and drive sustainable development." },
   { label: "OUR TARGET AUDIENCE", color: "#a7193d", title: "Our Target Audience", eyebrow: "WHO WE SERVE", body: "Students from all walks of life, out-of-school youth, the aged, and the general public." },
   { label: "SERVICE PILLARS", color: "#079ed0", title: "Service Pillars", eyebrow: "HOW WE WORK", body: "Our work is guided by five service pillars: Advocacy and public policy engagement; Leadership development; Research and evidence generation; Innovation; and Community engagement.", link: "/projects", linkLabel: "EXPLORE OUR WORK" },
   { label: "IMPACT & EVIDENCE", color: "#f5b82e", title: "Impact & Evidence", eyebrow: "RESULTS AND LEARNING", body: "Explore the programmes, activities and community outcomes that demonstrate VSI’s work, and the evidence behind our efforts.", link: "/impact", linkLabel: "VIEW IMPACT & EVIDENCE" },
   { label: "NEWS", color: "#a7193d", title: "News", eyebrow: "LATEST UPDATES", body: "Read updates, announcements and stories from Visionary Students Initiative.", link: "/news", linkLabel: "VISIT VSI NEWS" },
-  { label: "PARTNERS", color: "#079ed0", title: "Partners", eyebrow: "WORKING TOGETHER", body: "We value collaboration with public institutions, civil society, development partners, communities and the media in advancing our shared development goals.", link: "/discover", linkLabel: "LEARN ABOUT VSI" },
-  { label: "TEAM", color: "#a7193d", title: "Team", eyebrow: "THE PEOPLE BEHIND THE WORK", body: "Our work is advanced by a network of young leaders, volunteers and collaborators committed to student participation and community development.", link: "/volunteer", linkLabel: "JOIN THE VSI COMMUNITY" }
+  { label: "PARTNERS", color: "#079ed0", title: "Partners", eyebrow: "WORKING TOGETHER", body: "We value collaboration with public institutions, civil society, development partners, communities and the media in advancing our shared development goals.", link: "/discover", linkLabel: "List of VSI Partners" },
+  { label: "TEAM", color: "#a7193d", title: "Team", eyebrow: "THE PEOPLE BEHIND THE WORK", body: "Our work is advanced by a network of young leaders, volunteers and collaborators committed to student participation and community development.", links: [{ label: "Core Team & Volunteers", href: "/discover" }, { label: "Join the Team", href: "/volunteer/apply" }] }
 ];
 
 export default function HomeExperience() {
@@ -45,7 +45,7 @@ export default function HomeExperience() {
           <h2 id="vsi-home-modal-title">{active.title}</h2>
           <div className="vsi-home-modal-rule"/>
           <p className="vsi-home-modal-body">{active.body}</p>
-          {active.link && <a className="vsi-home-modal-link" href={active.link}>{active.linkLabel}</a>}
+          {active.links ? <div className="vsi-home-modal-actions">{active.links.map((link) => <a className="vsi-home-modal-link" href={link.href} key={link.label}>{link.label}</a>)}</div> : active.link && <a className="vsi-home-modal-link" href={active.link}>{active.linkLabel}</a>}
         </section>
       </div>}
     </section>
