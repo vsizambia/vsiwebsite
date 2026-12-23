@@ -40,3 +40,19 @@
   .vsi-home-side-nav button{min-height:36px;font-size:7.5px}
   .vsi-home-address{left:9px;bottom:10px;width:148px}
 }
+
+
+/* Refine mobile spacing while restoring the original slim left-side navigation. */
+@media(max-width:760px){
+  .vsi-home-brand{left:10px;right:auto;width:112px}
+  .vsi-home-side-nav{left:14px;top:88px;width:64px}
+  .vsi-home-side-nav button{width:100%;min-height:48px;padding:5px 3px;font-size:8px;line-height:1.15}
+  .vsi-home-address{left:14px;right:auto;width:160px;text-align:left}
+  .vsi-home-legal{justify-content:flex-start}
+}
+@media(max-width:420px){
+  .vsi-home-brand{left:8px;width:104px}
+  .vsi-home-side-nav{left:9px;top:81px;width:59px}
+  .vsi-home-side-nav button{min-height:44px;font-size:7px}
+  .vsi-home-address{left:9px;width:150px}
+}
