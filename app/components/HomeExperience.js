@@ -14,7 +14,7 @@ const sections = [
   {
     id: "who-we-are",
     cardTitle: "Who We Are",
-    cardDescription: "Our mission, values and the people behind VSI.",
+    cardDescription: "To empower students to become active citizens and ethical leaders who influence public policy and contribute to Zambia’s sustainable and inclusive development.",
     description: "We promote policies and initiatives that give young people the knowledge, voice, skills and opportunities to participate meaningfully in Zambia’s future.",
     alt: "Students participating in a civic engagement activity",
     learnMore: "/discover",
@@ -22,7 +22,7 @@ const sections = [
   {
     id: "vsi-in-action",
     cardTitle: "Our Vision",
-    cardDescription: "Projects, programmes and real change in communities.",
+    cardDescription: "A Zambia where every student is empowered to lead, influence public policy, and contribute meaningfully to inclusive and sustainable national development.",
     description: "From school-based initiatives to community engagement, we create opportunities for young people to learn, lead and make a practical difference.",
     alt: "VSI volunteers taking part in a community activity",
     learnMore: "/projects",
@@ -30,7 +30,7 @@ const sections = [
   {
     id: "impact",
     cardTitle: "Our Mission",
-    cardDescription: "Our progress, outcomes and what we’ve learned.",
+    cardDescription: "To empower students through advocacy, leadership development, research, innovation, and community engagement so they can shape public policy, strengthen democratic governance, and drive sustainable development.",
     description: "Explore VSI projects, the people they reach and the lessons that help strengthen youth participation and community-led change.",
     alt: "VSI research and advocacy work",
     learnMore: "/impact",
@@ -38,7 +38,7 @@ const sections = [
   {
     id: "community-voices",
     cardTitle: "Our Beneficiaries",
-    cardDescription: "Stories from the people we work with.",
+    cardDescription: "Students from all walks of life, out-of-school youth, the aged, and the general public.",
     description: "Discover stories, perspectives and updates from students, volunteers and communities working towards a more inclusive future.",
     alt: "Young people participating in community action",
     learnMore: "/news",
