@@ -150,3 +150,20 @@
     white-space:nowrap;
   }
 }
+
+
+/* Ensure the blue inner-page canvas touches the white sidebar with no hairline gap. */
+@media(min-width:901px){
+  .vsi-inner-page{
+    column-gap:0!important;
+    gap:0!important;
+  }
+  .vsi-inner-sidebar{
+    border-right:0!important;
+    margin-right:0!important;
+  }
+  .vsi-inner-main{
+    margin-left:-2px!important;
+    min-width:calc(100% + 2px);
+  }
+}
