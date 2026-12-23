@@ -430,13 +430,12 @@
    keep the month grid to seven compact columns, and make the agenda the
    readable event list below it. */
 @media(max-width:900px){
-  :global(.vsi-inner-main.vsi-inner-main-full){padding:16px 14px 28px!important}
-  :global(.vsi-inner-main.vsi-inner-main-full) .page{
+  .page{
     width:100%;
     min-height:0;
     height:auto;
     box-sizing:border-box;
-    padding:0!important;
+    padding:16px 14px 28px!important;
     overflow:visible;
   }
   .calendarShell{grid-template-columns:minmax(0,1fr);min-height:0}
@@ -444,8 +443,7 @@
   .timelineWrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 }
 @media(max-width:560px){
-  :global(.vsi-inner-main.vsi-inner-main-full){padding:12px 10px 22px!important}
-  :global(.vsi-inner-main.vsi-inner-main-full) .page{padding:0!important}
+  .page{padding:12px 10px 22px!important}
   .hero{
     padding:14px 12px!important;
     margin:0 0 10px!important;
@@ -578,7 +576,7 @@
   .eventActions{min-width:0}
 }
 @media(max-width:360px){
-  :global(.vsi-inner-main.vsi-inner-main-full){padding:10px 7px 18px!important}
+  .page{padding:10px 7px 18px!important}
   .primaryActions{grid-template-columns:minmax(0,1fr) auto 30px 30px;gap:4px}
   .newEvent{font-size:10px;padding:8px 5px}
   .today,.arrow{padding:7px 5px}
