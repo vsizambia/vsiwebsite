@@ -31,7 +31,9 @@ export default function HomeExperience() {
   }, [active]);
   return <div className="vsi-new-home">
     <section className="vsi-home-hero" aria-label="Visionary Students Initiative">
-      <div className="vsi-home-hero-bg" role="img" aria-label="VSI team and community representatives"/>
+      <div className="vsi-home-hero-bg">
+        <Image src="/images/Landing page background image.jpg" alt="" fill priority sizes="100vw" quality={82} style={{objectFit:"cover",objectPosition:"center"}}/>
+      </div>
       <div className="vsi-home-hero-shade"/>
       <nav className="vsi-home-side-nav" aria-label="Explore VSI">
         {nav.map((item) => <button key={item.label} type="button" style={{backgroundColor:item.color}} onMouseEnter={() => hoverItem(item)} onClick={() => clickItem(item)} aria-haspopup="dialog" aria-expanded={active?.label === item.label}>{item.label}</button>)}
