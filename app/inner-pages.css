@@ -271,3 +271,19 @@
   .vsi-inner-slide{animation:none;transform:none;opacity:0}
   .vsi-inner-slide:first-child{opacity:1}
 }
+
+
+/* Carousel-style push: each photo enters from the right, holds, then is
+   pushed off to the left as the next photo enters from the right. */
+.vsi-inner-slide{
+  opacity:1;
+  animation:vsiInnerSlideMove 30s linear infinite both;
+  animation-delay:calc(var(--slide-index)*6s);
+  will-change:transform;
+}
+@keyframes vsiInnerSlideMove{
+  0%{transform:translateX(100%)}
+  2%{transform:translateX(0)}
+  20%{transform:translateX(0)}
+  22%,100%{transform:translateX(-100%)}
+}
