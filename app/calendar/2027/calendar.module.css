@@ -265,14 +265,13 @@
 
 /* Shared VSI inner-page treatment: the calendar remains a functional workspace
    on the navy canvas, with crisp white calendar and data surfaces. */
-:global(.vsi-inner-main.vsi-inner-main-full){
+:global(.vsi-inner-main.vsi-inner-main-full) .page{
   display:block;
   min-height:100svh;
   padding:clamp(16px,2vw,30px);
   overflow-x:hidden;
   background:#0b2568!important;
 }
-:global(.vsi-inner-dashboard-content){width:100%;max-width:1700px;margin:0 auto}
 .page{max-width:none!important;width:100%;margin:0!important;padding:0!important;color:#17314d;background:transparent!important}
 .hero{background:transparent!important;color:#fff!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.2)!important;border-radius:0!important;padding:0 0 17px!important;margin:0 0 16px!important;box-shadow:none!important}
 .heroKicker{color:#d2bd98!important}
@@ -307,10 +306,10 @@
 .active{background:#3c6997;border-color:#d2bd98}
 .printButton:hover,.today:hover,.arrow:hover,.tab:hover{background:#f7f3eb!important;border-color:#d2bd98!important}
 @media(max-width:900px){
-  :global(.vsi-inner-main.vsi-inner-main-full){padding:20px 14px 28px}
+  :global(.vsi-inner-main.vsi-inner-main-full) .page{padding:20px 14px 28px}
 }
 @media(max-width:560px){
-  :global(.vsi-inner-main.vsi-inner-main-full){padding:16px 10px 24px}
+  :global(.vsi-inner-main.vsi-inner-main-full) .page{padding:16px 10px 24px}
   .hero{padding-bottom:12px!important}
   .hero h1{font-size:25px!important}
 }
