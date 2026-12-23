@@ -22,3 +22,21 @@
   .vsi-home-modal-backdrop{justify-content:flex-start;padding:32px 0 32px clamp(145px,12.5vw,205px);background:transparent;backdrop-filter:none}
   .vsi-home-modal{width:min(570px,calc(100vw - clamp(145px,12.5vw,205px) - 45vw));min-width:390px;max-width:570px;min-height:280px}
 }
+
+
+/* Mobile composition: logo, navigation, then contact details in one left column. */
+@media(max-width:760px){
+  .vsi-home-brand{top:16px;left:14px;right:auto;width:132px}
+  .vsi-home-side-nav{left:14px;top:88px;transform:none;width:142px}
+  .vsi-home-side-nav button{width:100%;min-height:38px;padding:5px 8px;font-size:8px;line-height:1.15}
+  .vsi-home-address{left:14px;right:auto;bottom:13px;width:155px;text-align:left}
+  .vsi-home-address address{font-size:10px;line-height:1.35}
+  .vsi-home-legal{justify-content:flex-start;gap:4px;margin-top:7px}
+  .vsi-home-legal a{font-size:7px;padding:4px 5px}
+}
+@media(max-width:420px){
+  .vsi-home-brand{top:13px;left:9px;width:122px}
+  .vsi-home-side-nav{left:9px;top:81px;width:136px}
+  .vsi-home-side-nav button{min-height:36px;font-size:7.5px}
+  .vsi-home-address{left:9px;bottom:10px;width:148px}
+}
