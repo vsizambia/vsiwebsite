@@ -21,7 +21,7 @@ const sections = [
   },
   {
     id: "vsi-in-action",
-    cardTitle: "VSI in Action",
+    cardTitle: "Our Vision",
     cardDescription: "Projects, programmes and real change in communities.",
     description: "From school-based initiatives to community engagement, we create opportunities for young people to learn, lead and make a practical difference.",
     alt: "VSI volunteers taking part in a community activity",
@@ -29,7 +29,7 @@ const sections = [
   },
   {
     id: "impact",
-    cardTitle: "Impact & Evidence",
+    cardTitle: "Our Mission",
     cardDescription: "Our progress, outcomes and what we’ve learned.",
     description: "Explore VSI projects, the people they reach and the lessons that help strengthen youth participation and community-led change.",
     alt: "VSI research and advocacy work",
@@ -37,7 +37,7 @@ const sections = [
   },
   {
     id: "community-voices",
-    cardTitle: "Community Voices",
+    cardTitle: "Our Beneficiaries",
     cardDescription: "Stories from the people we work with.",
     description: "Discover stories, perspectives and updates from students, volunteers and communities working towards a more inclusive future.",
     alt: "Young people participating in community action",
