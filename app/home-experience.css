@@ -94,3 +94,5 @@
   .vsi-home-modal-backdrop{pointer-events:none}
   .vsi-home-modal{pointer-events:auto}
 }
+
+.vsi-home-modal-actions{position:relative;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
