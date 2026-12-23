@@ -327,3 +327,40 @@
 .vsi-inner-dashboard-content{transition:filter .22s ease}
 .vsi-inner-page:has(.vsi-inner-modal) .vsi-inner-dashboard-content{filter:blur(4px)}
 @media(prefers-reduced-motion:reduce){.vsi-inner-dashboard-content{transition:none}}
+
+
+.vsi-programmes-calendar-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  align-self:flex-start;
+  width:max-content;
+  max-width:100%;
+  box-sizing:border-box;
+  margin-top:22px;
+  padding:13px 19px;
+  background:#d8bd80;
+  color:#102d50;
+  border:1px solid #f0dba8;
+  text-decoration:none;
+  text-align:center;
+  font-size:10px;
+  line-height:1.25;
+  font-weight:900;
+  letter-spacing:.09em;
+  transition:filter .2s ease,transform .2s ease;
+}
+.vsi-programmes-calendar-link:hover,
+.vsi-programmes-calendar-link:focus-visible{
+  filter:brightness(1.08);
+  transform:translateY(-2px);
+  outline:2px solid #fff;
+  outline-offset:3px;
+}
+@media(max-width:640px){
+  .vsi-programmes-calendar-link{
+    margin-top:18px;
+    padding:12px 15px;
+    font-size:9px;
+  }
+}
