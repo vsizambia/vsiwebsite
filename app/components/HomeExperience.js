@@ -15,10 +15,10 @@ const nav = [
 ];
 
 export default function HomeExperience() {
-  const [active, setActive] = useState(null);
+  const [active, setActive] = useState(null);\n  const [pinned, setPinned] = useState(false);\n  const closePopup = () => { setActive(null); setPinned(false); };\n  const hoverItem = (item) => {\n    if (pinned || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;\n    setActive(item);\n  };\n  const clickItem = (item) => { setActive(item); setPinned(true); };
   useEffect(() => {
     if (!active) return;
-    const onKeyDown = (event) => { if (event.key === "Escape") setActive(null); };
+    const onKeyDown = (event) => { if (event.key === "Escape") closePopup(); };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [active]);
@@ -27,13 +27,13 @@ export default function HomeExperience() {
       <div className="vsi-home-hero-bg" role="img" aria-label="VSI team and community representatives"/>
       <div className="vsi-home-hero-shade"/>
       <nav className="vsi-home-side-nav" aria-label="Explore VSI">
-        {nav.map((item) => <button key={item.label} type="button" style={{backgroundColor:item.color}} onClick={() => setActive(item)} aria-haspopup="dialog" aria-expanded={active?.label === item.label}>{item.label}</button>)}
+        {nav.map((item) => <button key={item.label} type="button" style={{backgroundColor:item.color}} onMouseEnter={() => hoverItem(item)} onClick={() => clickItem(item)} aria-haspopup="dialog" aria-expanded={active?.label === item.label}>{item.label}</button>)}
       </nav>
       <a className="vsi-home-brand" href="/" aria-label="Visionary Students Initiative home"><Image src="/images/VSI LOGO white.png" alt="Visionary Students Initiative" width={300} height={120} priority/></a>
       <div className="vsi-home-address"><address>Plot No. 9173, Ben Bella Road<br/>Peace Embassy, Lusaka</address><div className="vsi-home-legal"><a href="/privacy-policy">Privacy Policy</a><a href="/data-protection">Data Protection Policy</a><a href="/legal-status">Legal Status</a></div></div>
-      {active && <div className="vsi-home-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setActive(null); }}>
+      {active && <div className="vsi-home-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && pinned) closePopup(); }}>
         <section className="vsi-home-modal" role="dialog" aria-modal="true" aria-labelledby="vsi-home-modal-title" style={{"--popup-accent":active.color}}>
-          <button className="vsi-home-modal-close" type="button" onClick={() => setActive(null)} aria-label="Close popup">×</button>
+          <button className="vsi-home-modal-close" type="button" onClick={closePopup} aria-label="Close popup">×</button>
           <p className="vsi-home-modal-eyebrow">{active.eyebrow}</p>
           <h2 id="vsi-home-modal-title">{active.title}</h2>
           <div className="vsi-home-modal-rule"/>
