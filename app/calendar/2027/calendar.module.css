@@ -404,3 +404,23 @@
     flex:1 1 auto;
   }
 }
+
+
+/* Final desktop override: keep the inset and flex sizing after hydration.
+   This selector intentionally matches the specificity of the shared full-width
+   page rule above so its min-height, display and padding cannot revert. */
+@media(min-width:901px){
+  :global(.vsi-inner-main.vsi-inner-main-full) .page{
+    display:flex;
+    flex-direction:column;
+    box-sizing:border-box;
+    width:100%;
+    max-width:none;
+    height:100%;
+    min-height:0;
+    margin:0;
+    padding:18px;
+    flex:1 1 auto;
+    overflow:hidden;
+  }
+}
