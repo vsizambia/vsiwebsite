@@ -261,3 +261,56 @@
 .day,.dayMuted{background:#fff!important}
 .timelineRow .cell{background:#fff!important}
 .timelineRow .timelineName{background:#f6f1e6!important}
+
+
+/* Shared VSI inner-page treatment: the calendar remains a functional workspace
+   on the navy canvas, with crisp white calendar and data surfaces. */
+:global(.vsi-inner-main.vsi-inner-main-full){
+  display:block;
+  min-height:100svh;
+  padding:clamp(16px,2vw,30px);
+  overflow-x:hidden;
+  background:#0b2568!important;
+}
+:global(.vsi-inner-dashboard-content){width:100%;max-width:1700px;margin:0 auto}
+.page{max-width:none!important;width:100%;margin:0!important;padding:0!important;color:#17314d;background:transparent!important}
+.hero{background:transparent!important;color:#fff!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.2)!important;border-radius:0!important;padding:0 0 17px!important;margin:0 0 16px!important;box-shadow:none!important}
+.heroKicker{color:#d2bd98!important}
+.hero h1{color:#fff!important;font-size:clamp(27px,3vw,38px)!important;letter-spacing:-.035em!important}
+.heroOrb{border-radius:0!important;border-color:rgba(210,189,152,.55)!important;color:#d2bd98!important;background:rgba(210,189,152,.08)!important;box-shadow:none!important}
+.outlookToolbar,.calendarShell,.panel{border-radius:0!important;box-shadow:none!important}
+.outlookToolbar{border-color:#dfe5eb;background:#fff}
+.calendarShell,.panel{border:1px solid #dfe5eb;background:#fff}
+.sidebar{background:#f7f5ef;border-right-color:#e6dfd2}
+.sidebar h3{color:#79694b}
+.calendarDot{border-radius:0;background:#d2bd98!important}
+.miniGrid button{border-radius:0}
+.monthCanvasHead,.listPanelHead{background:#f4eddd;border-bottom-color:#e6ddca}
+.monthCanvasHead h2{color:#0b3052}
+.weekday{background:#123d5c;color:#fff;border-bottom-color:#123d5c}
+.day,.dayMuted{background:#fff!important;border-color:#e5e9ee}
+.dayNumber{color:#0b3052;font-weight:800}
+.dayMuted .dayNumber{color:#aeb9c3}
+.event{border-radius:0!important}
+.eventListCard,.eventDateTile,.viewDetailsButton,.impactChip,.eventCountPill,.collapseButton,.groupKpi,.groupKpiSwatches{border-radius:0!important}
+.eventListCard{box-shadow:none!important;background:#fff!important;border-color:#e1e6eb!important}
+.eventDateTile{border-color:#d2bd98!important}
+.programmeBadge{border-radius:0!important}
+.eventCountPill{background:#f4eddd;color:#765f2c}
+.eventGroupHead h3{color:#0b3052}
+.groupKpi{box-shadow:none!important}
+.timelineHead,.timelineRow .cell,.timelineName,.bar{border-radius:0!important}
+.timelineName{background:#f6f1e6}
+.details{border-radius:0!important}
+.close{border-radius:0!important}
+.today,.arrow,.printButton,.tab,.select,.search,.sideSelect,.newEvent{border-radius:0!important}
+.active{background:#3c6997;border-color:#d2bd98}
+.printButton:hover,.today:hover,.arrow:hover,.tab:hover{background:#f7f3eb!important;border-color:#d2bd98!important}
+@media(max-width:900px){
+  :global(.vsi-inner-main.vsi-inner-main-full){padding:20px 14px 28px}
+}
+@media(max-width:560px){
+  :global(.vsi-inner-main.vsi-inner-main-full){padding:16px 10px 24px}
+  .hero{padding-bottom:12px!important}
+  .hero h1{font-size:25px!important}
+}
