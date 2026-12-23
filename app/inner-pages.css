@@ -227,3 +227,21 @@
 .vsi-inner-modal{width:100%;max-width:460px;padding:34px 24px}
 }
 @media(prefers-reduced-motion:reduce){.vsi-inner-nav button{transition:none}}
+
+
+/* Click-only navigation panels, with a more compact desktop footprint. */
+.vsi-inner-modal-backdrop{padding-left:clamp(145px,12.5vw,205px)}
+.vsi-inner-modal{
+  width:min(460px,calc(100vw - clamp(145px,12.5vw,205px) - 45vw));
+  min-width:340px;max-width:460px;min-height:240px;padding:28px clamp(26px,3vw,40px);
+}
+.vsi-inner-modal h2{font-size:clamp(27px,3.2vw,38px)}
+.vsi-inner-modal-rule{margin:16px 0}
+.vsi-inner-modal-body{font-size:clamp(14px,1.2vw,16px);line-height:1.6;margin-bottom:18px}
+.vsi-inner-modal-link{padding:10px 14px}
+@media(max-width:900px){
+  .vsi-inner-modal{width:min(100%,440px);min-width:0;max-width:440px;padding:32px 24px}
+}
+@media(max-width:640px){
+  .vsi-inner-modal{width:100%;max-width:420px;padding:30px 21px}
+}
