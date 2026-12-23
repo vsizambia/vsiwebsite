@@ -14,13 +14,12 @@ const navigation = [
 export default function InnerPageNavigation(){
 const [active,setActive]=useState(null);const [pinned,setPinned]=useState(false);
 const closePopup=()=>{setActive(null);setPinned(false)};
-const hoverItem=item=>{if(pinned||!window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;setActive(item)};
 const clickItem=item=>{setActive(item);setPinned(true)};
 useEffect(()=>{if(!active)return;const onKeyDown=e=>{if(e.key==="Escape")closePopup()};window.addEventListener("keydown",onKeyDown);return()=>window.removeEventListener("keydown",onKeyDown)},[active]);
-const buttons=mobile=>navigation.map(item=><button key={item.label} type="button" style={{backgroundColor:item.color}} onMouseEnter={mobile?undefined:()=>hoverItem(item)} onClick={()=>clickItem(item)} aria-haspopup="dialog" aria-expanded={active?.label===item.label}>{item.label}</button>);
+const buttons=()=>navigation.map(item=><button key={item.label} type="button" style={{backgroundColor:item.color}} onClick={()=>clickItem(item)} aria-haspopup="dialog" aria-expanded={active?.label===item.label}>{item.label}</button>);
 return <>
-<nav className="vsi-inner-nav vsi-inner-nav-desktop" aria-label="Explore VSI">{buttons(false)}</nav>
-<details className="vsi-inner-mobile-menu"><summary>EXPLORE VSI</summary><nav className="vsi-inner-nav vsi-inner-nav-mobile" aria-label="Explore VSI">{buttons(true)}</nav></details>
+<nav className="vsi-inner-nav vsi-inner-nav-desktop" aria-label="Explore VSI">{buttons()}</nav>
+<details className="vsi-inner-mobile-menu"><summary>EXPLORE VSI</summary><nav className="vsi-inner-nav vsi-inner-nav-mobile" aria-label="Explore VSI">{buttons()}</nav></details>
 {active&&<div className="vsi-inner-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget&&pinned)closePopup()}}>
 <section className="vsi-inner-modal" role="dialog" aria-modal="true" aria-labelledby="vsi-inner-modal-title" style={{"--popup-accent":active.color}}>
 <button className="vsi-inner-modal-close" type="button" onClick={closePopup} aria-label="Close popup">×</button>
