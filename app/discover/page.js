@@ -24,10 +24,12 @@ export default function DiscoverPage() {
   return (
     <InnerPageLayout slides={slides}>
       <h1>What We<br />Stand On</h1>
-      <div className="vsi-inner-statement-box">      <p><strong>WE ARE UNITED</strong> by a shared commitment to student leadership, democratic participation, social justice, and sustainable development.</p>
+      <div className="vsi-inner-statement-box">
+        <p><strong>WE ARE UNITED</strong> by a shared commitment to student leadership, democratic participation, social justice, and sustainable development.</p>
       <p>By recognising that students are vital partners in shaping public policy, advancing innovation, strengthening democratic governance, and contributing to national development, <strong>WE AFFIRM</strong> our collective responsibility to create an inclusive platform through which their voices, ideas, and leadership can meaningfully influence society.</p>
       <p><strong>WE ARE GUIDED</strong> by the Constitution of the Republic of Zambia, the principles of good governance, respect for human rights, the rule of law, accountability, integrity, and evidence-based decision-making.</p>
-      <p>Through the VSI-established legal framework, <strong>WE SHALL ENSURE</strong> that the Organization remains non-profit, non-partisan, inclusive, and dedicated to serving the public interest.</p>      </div>
+      <p>Through the VSI-established legal framework, <strong>WE SHALL ENSURE</strong> that the Organization remains non-profit, non-partisan, inclusive, and dedicated to serving the public interest.</p>
+      </div>
     </InnerPageLayout>
   );
 }
