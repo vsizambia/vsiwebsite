@@ -15,7 +15,14 @@ const nav = [
 ];
 
 export default function HomeExperience() {
-  const [active, setActive] = useState(null);\n  const [pinned, setPinned] = useState(false);\n  const closePopup = () => { setActive(null); setPinned(false); };\n  const hoverItem = (item) => {\n    if (pinned || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;\n    setActive(item);\n  };\n  const clickItem = (item) => { setActive(item); setPinned(true); };
+  const [active, setActive] = useState(null);
+  const [pinned, setPinned] = useState(false);
+  const closePopup = () => { setActive(null); setPinned(false); };
+  const hoverItem = (item) => {
+    if (pinned || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    setActive(item);
+  };
+  const clickItem = (item) => { setActive(item); setPinned(true); };
   useEffect(() => {
     if (!active) return;
     const onKeyDown = (event) => { if (event.key === "Escape") closePopup(); };
