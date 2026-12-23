@@ -252,3 +252,22 @@
 .vsi-inner-copy{transition:filter .22s ease}
 .vsi-inner-page:has(.vsi-inner-modal) .vsi-inner-copy{filter:blur(4px)}
 @media(prefers-reduced-motion:reduce){.vsi-inner-copy{transition:none}}
+
+
+/* Replace the dissolve slideshow with a continuous left-to-right image sequence. */
+.vsi-inner-slide{
+  opacity:1;
+  animation:vsiInnerSlideMove 30s linear infinite both;
+  animation-delay:calc(var(--slide-index)*6s);
+  will-change:transform;
+}
+.vsi-inner-slide img{object-fit:cover}
+@keyframes vsiInnerSlideMove{
+  0%{transform:translateX(-100%)}
+  20%{transform:translateX(100%)}
+  100%{transform:translateX(100%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .vsi-inner-slide{animation:none;transform:none;opacity:0}
+  .vsi-inner-slide:first-child{opacity:1}
+}
