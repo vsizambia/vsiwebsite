@@ -17,8 +17,8 @@
 @media(max-width:760px){.vsi-home-side-nav button{min-height:48px;font-size:8px;padding:5px 3px}.vsi-home-modal-backdrop{padding:95px 15px 110px 90px}.vsi-home-modal{min-height:0;padding:34px 25px;border-width:5px}.vsi-home-modal:before{inset:5px}.vsi-home-modal-close{right:10px;top:8px;width:32px;height:32px;font-size:24px}.vsi-home-modal-body{font-size:14px;line-height:1.6}}
 @media(max-width:420px){.vsi-home-modal-backdrop{padding:88px 10px 105px 78px}.vsi-home-modal{padding:31px 18px}.vsi-home-modal h2{font-size:27px}.vsi-home-modal-eyebrow{font-size:8px;letter-spacing:.15em}}
 
-/* Keep desktop popups in the open navy area between the section tabs and hero artwork. */
+/* Give the popup a matching breathing space on its right, before the hero artwork. */
 @media(min-width:761px){
   .vsi-home-modal-backdrop{justify-content:flex-start;padding:32px 0 32px clamp(145px,12.5vw,205px);background:transparent;backdrop-filter:none}
-  .vsi-home-modal{width:min(610px,calc(100vw - clamp(145px,12.5vw,205px) - 42vw));min-width:390px;max-width:610px;min-height:280px}
+  .vsi-home-modal{width:min(570px,calc(100vw - clamp(145px,12.5vw,205px) - 45vw));min-width:390px;max-width:570px;min-height:280px}
 }
