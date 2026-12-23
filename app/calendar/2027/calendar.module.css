@@ -424,3 +424,168 @@
     overflow:hidden;
   }
 }
+
+
+/* Phone and tablet layout: let the calendar use the available screen width,
+   keep the month grid to seven compact columns, and make the agenda the
+   readable event list below it. */
+@media(max-width:900px){
+  :global(.vsi-inner-main.vsi-inner-main-full){padding:16px 14px 28px!important}
+  :global(.vsi-inner-main.vsi-inner-main-full) .page{
+    width:100%;
+    min-height:0;
+    height:auto;
+    box-sizing:border-box;
+    padding:0!important;
+    overflow:visible;
+  }
+  .calendarShell{grid-template-columns:minmax(0,1fr);min-height:0}
+  .monthCanvas{min-width:0}
+  .timelineWrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:560px){
+  :global(.vsi-inner-main.vsi-inner-main-full){padding:12px 10px 22px!important}
+  :global(.vsi-inner-main.vsi-inner-main-full) .page{padding:0!important}
+  .hero{
+    padding:14px 12px!important;
+    margin:0 0 10px!important;
+    gap:8px!important;
+    border-bottom:0!important;
+  }
+  .hero h1{font-size:clamp(20px,5.8vw,25px)!important;line-height:1.12!important}
+  .heroOrb{width:42px;height:42px;flex:0 0 42px;font-size:16px}
+  .outlookToolbar{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:9px;
+    margin:0 0 10px;
+    padding:9px;
+    border:1px solid #dfe5eb;
+  }
+  .primaryActions{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto 34px 34px;
+    align-items:center;
+    gap:6px;
+    width:100%;
+  }
+  .newEvent{min-width:0;padding:9px 7px;font-size:11px;white-space:nowrap}
+  .today,.arrow{min-width:0;padding:8px 7px;font-size:12px}
+  .arrow{font-size:19px;line-height:15px}
+  .currentPeriod{
+    grid-column:1/-1;
+    width:auto;
+    margin:1px 0 0;
+    text-align:left;
+    font-size:15px;
+    line-height:1.2;
+  }
+  .toolbarRight{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:7px;
+    width:100%;
+  }
+  .toolbarRight .tabs{
+    grid-column:1/-1;
+    display:flex;
+    width:100%;
+    gap:5px;
+    overflow-x:auto;
+    flex-wrap:nowrap;
+    padding:0 0 3px;
+    scrollbar-width:thin;
+    -webkit-overflow-scrolling:touch;
+  }
+  .toolbarRight .tab{
+    flex:1 0 auto;
+    min-height:34px;
+    padding:8px 10px;
+    font-size:10px;
+    white-space:nowrap;
+  }
+  .search,.select{width:100%;min-width:0;max-width:100%;padding:9px 8px;font-size:11px}
+  .printButton{grid-column:1/-1;grid-row:auto;width:100%;padding:8px;font-size:10px}
+  .calendarShell{
+    display:block;
+    width:100%;
+    min-width:0;
+    min-height:0;
+    border:1px solid #dfe5eb;
+    overflow:hidden;
+  }
+  .monthCanvas{width:100%;min-width:0;overflow:hidden}
+  .monthCanvasHead{padding:11px 9px}
+  .monthCanvasHead h2{font-size:16px}
+  .monthCanvasHead p{font-size:10px}
+  .timezone{font-size:8px;white-space:nowrap}
+  .calendarGrid{
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    width:100%;
+    min-width:0;
+  }
+  .weekday{min-width:0;padding:7px 0;font-size:8px;letter-spacing:0;text-align:center}
+  .day{
+    min-width:0;
+    min-height:58px;
+    height:auto;
+    padding:4px 1px;
+    overflow:hidden;
+    border-right:1px solid #e5e9ee;
+  }
+  .dayNumber{width:21px;height:21px;margin:0 auto 3px;font-size:10px}
+  .event{display:none}
+  .mobileEventCount{display:flex;align-items:center;justify-content:center;gap:2px;margin:2px auto 0;font-size:8px;line-height:1;white-space:nowrap}
+  .mobileEventCount i{width:5px;height:5px;flex:0 0 5px}
+  .mobileAgenda{display:block;padding:12px 9px 5px;border-top:1px solid #e5e9ee}
+  .mobileAgenda h3{margin:0 0 6px;font-size:12px}
+  .mobileAgendaItem{gap:7px;padding:10px 0}
+  .mobileAgendaDate{width:53px;flex:0 0 53px;font-size:9px}
+  .mobileAgendaItem>i{height:30px}
+  .mobileAgendaText strong{font-size:11px;line-height:1.3}
+  .mobileAgendaText small{font-size:9px;line-height:1.35}
+  .mobileAgendaItem>b{font-size:16px}
+  .detailsBackdrop{padding:7px;align-items:end}
+  .details{
+    width:100%;
+    max-height:86dvh;
+    overflow-y:auto;
+    padding:17px 14px calc(17px + env(safe-area-inset-bottom));
+    border-radius:0;
+  }
+  .details h2{font-size:19px;line-height:1.2}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+  .meta div{min-width:0;padding:8px}
+  .meta strong{font-size:10px;overflow-wrap:anywhere}
+  .detailsText{font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+  .panel{min-width:0;max-width:100%;overflow:hidden}
+  .panelHead,.listPanelHead{padding:12px 10px}
+  .panelHead h2,.listPanelHead h2{font-size:15px}
+  .timelineWrap{width:100%;overflow-x:auto}
+  .timeline{min-width:850px}
+  .groupKpis{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 8px}
+  .eventGroup{padding:12px 9px}
+  .eventGroupHead{align-items:flex-start;gap:7px}
+  .eventGroupHead h3{min-width:0;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+  .collapseButton{flex:0 0 auto;padding:6px 7px;font-size:9px}
+  .eventListCard{grid-template-columns:54px minmax(0,1fr);gap:8px;padding:9px}
+  .eventDateBody strong{font-size:22px}
+  .eventMain{min-width:0}
+  .eventMain h4{font-size:13px;overflow-wrap:anywhere}
+  .eventMeta span{font-size:9px;overflow-wrap:anywhere}
+  .eventActions{min-width:0}
+}
+@media(max-width:360px){
+  :global(.vsi-inner-main.vsi-inner-main-full){padding:10px 7px 18px!important}
+  .primaryActions{grid-template-columns:minmax(0,1fr) auto 30px 30px;gap:4px}
+  .newEvent{font-size:10px;padding:8px 5px}
+  .today,.arrow{padding:7px 5px}
+  .toolbarRight{gap:5px}
+  .search,.select{font-size:10px;padding:8px 6px}
+  .weekday{font-size:7px}
+  .day{min-height:52px}
+  .mobileAgendaDate{width:48px;flex-basis:48px;font-size:8px}
+  .meta{grid-template-columns:1fr}
+}
