@@ -32,7 +32,7 @@ export default function HomeExperience() {
   return <div className="vsi-new-home">
     <section className="vsi-home-hero" aria-label="Visionary Students Initiative">
       <div className="vsi-home-hero-bg">
-        <Image src="/images/Landing page background image.jpg" alt="" fill priority sizes="100vw" quality={82} style={{objectFit:"cover",objectPosition:"center"}}/>
+        <Image src="/images/Landing page background image.jpg" alt="" fill priority sizes="100vw" quality={82} style={{objectFit:"cover"}}/>
       </div>
       <div className="vsi-home-hero-shade"/>
       <nav className="vsi-home-side-nav" aria-label="Explore VSI">
