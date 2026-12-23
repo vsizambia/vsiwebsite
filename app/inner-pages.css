@@ -364,3 +364,39 @@
     font-size:9px;
   }
 }
+
+
+@media(max-width:640px){
+  .vsi-inner-modal-backdrop{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-sizing:border-box;
+    padding:18px;
+  }
+  .vsi-inner-modal{
+    width:100%;
+    max-width:390px;
+    max-height:calc(100svh - 36px);
+    min-height:0;
+    margin:auto;
+    padding:42px 25px 30px;
+    overflow-y:auto;
+  }
+  .vsi-inner-modal-eyebrow,
+  .vsi-inner-modal h2,
+  .vsi-inner-modal-body{
+    text-align:center;
+  }
+  .vsi-inner-modal-rule{
+    margin:17px auto;
+  }
+  .vsi-inner-modal-actions{
+    justify-content:center;
+  }
+  .vsi-inner-modal-link{
+    text-align:center;
+  }
+}
