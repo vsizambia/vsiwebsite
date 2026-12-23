@@ -15,7 +15,7 @@
 .home-hero-actions .button-primary{background:#003566;color:#fff;border:1px solid rgba(255,255,255,.2)}
 .home-hero-actions .button-news{background:#fff;color:#003566}
 .home-section-cards{position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;width:min(1160px,calc(100% - 40px));margin:0 auto;padding:16px 0 28px}
-.home-section-card{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch;width:100%;height:76px;min-width:0;padding:0;text-align:left;border:1px solid #e6dfd0;border-radius:0;background:linear-gradient(100deg,#eaf0f5 0%,#f8f5ec 100%);color:#172b3c;cursor:pointer;overflow:hidden;isolation:isolate;box-shadow:0 3px 12px rgba(16,42,67,.055);transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.home-section-card{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:stretch;width:100%;height:190px;min-height:190px;min-width:0;padding:0;text-align:left;border:1px solid #e6dfd0;border-radius:0;background:linear-gradient(100deg,#eaf0f5 0%,#f8f5ec 100%);color:#172b3c;cursor:pointer;overflow:hidden;isolation:isolate;box-shadow:0 3px 12px rgba(16,42,67,.055);transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
 .home-section-card:hover,.home-section-card:focus-visible{border-color:#c9b58e;box-shadow:0 8px 20px rgba(0,35,68,.11);transform:translateY(-2px);outline:none}
 .home-section-card.is-active{border-color:#d2bd98;background:linear-gradient(100deg,#e5edf4 0%,#f5efdf 100%);box-shadow:inset 0 4px 0 #d2bd98,0 5px 15px rgba(0,53,102,.08)}
 .home-section-card-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:10px 13px}
@@ -26,7 +26,7 @@
 .home-hero{min-height:500px}
 .home-hero-content{padding-top:62px;padding-bottom:58px}
 .home-section-cards{grid-template-columns:repeat(5,minmax(145px,1fr));width:calc(100% - 28px);overflow-x:auto;gap:10px;margin-top:-20px;padding-bottom:24px;scrollbar-width:thin}
-.home-section-card{height:128px;border-radius:0}
+.home-section-card{height:190px;min-height:190px;border-radius:0}
 .home-section-card-copy{padding:13px}
 .home-section-card-title{font-size:15px}
 .home-section-card-description{font-size:11.5px;margin-top:6px}
