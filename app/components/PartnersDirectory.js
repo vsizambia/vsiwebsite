@@ -40,7 +40,7 @@ function PartnerLogoTrack({ duplicate = false }) {
     <div className="vsi-partners-logo-track" aria-hidden={duplicate ? "true" : undefined}>
       {partnerLogos.map((logo) => (
         <div className="vsi-partners-logo-card" key={logo.src}>
-          <img src={logo.src} alt={duplicate ? "" : logo.alt} />
+          <img src={logo.src} alt={duplicate ? "" : logo.alt} style={{ display: "block", width: "auto", height: "auto", maxWidth: "100%", maxHeight: "58px", objectFit: "contain", flex: "0 1 auto" }} />
         </div>
       ))}
     </div>
