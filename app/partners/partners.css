@@ -32,13 +32,7 @@
 .vsi-partners-table tbody tr:nth-child(even) td{background:#f6f8fb}
 .vsi-partners-table td:nth-child(1),.vsi-partners-table td:nth-child(2){font-weight:750;color:#173a70}
 .vsi-partners-carousel-section{flex:0 0 auto;min-height:112px;display:flex;flex-direction:column;gap:9px}
-.vsi-partners-marquee{position:relative;overflow:hidden;width:100%;border-top:1px solid rgba(216,189,128,.45);border-bottom:1px solid rgba(216,189,128,.45);background:rgba(255,255,255,.045)}
-.vsi-partners-marquee-track{display:flex;width:max-content;animation:vsiPartnersScroll 42s linear infinite;will-change:transform}
-.vsi-partners-marquee:hover .vsi-partners-marquee-track{animation-play-state:paused}
-.vsi-partners-track{display:flex;flex:0 0 auto;align-items:stretch;gap:10px;padding:11px 5px}
-.vsi-partner-tile{box-sizing:border-box;display:flex;align-items:center;gap:10px;width:clamp(175px,17vw,235px);min-height:54px;padding:9px 13px;background:#fff;border-left:3px solid #d8bd80;color:#17314d;font-size:clamp(9px,.75vw,11px);font-weight:850;line-height:1.25}
-.vsi-partner-index{flex:0 0 auto;color:#a88b50;font-size:9px;font-weight:900;letter-spacing:.08em}
-@keyframes vsiPartnersScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.vsi-partners-logo-placeholder{display:flex;align-items:center;justify-content:center;min-height:76px;padding:14px;border:1px dashed rgba(216,189,128,.55);background:rgba(255,255,255,.04);color:#dce4f2;text-align:center;font-size:11px;letter-spacing:.04em}
 @media(max-width:900px){
   .vsi-partners-workspace{height:auto;min-height:calc(100svh - 120px);overflow:visible;padding:26px 20px 22px}
   .vsi-partners-register{flex:0 0 auto}
