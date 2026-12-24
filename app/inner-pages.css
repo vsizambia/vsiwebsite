@@ -500,3 +500,42 @@
 .vsi-volunteer-guidance-section h3{margin:0 0 5px;color:#173a82;font-size:14px;font-weight:850}
 .vsi-volunteer-guidance-section p{margin:0;color:#33465d;font-size:14px;line-height:1.6;text-align:left}
 @media(max-width:640px){.vsi-volunteer-guidance{gap:7px}.vsi-volunteer-guidance>button{flex:1 1 100%;min-height:40px}.vsi-volunteer-guidance-backdrop{padding:12px}.vsi-volunteer-guidance-modal{width:100%;max-height:calc(100svh - 24px);padding:34px 23px}.vsi-volunteer-guidance-close{margin:-22px -12px 0 8px}.vsi-volunteer-guidance-intro,.vsi-volunteer-guidance-section p{font-size:13px}}
+
+
+/* Equal-sized, prominent guidance buttons on the Volunteer page. */
+.vsi-volunteer-guidance{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:stretch;
+  gap:12px;
+  width:100%;
+  margin:18px 0 0;
+}
+.vsi-volunteer-guidance>button{
+  flex:1 1 0;
+  min-width:0;
+  min-height:54px;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #d8bd80;
+  border-radius:0;
+  background:#123879;
+  color:#fff;
+  font-family:inherit;
+  font-size:clamp(9px,.78vw,11px);
+  font-weight:900;
+  line-height:1.35;
+  letter-spacing:.055em;
+  text-align:center;
+  white-space:normal;
+  cursor:pointer;
+  transition:filter .2s ease,transform .2s ease;
+}
+.vsi-volunteer-guidance>button:nth-child(2){background:#d8bd80;color:#102d50}
+.vsi-volunteer-guidance>button:hover,.vsi-volunteer-guidance>button:focus-visible{filter:brightness(1.1);transform:translateY(-2px);outline:2px solid #fff;outline-offset:3px}
+@media(max-width:640px){
+  .vsi-volunteer-guidance{gap:8px}
+  .vsi-volunteer-guidance>button{min-height:58px;padding:11px 9px;font-size:clamp(8px,2.35vw,10px);letter-spacing:.025em}
+}
