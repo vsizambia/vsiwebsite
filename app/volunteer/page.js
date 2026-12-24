@@ -31,8 +31,10 @@ export default function Volunteer() {
         <p><strong>GIVE YOUR TIME. GROW YOUR VOICE.</strong> Volunteering with Visionary Students Initiative is an opportunity to learn, serve, build practical skills and contribute to meaningful work with students, communities and partners across Zambia.</p>
         <p>VSI volunteers support programmes in education, environmental protection, mental health, civic leadership, community engagement, research, communications and other areas of national development.</p>
         <p><strong>YOUR CONTRIBUTION MATTERS.</strong> Whether you bring professional expertise, student leadership, community experience or a willingness to learn, we welcome people who are ready to serve with integrity, respect and commitment.</p>
-        <VolunteerApplicationPopup />
-        <VolunteerGuidancePopups />
+        <div className="vsi-volunteer-actions">
+          <VolunteerApplicationPopup />
+          <VolunteerGuidancePopups />
+        </div>
       </div>
     </InnerPageLayout>
   );
