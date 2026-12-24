@@ -539,3 +539,21 @@
   .vsi-volunteer-guidance{gap:8px}
   .vsi-volunteer-guidance>button{min-height:58px;padding:11px 9px;font-size:clamp(8px,2.35vw,10px);letter-spacing:.025em}
 }
+
+
+/* Match the compact paired action buttons used on the Programmes page. */
+.vsi-volunteer-guidance{
+  display:flex;flex-wrap:nowrap;align-items:center;gap:8px;width:100%;margin:18px 0 0;
+}
+.vsi-volunteer-guidance>button{
+  flex:1 1 0;min-width:0;min-height:40px;padding:10px 12px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid #f0dba8;border-radius:0;background:#d8bd80;color:#102d50;font-family:inherit;
+  font-size:9px;font-weight:900;line-height:1.25;letter-spacing:.055em;text-align:center;white-space:normal;cursor:pointer;
+  transition:filter .2s ease,transform .2s ease;
+}
+.vsi-volunteer-guidance>button:nth-child(2){background:#368f9a;border-color:#66b7bf;color:#fff}
+.vsi-volunteer-guidance>button:hover,.vsi-volunteer-guidance>button:focus-visible{filter:brightness(1.08);transform:translateY(-2px);outline:2px solid #fff;outline-offset:3px}
+@media(max-width:640px){
+  .vsi-volunteer-guidance{gap:7px}
+  .vsi-volunteer-guidance>button{flex:1 1 0;min-height:42px;padding:9px 7px;font-size:clamp(7px,2vw,8.5px);letter-spacing:.025em;line-height:1.2}
+}
