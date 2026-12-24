@@ -6,3 +6,14 @@
 
 /* Keep website chrome out of printed admin reports. */
 @media print{.site-header,.nav-shell,.desktop-nav,.nav-cta,.vsi-top-ribbon,.mobile-menu,.mobile-menu-panel,.vsi-compact-footer,footer,[aria-label="Admin navigation"],[aria-label="Primary navigation"],[aria-label="Mobile navigation"],aside[role="dialog"],.cookie-consent,#cookie-consent{display:none!important;visibility:hidden!important}}
+
+
+/* Remove the shared VSI site shell when the application is shown in its popup. */
+body.vsi-application-embed{margin:0!important;overflow-x:hidden!important;background:#f4f6f8!important}
+body.vsi-application-embed .vsi-inner-sidebar,
+body.vsi-application-embed .vsi-inner-slideshow,
+body.vsi-application-embed .vsi-inner-contact,
+body.vsi-application-embed .vsi-inner-color-strip{display:none!important}
+body.vsi-application-embed .vsi-inner-page,
+body.vsi-application-embed .vsi-inner-main,
+body.vsi-application-embed .vsi-inner-copy{display:block!important;min-height:0!important;height:auto!important;padding:0!important;background:#f4f6f8!important}
