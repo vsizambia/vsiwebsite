@@ -49,9 +49,9 @@ function PartnerLogoTrack({ duplicate = false }) {
 function PartnerRows({ actors }) {
   return actors.map(({ name, support }) => (
     <tr key={name}>
-      <td>{name}</td>
-      <td>{support}</td>
-      <td>To be confirmed</td>
+      <td data-label="Partner">{name}</td>
+      <td data-label="Type of Support">{support}</td>
+      <td data-label="Partnership Commencement Date">To be confirmed</td>
     </tr>
   ));
 }
