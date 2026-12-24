@@ -28,6 +28,25 @@ const nonStateActors = [
   "Media houses — Print",
 ];
 
+const partnerLogos = [
+  { src: "/images/vsi%20partner%20grz.jpg", alt: "Government of the Republic of Zambia partner graphic" },
+  { src: "/images/vsi%20partner%20iaysp.jpg", alt: "IAYSP Zambia partner graphic" },
+  { src: "/images/vsi%20partner%20victalk.jpg", alt: "VIC Talk partner graphic" },
+  { src: "/images/vsi%20partner%20zydf.jpg", alt: "Zambia Youth Delivery Forum partner graphic" },
+];
+
+function PartnerLogoTrack({ duplicate = false }) {
+  return (
+    <div className="vsi-partners-logo-track" aria-hidden={duplicate ? "true" : undefined}>
+      {partnerLogos.map((logo) => (
+        <div className="vsi-partners-logo-card" key={logo.src}>
+          <img src={logo.src} alt={duplicate ? "" : logo.alt} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function PartnerRows({ actors }) {
   return actors.map((name) => (
     <tr key={name}>
@@ -80,8 +99,11 @@ export default function PartnersDirectory() {
           <h2>OUR PARTNER LOGOS</h2>
           <span>Institutional partners</span>
         </div>
-        <div className="vsi-partners-logo-placeholder">
-          Partner logos will be added to this carousel.
+        <div className="vsi-partners-logo-marquee">
+          <div className="vsi-partners-logo-marquee-track">
+            <PartnerLogoTrack />
+            <PartnerLogoTrack duplicate />
+          </div>
         </div>
       </section>
     </main>
