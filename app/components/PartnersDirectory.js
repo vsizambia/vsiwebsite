@@ -60,7 +60,6 @@ export default function PartnersDirectory() {
   return (
     <main className="vsi-partners-workspace">
       <header className="vsi-partners-heading">
-        <p className="vsi-partners-kicker">COLLABORATION & INSTITUTIONAL ENGAGEMENT</p>
         <h1>OUR PARTNERS</h1>
         <p className="vsi-partners-intro">
           We work with state and non-state actors to connect young people, institutions and communities with opportunities for learning, service and national development.
@@ -69,7 +68,6 @@ export default function PartnersDirectory() {
       <section className="vsi-partners-register" aria-labelledby="vsi-partners-register-title">
         <div className="vsi-partners-section-heading">
           <h2 id="vsi-partners-register-title">PARTNERSHIP REGISTER</h2>
-          <span>Institutional collaboration</span>
         </div>
         <div className="vsi-partners-table-wrap">
           <table className="vsi-partners-table">
@@ -94,10 +92,6 @@ export default function PartnersDirectory() {
         </div>
       </section>
       <section className="vsi-partners-carousel-section" aria-label="Partner logos">
-        <div className="vsi-partners-carousel-heading">
-          <h2>OUR PARTNER LOGOS</h2>
-          <span>Institutional partners</span>
-        </div>
         <div className="vsi-partners-logo-marquee">
           <div className="vsi-partners-logo-marquee-track">
             <PartnerLogoTrack />
