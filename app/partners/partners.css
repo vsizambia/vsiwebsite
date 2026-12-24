@@ -5,7 +5,7 @@
   width:100%;
   height:100%;
   min-height:0;
-  padding:18px;
+  padding:18px 10px;
   display:flex;
   flex-direction:column;
   gap:clamp(14px,1.5vh,22px);
@@ -13,15 +13,15 @@
   color:#fff;
   background:#0b2568;
 }
-.vsi-partners-heading{flex:0 0 auto;width:min(100%,1080px);max-width:1080px;margin-inline:auto}
+.vsi-partners-heading{flex:0 0 auto;width:min(100%,1200px);max-width:1200px;margin-inline:auto}
 .vsi-partners-kicker{margin:0 0 7px;color:#d8bd80;font-size:clamp(8px,.68vw,10px);font-weight:900;letter-spacing:.2em}
 .vsi-partners-heading h1{margin:0;color:#f4c64e;font-size:clamp(27px,2.7vw,42px);line-height:1;font-weight:900;letter-spacing:-.025em}
 .vsi-partners-intro{max-width:920px;margin:9px 0 0;color:#f5f7fb;font-size:clamp(11px,.85vw,13px);line-height:1.5}
 .vsi-partners-register{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:9px}
-.vsi-partners-section-heading,.vsi-partners-carousel-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}\n.vsi-partners-section-heading,.vsi-partners-carousel-heading{width:min(100%,1080px);margin-inline:auto}
+.vsi-partners-section-heading,.vsi-partners-carousel-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}\n.vsi-partners-section-heading,.vsi-partners-carousel-heading{width:min(100%,1200px);margin-inline:auto}
 .vsi-partners-section-heading h2,.vsi-partners-carousel-heading h2{margin:0;color:#fff;font-size:clamp(10px,.82vw,12px);font-weight:900;letter-spacing:.14em}
 .vsi-partners-section-heading span,.vsi-partners-carousel-heading span{color:#d8bd80;font-size:9px;font-weight:750;letter-spacing:.06em}
-.vsi-partners-table-wrap{width:min(100%,1080px);max-width:1080px;min-height:0;margin-inline:auto;overflow:auto;border:1px solid rgba(216,189,128,.55);background:#fff}
+.vsi-partners-table-wrap{width:min(100%,1200px);max-width:1200px;min-height:0;margin-inline:auto;overflow:auto;border:1px solid rgba(216,189,128,.55);background:#fff}
 .vsi-partners-table{width:100%;border-collapse:collapse;table-layout:fixed;color:#17314d;font-size:clamp(10px,.78vw,12px)}
 .vsi-partners-table th{padding:11px 13px;background:#d8bd80;color:#102d50;text-align:left;font-size:clamp(9px,.72vw,11px);font-weight:900;line-height:1.25;letter-spacing:.025em;border-right:1px solid rgba(16,45,80,.15)}
 .vsi-partners-table th:nth-child(1){width:42%}
