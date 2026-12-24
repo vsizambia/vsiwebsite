@@ -1,0 +1,61 @@
+.vsi-partners-workspace{
+  --partner-navy:#0b2568;
+  --partner-gold:#d8bd80;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-height:0;
+  padding:clamp(20px,2.1vw,34px) clamp(18px,2.5vw,40px) 20px;
+  display:flex;
+  flex-direction:column;
+  gap:clamp(14px,1.5vh,22px);
+  overflow:hidden;
+  color:#fff;
+  background:#0b2568;
+}
+.vsi-partners-heading{flex:0 0 auto;max-width:1050px}
+.vsi-partners-kicker{margin:0 0 7px;color:#d8bd80;font-size:clamp(8px,.68vw,10px);font-weight:900;letter-spacing:.2em}
+.vsi-partners-heading h1{margin:0;color:#f4c64e;font-size:clamp(27px,2.7vw,42px);line-height:1;font-weight:900;letter-spacing:-.025em}
+.vsi-partners-intro{max-width:920px;margin:9px 0 0;color:#f5f7fb;font-size:clamp(11px,.85vw,13px);line-height:1.5}
+.vsi-partners-register{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:9px}
+.vsi-partners-section-heading,.vsi-partners-carousel-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.vsi-partners-section-heading h2,.vsi-partners-carousel-heading h2{margin:0;color:#fff;font-size:clamp(10px,.82vw,12px);font-weight:900;letter-spacing:.14em}
+.vsi-partners-section-heading span,.vsi-partners-carousel-heading span{color:#d8bd80;font-size:9px;font-weight:750;letter-spacing:.06em}
+.vsi-partners-table-wrap{min-height:0;overflow:auto;border:1px solid rgba(216,189,128,.55);background:#fff}
+.vsi-partners-table{width:100%;border-collapse:collapse;table-layout:fixed;color:#17314d;font-size:clamp(10px,.78vw,12px)}
+.vsi-partners-table th{padding:11px 13px;background:#d8bd80;color:#102d50;text-align:left;font-size:clamp(9px,.72vw,11px);font-weight:900;line-height:1.25;letter-spacing:.025em;border-right:1px solid rgba(16,45,80,.15)}
+.vsi-partners-table th:nth-child(1),.vsi-partners-table th:nth-child(2){width:25%}
+.vsi-partners-table th:nth-child(3){width:25%}
+.vsi-partners-table th:nth-child(4){width:25%}
+.vsi-partners-table td{padding:8px 13px;border-bottom:1px solid #e6eaf0;vertical-align:middle;line-height:1.3;background:#fff}
+.vsi-partners-table tbody tr:last-child td{border-bottom:0}
+.vsi-partners-table tbody tr:nth-child(even) td{background:#f6f8fb}
+.vsi-partners-table td:nth-child(1),.vsi-partners-table td:nth-child(2){font-weight:750;color:#173a70}
+.vsi-partners-carousel-section{flex:0 0 auto;min-height:112px;display:flex;flex-direction:column;gap:9px}
+.vsi-partners-marquee{position:relative;overflow:hidden;width:100%;border-top:1px solid rgba(216,189,128,.45);border-bottom:1px solid rgba(216,189,128,.45);background:rgba(255,255,255,.045)}
+.vsi-partners-marquee-track{display:flex;width:max-content;animation:vsiPartnersScroll 42s linear infinite;will-change:transform}
+.vsi-partners-marquee:hover .vsi-partners-marquee-track{animation-play-state:paused}
+.vsi-partners-track{display:flex;flex:0 0 auto;align-items:stretch;gap:10px;padding:11px 5px}
+.vsi-partner-tile{box-sizing:border-box;display:flex;align-items:center;gap:10px;width:clamp(175px,17vw,235px);min-height:54px;padding:9px 13px;background:#fff;border-left:3px solid #d8bd80;color:#17314d;font-size:clamp(9px,.75vw,11px);font-weight:850;line-height:1.25}
+.vsi-partner-index{flex:0 0 auto;color:#a88b50;font-size:9px;font-weight:900;letter-spacing:.08em}
+@keyframes vsiPartnersScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:900px){
+  .vsi-partners-workspace{height:auto;min-height:calc(100svh - 120px);overflow:visible;padding:26px 20px 22px}
+  .vsi-partners-register{flex:0 0 auto}
+  .vsi-partners-table-wrap{overflow-x:auto}
+  .vsi-partners-table{min-width:760px}
+  .vsi-partners-carousel-section{min-height:100px}
+}
+@media(max-width:640px){
+  .vsi-partners-workspace{padding:26px 14px 20px;gap:19px}
+  .vsi-partners-heading h1{font-size:32px}
+  .vsi-partners-intro{font-size:13px;line-height:1.55}
+  .vsi-partners-section-heading,.vsi-partners-carousel-heading{align-items:flex-start;flex-direction:column;gap:3px}
+  .vsi-partners-table{font-size:11px}
+  .vsi-partners-table th{padding:10px}
+  .vsi-partners-table td{padding:9px 10px}
+  .vsi-partners-carousel-section{min-height:94px}
+}
+@media(prefers-reduced-motion:reduce){
+  .vsi-partners-marquee-track{animation:none}
+}
