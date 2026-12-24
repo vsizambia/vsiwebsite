@@ -557,3 +557,6 @@
   .vsi-volunteer-guidance{gap:7px}
   .vsi-volunteer-guidance>button{flex:1 1 0;min-height:42px;padding:9px 7px;font-size:clamp(7px,2vw,8.5px);letter-spacing:.025em;line-height:1.2}
 }
+
+/* The application call-to-action is a direct link to the full application page. */
+.vsi-volunteer-apply-button{text-decoration:none;font-family:inherit}
