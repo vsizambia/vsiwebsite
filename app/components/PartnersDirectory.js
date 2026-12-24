@@ -1,7 +1,6 @@
 const stateActors = [
   { name: "Office of the President — Gender Division", support: "Gender equality advocacy, gender mainstreaming, policy guidance and institutional linkages." },
-  { name: "Office of the Vice President", support: "National coordination, community resilience and links to relevant government programmes." },
-  { name: "Department of National Guidance and Religious Affairs", support: "National values and principles, civic responsibility, ethical leadership and public education." },
+  { name: "Office of the Vice President — Department of National Guidance and Religious Affairs", support: "National coordination, national values and principles education, civic responsibility, ethical leadership, community resilience and links to relevant government programmes." },
   { name: "Ministry of Community Development and Social Services", support: "OVC support, social protection referrals, community mobilisation and social-development guidance." },
   { name: "Ministry of Home Affairs and Internal Security", support: "Civic awareness, public safety education and links to relevant prevention and security initiatives." },
   { name: "Drug Enforcement Commission (DEC)", support: "Drug and substance-use prevention education, awareness campaigns and technical guidance." },
