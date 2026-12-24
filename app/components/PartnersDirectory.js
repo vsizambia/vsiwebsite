@@ -1,31 +1,31 @@
 const stateActors = [
-  "Office of the President — Gender Division",
-  "Office of the Vice President",
-  "Department of National Guidance and Religious Affairs",
-  "Ministry of Community Development and Social Services",
-  "Ministry of Home Affairs and Internal Security",
-  "Drug Enforcement Commission (DEC)",
-  "Ministry of Health",
-  "Ministry of Finance and National Planning",
-  "Financial Intelligence Centre (FIC)",
-  "Ministry of Local Government and Rural Development",
-  "Ministry of Education",
-  "Ministry of Labour and Social Security",
-  "Ministry of Culture and Arts",
-  "Ministry of Youth and Sports",
-  "Ministry of Information and Media",
+  { name: "Office of the President — Gender Division", support: "Gender equality advocacy, gender mainstreaming, policy guidance and institutional linkages." },
+  { name: "Office of the Vice President", support: "National coordination, community resilience and links to relevant government programmes." },
+  { name: "Department of National Guidance and Religious Affairs", support: "National values and principles, civic responsibility, ethical leadership and public education." },
+  { name: "Ministry of Community Development and Social Services", support: "OVC support, social protection referrals, community mobilisation and social-development guidance." },
+  { name: "Ministry of Home Affairs and Internal Security", support: "Civic awareness, public safety education and links to relevant prevention and security initiatives." },
+  { name: "Drug Enforcement Commission (DEC)", support: "Drug and substance-use prevention education, awareness campaigns and technical guidance." },
+  { name: "Ministry of Health", support: "Health education, mental-health and suicide-prevention awareness, and technical guidance." },
+  { name: "Ministry of Finance and National Planning", support: "Development-policy alignment, national planning perspectives and financial-literacy engagement." },
+  { name: "Financial Intelligence Centre (FIC)", support: "Anti-money laundering and counter-terrorist financing awareness, financial integrity education and technical training." },
+  { name: "Ministry of Local Government and Rural Development", support: "Local-authority engagement, community mobilisation and support for environmental and cleanliness initiatives." },
+  { name: "Ministry of Education", support: "School access and coordination, learner engagement, educational guidance and school-based programme collaboration." },
+  { name: "Ministry of Labour and Social Security", support: "Career guidance, employability awareness, labour-rights education and links to youth opportunities." },
+  { name: "Ministry of Culture and Arts", support: "Cultural awareness, heritage education, creative expression and promotion of national identity." },
+  { name: "Ministry of Youth and Sports", support: "Youth participation, leadership development, volunteer mobilisation and sports-based engagement." },
+  { name: "Ministry of Information and Media", support: "Public communication, information dissemination, media engagement and awareness campaigns." },
 ];
 
 const nonStateActors = [
-  "Zambia Youth Delivery Forum (ZYDF)",
-  "Reach One Child Foundation",
-  "International Association of Youth and Students for Peace (IAYSP-Zambia)",
-  "Zambia Tong Il Moo Do Federation",
-  "United Nations Development Programme (UNDP)",
-  "Other relevant United Nations agencies",
-  "Media houses — Radio",
-  "Media houses — Television",
-  "Media houses — Print",
+  { name: "Zambia Youth Delivery Forum (ZYDF)", support: "Youth participation, policy dialogue, youth-led advocacy and collaborative programme delivery." },
+  { name: "Reach One Child Foundation", support: "Child-focused outreach, OVC support, community referrals and collaboration on educational and welfare initiatives." },
+  { name: "International Association of Youth and Students for Peace (IAYSP-Zambia)", support: "Youth leadership, peacebuilding, volunteer mobilisation and values-based community engagement." },
+  { name: "Zambia Tong Il Moo Do Federation", support: "Youth engagement through sport, discipline, physical wellbeing and character development activities." },
+  { name: "United Nations Development Programme (UNDP)", support: "Development expertise, capacity-building, policy dialogue and potential collaboration aligned with sustainable development." },
+  { name: "Other relevant United Nations agencies", support: "Sector-specific technical expertise, capacity-building, programme coordination and development partnerships." },
+  { name: "Media houses — Radio", support: "Radio interviews, public-service announcements, campaign coverage and community-level awareness." },
+  { name: "Media houses — Television", support: "Television interviews, public-awareness features, campaign coverage and visibility for VSI initiatives." },
+  { name: "Media houses — Print", support: "News coverage, interviews, feature articles and publication of public-awareness messages." },
 ];
 
 const partnerLogos = [
@@ -48,10 +48,10 @@ function PartnerLogoTrack({ duplicate = false }) {
 }
 
 function PartnerRows({ actors }) {
-  return actors.map((name) => (
+  return actors.map(({ name, support }) => (
     <tr key={name}>
       <td>{name}</td>
-      <td>To be confirmed</td>
+      <td>{support}</td>
       <td>To be confirmed</td>
     </tr>
   ));
