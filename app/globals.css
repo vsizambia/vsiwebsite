@@ -17,3 +17,12 @@ body.vsi-application-embed .vsi-inner-color-strip{display:none!important}
 body.vsi-application-embed .vsi-inner-page,
 body.vsi-application-embed .vsi-inner-main,
 body.vsi-application-embed .vsi-inner-copy{display:block!important;min-height:0!important;height:auto!important;padding:0!important;background:#f4f6f8!important}
+
+
+/* The volunteer application popup is a focused form: hide the sticky site menu and footer inside its iframe only. */
+body.vsi-application-embed .site-header,
+body.vsi-application-embed .nav-shell,
+body.vsi-application-embed .desktop-nav,
+body.vsi-application-embed .mobile-nav,
+body.vsi-application-embed footer,
+body.vsi-application-embed .site-footer{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;overflow:hidden!important}
