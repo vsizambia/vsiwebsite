@@ -408,3 +408,44 @@
     text-align:center;
   }
 }
+
+
+/* Compact, side-by-side programme page actions with distinct colours. */
+.vsi-programmes-actions{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:8px;
+}
+.vsi-programmes-actions .vsi-programmes-calendar-link{
+  flex:0 1 auto;
+  width:auto;
+  margin-top:18px;
+  padding:10px 14px;
+  font-size:9px;
+  white-space:nowrap;
+}
+.vsi-programmes-actions .vsi-programmes-calendar-link:first-child{
+  background:#d8bd80;
+  border-color:#f0dba8;
+  color:#102d50;
+}
+.vsi-programmes-actions .vsi-programmes-calendar-link:last-child{
+  background:#368f9a;
+  border-color:#66b7bf;
+  color:#fff;
+}
+@media(max-width:640px){
+  .vsi-programmes-actions{gap:7px}
+  .vsi-programmes-actions .vsi-programmes-calendar-link{
+    flex:1 1 0;
+    min-width:0;
+    justify-content:center;
+    padding:10px 6px;
+    font-size:clamp(7px,2.05vw,8.5px);
+    letter-spacing:.035em;
+    white-space:normal;
+    line-height:1.2;
+    text-align:center;
+  }
+}
