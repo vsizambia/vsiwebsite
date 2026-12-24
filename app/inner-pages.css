@@ -560,3 +560,71 @@
 
 /* The application call-to-action is a direct link to the full application page. */
 .vsi-volunteer-apply-button{text-decoration:none;font-family:inherit}
+
+
+/* Keep all three volunteer actions on one line, sized to their label lengths.
+   Colours match the first three VSI navigation blocks. */
+.vsi-volunteer-actions{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:stretch;
+  gap:7px;
+  width:100%;
+  margin:16px 0 10px;
+}
+.vsi-volunteer-actions .vsi-volunteer-apply-button,
+.vsi-volunteer-actions .vsi-volunteer-guidance>button{
+  box-sizing:border-box;
+  min-width:0;
+  min-height:46px;
+  margin:0;
+  padding:8px 7px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  font-family:inherit;
+  font-size:clamp(7px,.66vw,9px);
+  line-height:1.2;
+  font-weight:900;
+  letter-spacing:.025em;
+}
+.vsi-volunteer-actions .vsi-volunteer-apply-button{
+  flex:1 1 0;
+  background:#ef7622;
+  border:1px solid #ff9b58;
+  color:#fff;
+}
+.vsi-volunteer-actions .vsi-volunteer-guidance{
+  display:contents;
+}
+.vsi-volunteer-actions .vsi-volunteer-guidance>button{
+  flex:1.45 1 0;
+  border:1px solid #27b8e8;
+  background:#009bd7;
+  color:#fff;
+}
+.vsi-volunteer-actions .vsi-volunteer-guidance>button:nth-child(2){
+  flex:1.25 1 0;
+  border-color:#65bd6c;
+  background:#419b49;
+  color:#fff;
+}
+.vsi-volunteer-actions .vsi-volunteer-apply-button:hover,
+.vsi-volunteer-actions .vsi-volunteer-guidance>button:hover{
+  filter:brightness(1.1);
+  transform:translateY(-1px);
+}
+@media(max-width:640px){
+  .vsi-volunteer-actions{gap:5px;margin-top:14px}
+  .vsi-volunteer-actions .vsi-volunteer-apply-button,
+  .vsi-volunteer-actions .vsi-volunteer-guidance>button{
+    min-height:48px;
+    padding:6px 4px;
+    font-size:clamp(6px,1.85vw,8px);
+    letter-spacing:0;
+    line-height:1.15;
+  }
+}
