@@ -37,8 +37,8 @@
 .vsi-partners-logo-marquee-track{display:flex;width:max-content;animation:vsiPartnerLogosScroll 34s linear infinite;will-change:transform}
 .vsi-partners-logo-marquee:hover .vsi-partners-logo-marquee-track{animation-play-state:paused}
 .vsi-partners-logo-track{display:flex;flex:0 0 auto;align-items:center;gap:14px;padding:10px 7px}
-.vsi-partners-logo-card{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:clamp(150px,15vw,205px);height:76px;padding:9px 14px;background:#fff;border-bottom:3px solid #d8bd80}
-.vsi-partners-logo-card img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.vsi-partners-logo-card{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:clamp(150px,15vw,205px);height:76px;min-width:0;overflow:hidden;padding:9px 14px;background:#fff;border-bottom:3px solid #d8bd80}
+.vsi-partners-logo-card img{display:block;max-width:100%;max-height:58px;width:auto;height:auto;object-fit:contain;flex:0 1 auto}
 @keyframes vsiPartnerLogosScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:900px){
   .vsi-partners-workspace{height:auto;min-height:calc(100svh - 120px);overflow:visible;padding:26px 20px 22px}
