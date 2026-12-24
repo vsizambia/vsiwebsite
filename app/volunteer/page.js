@@ -32,7 +32,6 @@ export default function Volunteer() {
         <p>VSI volunteers support programmes in education, environmental protection, mental health, civic leadership, community engagement, research, communications and other areas of national development.</p>
         <p><strong>YOUR CONTRIBUTION MATTERS.</strong> Whether you bring professional expertise, student leadership, community experience or a willingness to learn, we welcome people who are ready to serve with integrity, respect and commitment.</p>
         <VolunteerApplicationPopup />
-        <p className="vsi-volunteer-existing">Already a VSI volunteer? <a href="/volunteer/professional-development">Submit your professional development record.</a></p>
         <VolunteerGuidancePopups />
       </div>
     </InnerPageLayout>
