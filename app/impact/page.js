@@ -1,6 +1,5 @@
 import "./impact.css";
-import InnerPageLayout from "../components/InnerPageLayout";
-import ImpactProgrammeCards from "../components/ImpactProgrammeCards";
+import ImpactExperience from "../components/ImpactExperience";
 
 const programmeImpact = [
   { programme_key: "ovc-support", number: "01", title: "Community Service & Humanitarian Action", category: "COMMUNITY IMPACT", description: "Supporting vulnerable communities through community-led service, humanitarian assistance, donations and social support.", metrics: [] },
@@ -21,8 +20,6 @@ export const metadata = {
 
 export default function ImpactPage() {
   return (
-    <InnerPageLayout fullWidth>
-      <ImpactProgrammeCards initialProgrammes={programmeImpact} />
-    </InnerPageLayout>
+    <ImpactExperience initialProgrammes={programmeImpact} />
   );
 }
