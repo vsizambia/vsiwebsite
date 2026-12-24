@@ -1,5 +1,6 @@
 import InnerPageLayout from "../components/InnerPageLayout";
 import VolunteerApplicationPopup from "../components/VolunteerApplicationPopup";
+import VolunteerGuidancePopups from "../components/VolunteerGuidancePopups";
 
 export const metadata = {
   title: "Volunteer with VSI",
@@ -32,6 +33,7 @@ export default function Volunteer() {
         <p><strong>YOUR CONTRIBUTION MATTERS.</strong> Whether you bring professional expertise, student leadership, community experience or a willingness to learn, we welcome people who are ready to serve with integrity, respect and commitment.</p>
         <VolunteerApplicationPopup />
         <p className="vsi-volunteer-existing">Already a VSI volunteer? <a href="/volunteer/professional-development">Submit your professional development record.</a></p>
+        <VolunteerGuidancePopups />
       </div>
     </InnerPageLayout>
   );
