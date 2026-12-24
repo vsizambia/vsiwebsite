@@ -38,20 +38,20 @@ export default function TargetAudiencePage() {
           service.
         </p>
         <p>
-          Our work also reaches <strong>children and vulnerable households</strong>
+          Our work also reaches <strong>children and vulnerable households</strong>{" "}
           through education support, mentorship, wellbeing initiatives and
           community based programmes that promote dignity, inclusion and
           opportunity.
         </p>
         <p>
-          We engage <strong>communities, schools and learning institutions</strong>
+          We engage <strong>communities, schools and learning institutions</strong>{" "}
           through outreach, dialogue, awareness raising and collaborative
           activities that respond to local needs and encourage meaningful
           participation.
         </p>
         <p>
           We work alongside <strong>government institutions, civil society
-          organisations, development partners and other stakeholders</strong>
+          organisations, development partners and other stakeholders</strong>{" "}
           to strengthen cooperation, promote responsible citizenship and
           contribute to Zambia’s development priorities.
         </p>
