@@ -53,7 +53,7 @@ export default function VolunteerApplicationPopup() {
             </button>
             <iframe
               title="VSI volunteer application form"
-              src="/volunteer/apply"
+              src="https://www.vsizambia.org/volunteer/apply?popup=1"
               loading="eager"
             />
           </section>
