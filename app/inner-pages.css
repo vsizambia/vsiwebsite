@@ -483,3 +483,20 @@
   .vsi-volunteer-application-modal{width:100%;height:100svh;border:0}
   .vsi-volunteer-application-close{right:8px;top:8px}
 }
+
+
+/* Volunteer eligibility and conduct information popups. */
+.vsi-volunteer-guidance{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 0}
+.vsi-volunteer-guidance>button{min-height:39px;padding:9px 13px;border:1px solid #d8bd80;border-radius:0;background:#123879;color:#fff;font:800 9px/1.25 inherit;letter-spacing:.055em;text-align:center;cursor:pointer;transition:filter .2s ease,transform .2s ease}
+.vsi-volunteer-guidance>button:nth-child(2){background:#d8bd80;color:#102d50}
+.vsi-volunteer-guidance>button:hover,.vsi-volunteer-guidance>button:focus-visible{filter:brightness(1.1);transform:translateY(-1px);outline:2px solid #fff;outline-offset:2px}
+.vsi-volunteer-guidance-backdrop{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:rgba(2,13,36,.78);backdrop-filter:blur(4px)}
+.vsi-volunteer-guidance-modal{position:relative;width:min(760px,94vw);max-height:min(86svh,900px);overflow-y:auto;box-sizing:border-box;padding:42px 48px;background:#fff;border:5px solid #d8bd80;box-shadow:0 24px 80px rgba(0,0,0,.4);color:#17314d}
+.vsi-volunteer-guidance-close{position:sticky;float:right;top:0;margin:-25px -30px 0 12px;width:36px;height:36px;border:0;background:#d8bd80;color:#102d50;font-size:27px;line-height:1;cursor:pointer}
+.vsi-volunteer-guidance-eyebrow{margin:0 0 10px;color:#997b3e;font-size:10px;font-weight:900;letter-spacing:.18em}
+.vsi-volunteer-guidance-modal h2{margin:0 0 16px;color:#102d50;font-size:clamp(25px,3vw,36px);line-height:1.12}
+.vsi-volunteer-guidance-intro{margin:0 0 22px;font-size:15px;line-height:1.6;font-weight:600}
+.vsi-volunteer-guidance-section{padding:14px 0;border-top:1px solid #e4e8ed}
+.vsi-volunteer-guidance-section h3{margin:0 0 5px;color:#173a82;font-size:14px;font-weight:850}
+.vsi-volunteer-guidance-section p{margin:0;color:#33465d;font-size:14px;line-height:1.6;text-align:left}
+@media(max-width:640px){.vsi-volunteer-guidance{gap:7px}.vsi-volunteer-guidance>button{flex:1 1 100%;min-height:40px}.vsi-volunteer-guidance-backdrop{padding:12px}.vsi-volunteer-guidance-modal{width:100%;max-height:calc(100svh - 24px);padding:34px 23px}.vsi-volunteer-guidance-close{margin:-22px -12px 0 8px}.vsi-volunteer-guidance-intro,.vsi-volunteer-guidance-section p{font-size:13px}}
