@@ -40,3 +40,22 @@
   .impact-dashboard-shell{grid-template-columns:minmax(0,1fr)}
   .impact-programme-nav{display:flex;overflow-x:auto}
 }
+
+
+/* The impact dashboard contains stacked evidence panels; allow the document
+   to grow and scroll instead of clipping content to the viewport. */
+.vsi-inner-page:has(.impact-dashboard){
+  height:auto!important;
+  min-height:100svh;
+  overflow:visible!important;
+}
+.vsi-inner-main.vsi-inner-main-full:has(.impact-dashboard){
+  height:auto!important;
+  min-height:100svh;
+  overflow:visible!important;
+}
+.vsi-inner-main-full:has(.impact-dashboard) .vsi-inner-dashboard-content{
+  height:auto!important;
+  min-height:0;
+  overflow:visible!important;
+}
