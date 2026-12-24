@@ -1,20 +1,42 @@
-const partnershipRows = [
-  { state: "Office of the President — Gender Division", nonState: "Zambia Youth Delivery Forum (ZYDF)", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Office of the Vice President", nonState: "Reach One Child Foundation", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Department of National Guidance and Religious Affairs", nonState: "International Association of Youth and Students for Peace (IAYSP-Zambia)", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Ministry of Community Development and Social Services", nonState: "Zambia Tong Il Moo Do Federation", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Ministry of Home Affairs and Internal Security", nonState: "United Nations Development Programme (UNDP)", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Drug Enforcement Commission (DEC)", nonState: "Other relevant United Nations agencies", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Ministry of Health", nonState: "Media houses — Radio", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Ministry of Finance and National Planning", nonState: "Media houses — Television", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Financial Intelligence Centre (FIC)", nonState: "Media houses — Print", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Ministry of Local Government and Rural Development", nonState: "", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Ministry of Education", nonState: "", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Ministry of Labour and Social Security", nonState: "", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Ministry of Culture and Arts", nonState: "", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Ministry of Youth and Sports", nonState: "", support: "To be confirmed", date: "To be confirmed" },
-  { state: "Ministry of Information and Media", nonState: "", support: "To be confirmed", date: "To be confirmed" },
+const stateActors = [
+  "Office of the President — Gender Division",
+  "Office of the Vice President",
+  "Department of National Guidance and Religious Affairs",
+  "Ministry of Community Development and Social Services",
+  "Ministry of Home Affairs and Internal Security",
+  "Drug Enforcement Commission (DEC)",
+  "Ministry of Health",
+  "Ministry of Finance and National Planning",
+  "Financial Intelligence Centre (FIC)",
+  "Ministry of Local Government and Rural Development",
+  "Ministry of Education",
+  "Ministry of Labour and Social Security",
+  "Ministry of Culture and Arts",
+  "Ministry of Youth and Sports",
+  "Ministry of Information and Media",
 ];
+
+const nonStateActors = [
+  "Zambia Youth Delivery Forum (ZYDF)",
+  "Reach One Child Foundation",
+  "International Association of Youth and Students for Peace (IAYSP-Zambia)",
+  "Zambia Tong Il Moo Do Federation",
+  "United Nations Development Programme (UNDP)",
+  "Other relevant United Nations agencies",
+  "Media houses — Radio",
+  "Media houses — Television",
+  "Media houses — Print",
+];
+
+function PartnerRows({ actors }) {
+  return actors.map((name) => (
+    <tr key={name}>
+      <td>{name}</td>
+      <td>To be confirmed</td>
+      <td>To be confirmed</td>
+    </tr>
+  ));
+}
 
 export default function PartnersDirectory() {
   return (
@@ -35,21 +57,20 @@ export default function PartnersDirectory() {
           <table className="vsi-partners-table">
             <thead>
               <tr>
-                <th scope="col">State Actors</th>
-                <th scope="col">Non-State Actors</th>
+                <th scope="col">Partner</th>
                 <th scope="col">Type of Support</th>
                 <th scope="col">Partnership Commencement Date</th>
               </tr>
             </thead>
             <tbody>
-              {partnershipRows.map((row, index) => (
-                <tr key={index}>
-                  <td>{row.state || "—"}</td>
-                  <td>{row.nonState || "—"}</td>
-                  <td>{row.support}</td>
-                  <td>{row.date}</td>
-                </tr>
-              ))}
+              <tr className="vsi-partners-group-row">
+                <th colSpan={3} scope="colgroup">STATE ACTORS</th>
+              </tr>
+              <PartnerRows actors={stateActors} />
+              <tr className="vsi-partners-group-row">
+                <th colSpan={3} scope="colgroup">NON-STATE ACTORS</th>
+              </tr>
+              <PartnerRows actors={nonStateActors} />
             </tbody>
           </table>
         </div>
