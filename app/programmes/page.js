@@ -56,9 +56,14 @@ export default function ProgrammesPage() {
           Zambia’s development.
         </p>
       </div>
-      <a className="vsi-programmes-calendar-link" href="/calendar/2027">
-        VIEW 2027 ACTIVITY CALENDAR
-      </a>
+      <div className="vsi-programmes-actions">
+        <a className="vsi-programmes-calendar-link" href="/calendar/2027">
+          VIEW 2027 ACTIVITY CALENDAR
+        </a>
+        <a className="vsi-programmes-calendar-link" href="/elearning">
+          ON-CAMPUS TRAINING PROGRAMME
+        </a>
+      </div>
     </InnerPageLayout>
   );
 }
