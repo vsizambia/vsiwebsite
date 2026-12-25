@@ -189,3 +189,9 @@
 .vsi-elearning-calendar .modules-section{padding-top:34px}
 @media(max-width:900px){.vsi-elearning-calendar .elearning-overview{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:30px}.vsi-elearning-calendar .elearning-overview-card:last-child{grid-column:1/-1}}
 @media(max-width:640px){.vsi-elearning-calendar .elearning-overview{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:22px;padding-bottom:0}.vsi-elearning-calendar .elearning-overview-card{padding:22px 20px}.vsi-elearning-calendar .elearning-overview-card:last-child{grid-column:auto}.vsi-elearning-calendar .elearning-overview-card h2{font-size:26px}.vsi-elearning-calendar .modules-section{padding-top:28px}}
+
+/* Softer, gently rounded corners for the E-Learning overview cards. */
+.vsi-elearning-calendar .elearning-overview-card{border-radius:14px;overflow:hidden}
+.vsi-elearning-calendar .module-card{border-radius:12px;overflow:hidden}
+.vsi-elearning-calendar .module-open{border-radius:8px}
+@media(max-width:640px){.vsi-elearning-calendar .elearning-overview-card{border-radius:12px}}
