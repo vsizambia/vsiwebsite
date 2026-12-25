@@ -1,5 +1,5 @@
 import "../../elearning.css";
-import { SiteHeader, SiteFooter } from "../../components/SiteChrome";
+import ElearningCalendarShell from "../ElearningCalendarShell";
 
 export const metadata = {
   title: "Keep Zambia Clean, Green and Healthy | VSI E-Learning",
@@ -38,8 +38,8 @@ const takeaways = ["A clean environment supports good health.", "Waste should be
 
 export default function CleanGreenHealthyPage() {
   return (
-    <main>
-      <SiteHeader />
+    <ElearningCalendarShell><main>
+      
       <section className="lesson-hero">
         <div className="section-shell">
           <a className="lesson-back" href="/elearning">← Back to E-Learning</a>
@@ -165,7 +165,7 @@ export default function CleanGreenHealthyPage() {
           <blockquote>“A clean Zambia begins with me, starts where I live, and grows through what we do together.”</blockquote>
         </section>
       </article>
-      <SiteFooter />
-    </main>
+      
+    </main></ElearningCalendarShell>
   );
 }
