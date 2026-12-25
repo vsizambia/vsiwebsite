@@ -26,3 +26,13 @@ body.vsi-application-embed .desktop-nav,
 body.vsi-application-embed .mobile-nav,
 body.vsi-application-embed footer,
 body.vsi-application-embed .site-footer{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;overflow:hidden!important}
+
+
+/* Consistent soft edges for modal windows, dialogs and popup panels. */
+:where(dialog,[role="dialog"],[data-radix-popper-content-wrapper] > *,[data-state="open"][data-side],.modal-content,.modal-dialog,.popup,.popup-content,.popover-content,.dropdown-menu){
+  border-radius:16px!important;
+}
+:where(dialog,[role="dialog"],.modal-content,.modal-dialog,.popup,.popup-content,.popover-content){
+  overflow:hidden;
+  box-shadow:0 18px 50px rgba(0,35,66,.18);
+}
