@@ -1719,3 +1719,29 @@
     color:#5d6976;
   }
 }
+
+
+/* Mobile team statistics: service hours left, total volunteers right,
+   with the gender breakdown directly underneath both figures. */
+@media(max-width:640px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-statistics{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto auto auto;
+    align-items:start;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-statistics-heading{
+    grid-column:1/-1;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-hours-statistic{
+    grid-column:1;
+    grid-row:2;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-total-statistic{
+    grid-column:2;
+    grid-row:2;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-gender-statistic{
+    grid-column:1/-1;
+    grid-row:3;
+  }
+}
