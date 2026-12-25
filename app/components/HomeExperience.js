@@ -2,7 +2,14 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-const socialLinks = [\n  ["Facebook", "https://web.facebook.com/vsizambia", "/icons/facebook.svg"],\n  ["Instagram", "https://www.instagram.com/vsizambia", "/icons/instagram.svg"],\n  ["YouTube", "https://www.youtube.com/@vsizambia", "/icons/youtube.svg"],\n  ["LinkedIn", "https://www.linkedin.com/in/visionary-students-initiative-vsi-0a4472382/", "/icons/linkedin.svg"]\n];\n\nconst nav = [
+const socialLinks = [
+  ["Facebook", "https://web.facebook.com/vsizambia", "/icons/facebook.svg"],
+  ["Instagram", "https://www.instagram.com/vsizambia", "/icons/instagram.svg"],
+  ["YouTube", "https://www.youtube.com/@vsizambia", "/icons/youtube.svg"],
+  ["LinkedIn", "https://www.linkedin.com/in/visionary-students-initiative-vsi-0a4472382/", "/icons/linkedin.svg"]
+];
+
+const nav = [
   { label: "WHO WE ARE", color: "#ef7622", title: "Who We Are", eyebrow: "VISIONARY STUDENTS INITIATIVE", body: "We are a youth-focused organisation working to empower students and young people to participate meaningfully in Zambia’s development. We promote policies and initiatives that give young people the knowledge, voice, skills and opportunities to shape their future.", link: "/discover", linkLabel: "Learn more about us" },
   { label: "OUR VISION", color: "#009bd7", title: "Our Vision", eyebrow: "OUR ASPIRATION", body: "A Zambia where every student is empowered to lead, influence public policy, and contribute meaningfully to inclusive and sustainable national development." },
   { label: "OUR MISSION", color: "#419b49", title: "Our Mission", eyebrow: "OUR PURPOSE", body: "To empower students through advocacy, leadership development, research, innovation, and community engagement so they can shape public policy, strengthen democratic governance, and drive sustainable development." },
@@ -48,6 +55,10 @@ export default function HomeExperience() {
           <div className="vsi-home-modal-rule"/>
           <p className="vsi-home-modal-body">{active.body}</p>
           {active.links ? <div className="vsi-home-modal-actions">{active.links.map((link) => <a className="vsi-home-modal-link" href={link.href} key={link.label}>{link.label}</a>)}</div> : active.link && <a className="vsi-home-modal-link" href={active.link}>{active.linkLabel}</a>}
+          <div className="vsi-home-modal-social" aria-label="Follow VSI">
+            <span>FOLLOW VSI</span>
+            <div>{socialLinks.map(([name, href, icon]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name}><Image src={icon} alt="" width={18} height={18}/></a>)}</div>
+          </div>
         </section>
       </div>}
     </section>
