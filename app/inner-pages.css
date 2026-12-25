@@ -1495,3 +1495,182 @@
     line-height:1;
   }
 }
+
+
+
+/* Mobile team page: remove the introductory "Our Team" panel and let each
+   profile sit independently in a clean vertical sequence. */
+@media(max-width:640px){
+  .vsi-inner-main:has(.vsi-team-intro){
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    min-height:0;
+    height:auto;
+    padding:0;
+    overflow:visible;
+    background:#0b2568!important;
+  }
+  .vsi-inner-main:has(.vsi-team-intro)>.vsi-inner-copy{
+    display:none!important;
+  }
+  .vsi-inner-main:has(.vsi-team-intro)>.vsi-inner-slideshow{
+    display:block;
+    align-self:stretch;
+    box-sizing:border-box;
+    width:100%;
+    height:auto;
+    min-height:0;
+    max-height:none;
+    margin:0;
+    padding:24px 18px 8px;
+    overflow:visible;
+    background:transparent;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-inner-slide-shade{
+    display:none;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:30px;
+    width:100%;
+    height:auto;
+    min-height:0;
+    margin:0;
+    padding:0;
+    overflow:visible;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    width:100%;
+    max-width:520px;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    margin:0;
+    padding:0;
+    gap:12px;
+    border:0;
+    border-radius:0;
+    outline:0;
+    background:transparent;
+    box-shadow:none;
+    text-align:center;
+    overflow:visible;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder{
+    max-width:560px;
+    padding-bottom:8px;
+    border-bottom:1px solid rgba(216,189,128,.55);
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile img{
+    display:block;
+    width:min(100%,300px);
+    height:clamp(190px,62vw,270px);
+    min-height:0;
+    max-height:none;
+    flex:0 0 auto;
+    margin:0 auto;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    object-fit:cover;
+    object-position:center 22%;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder img{
+    width:min(100%,340px);
+    height:clamp(230px,76vw,330px);
+    object-position:center 22%;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-copy,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-copy,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile-copy{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    width:100%;
+    max-width:500px;
+    min-width:0;
+    margin:0;
+    padding:0 4px;
+    text-align:center;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-role{
+    margin:0 0 5px;
+    color:#d8bd80;
+    font-size:10px;
+    line-height:1.4;
+    font-weight:800;
+    letter-spacing:.09em;
+    text-align:center;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile h2,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile h3{
+    margin:0;
+    color:#fff;
+    font-size:clamp(18px,5vw,23px);
+    line-height:1.2;
+    text-align:center;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-qualifications{
+    margin:5px 0 0;
+    color:rgba(255,255,255,.78);
+    font-size:12px;
+    text-align:center;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-description,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-description{
+    max-width:470px;
+    margin:8px auto 0;
+    color:rgba(255,255,255,.82);
+    font-size:12px;
+    line-height:1.6;
+    text-align:center;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:30px;
+    width:100%;
+    height:auto;
+    min-height:0;
+    margin:0;
+    padding:0;
+    overflow:visible;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-statistics{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:calc(100% - 32px);
+    margin:20px 16px 22px;
+    padding:15px;
+    gap:14px 12px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-statistics-heading,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-gender-statistic{
+    grid-column:1/-1;
+  }
+}
+@media(max-width:380px){
+  .vsi-inner-main:has(.vsi-team-intro)>.vsi-inner-slideshow{
+    padding-right:14px;
+    padding-left:14px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile img{
+    width:min(100%,270px);
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-statistics{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
