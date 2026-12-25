@@ -1,5 +1,5 @@
 import "../../elearning.css";
-import { SiteHeader, SiteFooter } from "../../components/SiteChrome";
+import ElearningCalendarShell from "../ElearningCalendarShell";
 
 export const metadata = {
   title: "National Values and Principles | VSI E-Learning",
@@ -45,8 +45,8 @@ const review = [
 
 export default function NationalValuesPage() {
   return (
-    <main>
-      <SiteHeader />
+    <ElearningCalendarShell><main>
+      
 
       <section className="lesson-hero">
         <div className="section-shell">
@@ -165,7 +165,7 @@ export default function NationalValuesPage() {
         </section>
       </article>
 
-      <SiteFooter />
-    </main>
+      
+    </main></ElearningCalendarShell>
   );
 }
