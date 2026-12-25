@@ -68,10 +68,8 @@ export default function TeamPage() {
   return (
     <InnerPageLayout slideshowContent={<TeamDirectory />} bottomContent={<VolunteerStatistics />}>
       <div className="vsi-team-intro">
-        <div className="vsi-team-intro-icon" aria-hidden="true">▥</div>
         <h1>Our Team</h1>
-        <p>Meet the leadership and Secretariat responsible for guiding VSI’s programmes, coordinating volunteers and advancing our work with communities and partners.</p>
-        <p>United by a shared commitment to student leadership and sustainable national development, our team turns the Initiative’s mission into practical action.</p>
+        <p>Meet the leadership and Secretariat responsible for guiding VSI’s programmes, coordinating volunteers, and advancing our work with communities and partners. Together, they translate our mission into action, combining strategic oversight, evidence-based advocacy, sound governance, and transparent accountability to deliver lasting impact across Zambia.</p>
       </div>
     </InnerPageLayout>
   );
