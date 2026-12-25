@@ -6,11 +6,17 @@ import { hmac, identityDigest, ipDigest, originAllowed, portalSecret } from "../
 export const runtime = "nodejs";
 const genericMessage = "If the details match an approved VSI volunteer record, a verification code will be sent to the registered email address.";
 const json = (body, status=200) => NextResponse.json(body, {status, headers:{"Cache-Control":"no-store"}});
+const MAX_BODY_BYTES = 4096;
 export async function POST(request) {
   if (!originAllowed(request)) return json({error:"Request could not be verified."}, 403);
   try {
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (contentLength > MAX_BODY_BYTES) return json({error:"The sign-in request is too large."},413);
+    const rawBody = await request.text();
+    if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) return json({error:"The sign-in request is too large."},413);
+    let body;
+    try { body = JSON.parse(rawBody); } catch { return json({error:"Please enter your VSI ID and registered email address."},400); }
     portalSecret();
-    const body = await request.json();
     const volunteerId = typeof body.volunteerId === "string" ? body.volunteerId.trim().toUpperCase() : "";
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
     if (!/^[A-Z0-9-]{3,32}$/.test(volunteerId) || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({message:genericMessage});

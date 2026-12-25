@@ -4,11 +4,17 @@ import { VOLUNTEER_PORTAL_COOKIE, hmac, originAllowed, portalSecret, safeEqualHe
 
 export const runtime = "nodejs";
 const json = (body,status=200) => NextResponse.json(body,{status,headers:{"Cache-Control":"no-store"}});
+const MAX_BODY_BYTES = 4096;
 export async function POST(request) {
   if (!originAllowed(request)) return json({error:"Request could not be verified."},403);
   try {
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (contentLength > MAX_BODY_BYTES) return json({error:"The verification request is too large."},413);
+    const rawBody = await request.text();
+    if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) return json({error:"The verification request is too large."},413);
+    let body;
+    try { body = JSON.parse(rawBody); } catch { return json({error:"The code is invalid or expired."},400); }
     portalSecret();
-    const body = await request.json();
     const challengeId = typeof body.challengeId === "string" ? body.challengeId : "";
     const code = typeof body.code === "string" ? body.code.trim() : "";
     if (!/^[0-9a-f-]{36}$/i.test(challengeId) || !/^\d{6}$/.test(code)) return json({error:"The code is invalid or expired."},400);

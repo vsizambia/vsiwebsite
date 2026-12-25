@@ -7,13 +7,20 @@ import {
 } from "../../../../lib/safeguarding-auth";
 
 function ipHash(request) {
-  const ip = (request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0] || "unknown").trim();
-  return crypto.createHmac("sha256", process.env.ADMIN_SESSION_SECRET || "missing").update(ip).digest("hex");
+  const ip = request.headers.get("x-real-ip")?.trim();
+  const secret = process.env.ADMIN_SESSION_SECRET;
+  if (!ip || !secret || secret.length < 32) throw new Error("Trusted rate-limit identity is not configured.");
+  return crypto.createHmac("sha256", secret).update(ip).digest("hex");
 }
 export async function POST(request) {
-  if (!process.env.ADMIN_SESSION_SECRET) return NextResponse.json({ error: "Safeguarding sign-in is not configured." }, { status: 503 });
+  if (!process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_SESSION_SECRET.length < 32 || !request.headers.get("x-real-ip")) return NextResponse.json({ error: "Safeguarding sign-in is not configured." }, { status: 503 });
   try {
-    const body = await request.json();
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (contentLength > 8192) return NextResponse.json({ error: "The sign-in request is too large." }, { status: 413 });
+    const rawBody = await request.text();
+    if (Buffer.byteLength(rawBody, "utf8") > 8192) return NextResponse.json({ error: "The sign-in request is too large." }, { status: 413 });
+    let body;
+    try { body = JSON.parse(rawBody); } catch { return NextResponse.json({ error: "Enter your username, password and current 6-digit authenticator code." }, { status: 400 }); }
     const username = typeof body?.username === "string" ? body.username.trim().toLowerCase().slice(0, 80) : "";
     const password = typeof body?.password === "string" ? body.password : "";
     const code = typeof body?.code === "string" ? body.code.replace(/\s+/g, "") : "";

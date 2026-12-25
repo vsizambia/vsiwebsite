@@ -22,13 +22,13 @@ const RATE_WINDOW_MS = 60 * 60 * 1000;
 
 function getClientIp(request) {
   const realIp = request.headers.get("x-real-ip")?.trim();
-  if (realIp) return realIp;
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || "unknown";
+  if (!realIp) throw new Error("Trusted client IP is unavailable.");
+  return realIp;
 }
 
 function hashRateKey(ip) {
-  const secret = process.env.ADMIN_SESSION_SECRET || "vsi-volunteer-rate-limit";
+  const secret = process.env.ADMIN_SESSION_SECRET;
+  if (!secret || secret.length < 32) throw new Error("Volunteer application rate limiting is not configured.");
   return crypto.createHmac("sha256", secret).update(ip).digest("hex");
 }
 
@@ -106,11 +106,14 @@ function parseDateOfBirth(value) {
 export async function POST(request) {
   if (!db) return NextResponse.json({ error: "Volunteer application submission is temporarily unavailable." }, { status: 503 });
   try {
+    if (!process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_SESSION_SECRET.length < 32 || !request.headers.get("x-real-ip")) return NextResponse.json({ error: "Application submission is temporarily unavailable." }, { status: 503 });
+    const maxBodyBytes = 2 * 1024 * 1024;
     const contentLength = Number(request.headers.get("content-length") || 0);
-    if (contentLength > 2 * 1024 * 1024) {
-      return NextResponse.json({ error: "Application payload is too large. Please reduce the profile photo size and try again." }, { status: 413 });
-    }
-    const body = await request.json();
+    if (contentLength > maxBodyBytes) return NextResponse.json({ error: "Application payload is too large. Please reduce the profile photo size and try again." }, { status: 413 });
+    const rawBody = await request.text();
+    if (Buffer.byteLength(rawBody, "utf8") > maxBodyBytes) return NextResponse.json({ error: "Application payload is too large. Please reduce the profile photo size and try again." }, { status: 413 });
+    let body;
+    try { body = JSON.parse(rawBody); } catch { return NextResponse.json({ error: "Please submit a valid application form." }, { status: 400 }); }
     const required = ["fullName","dateOfBirth","nationality","gender","faith","email","phone","province","district","constituency","ward","category","skills","availability","hoursPerWeek","motivation","referenceName","referenceOrganization","referencePhone","referenceEmail","emergencyName","emergencyPhone"];
     if (!required.every((field) => clean(body[field]) !== null && clean(body[field]) !== "")) return NextResponse.json({ error: "Please complete all required fields." }, { status: 400 });
     const dateOfBirth = parseDateOfBirth(body.dateOfBirth);

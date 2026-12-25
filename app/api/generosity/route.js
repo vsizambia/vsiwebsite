@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import { publicPool } from "../../../lib/db";
 
 const RATE_LIMIT = 5;
-const RATE_WINDOW = "1 hour";
+const MAX_BODY_BYTES = 64 * 1024;
 const CONSENT_VERSION = "2026-10";
 const CATEGORIES = {
   educational_materials: {
@@ -72,8 +72,16 @@ const CATEGORIES = {
 const clean = (value, max = 240) => typeof value === "string" ? value.trim().slice(0, max) : "";
 const validEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 // Vercel overwrites x-real-ip with the client IP; do not trust client-supplied forwarding chains.
-const getClientIp = request => request.headers.get("x-real-ip")?.trim() || "unknown";
-const hashRateKey = ip => crypto.createHmac("sha256", process.env.ADMIN_SESSION_SECRET || "vsi-generosity-rate-limit").update(ip).digest("hex");
+const getClientIp = request => {
+  const ip = request.headers.get("x-real-ip")?.trim();
+  if (!ip) throw new Error("Trusted client IP is unavailable.");
+  return ip;
+};
+const hashRateKey = ip => {
+  const secret = process.env.ADMIN_SESSION_SECRET;
+  if (!secret || secret.length < 32) throw new Error("Generosity rate limiting is not configured.");
+  return crypto.createHmac("sha256", secret).update(ip).digest("hex");
+};
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 
 async function allowSubmission(request) {
@@ -164,9 +172,13 @@ async function sendVerificationEmail({ email, firstName, reference, token, siteO
 }
 
 export async function POST(request) {
-  if (!publicPool) return NextResponse.json({ error: "Generosity submissions are temporarily unavailable." }, { status: 503 });
+  if (!publicPool || !process.env.ADMIN_SESSION_SECRET || process.env.ADMIN_SESSION_SECRET.length < 32 || !request.headers.get("x-real-ip")) return NextResponse.json({ error: "Generosity submissions are temporarily unavailable." }, { status: 503 });
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (contentLength > MAX_BODY_BYTES) return NextResponse.json({ error: "The pledge form is too large. Please shorten the additional information and try again." }, { status: 413 });
+  const rawBody = await request.text();
+  if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) return NextResponse.json({ error: "The pledge form is too large. Please shorten the additional information and try again." }, { status: 413 });
   let body;
-  try { body = await request.json(); } catch { return NextResponse.json({ error: "Please submit a valid form." }, { status: 400 }); }
+  try { body = JSON.parse(rawBody); } catch { return NextResponse.json({ error: "Please submit a valid form." }, { status: 400 }); }
   // Honeypot field: silently accept bot submissions without storing them.
   if (clean(body?.website, 200)) return NextResponse.json({ ok: true, reference: null }, { status: 201 });
 

@@ -7,19 +7,23 @@ const reporterTypes = new Set(["affected_person","witness","parent_guardian","st
 const affectedTypes = new Set(["child","programme_participant","volunteer","staff","partner","other","unknown"]);
 const ageBands = new Set(["under_13","13_17","18_plus","unknown"]);
 const clean = (v, max=5000) => typeof v === "string" ? v.trim().slice(0,max) : "";
+const MAX_BODY_BYTES = 20000;
 const hashIp = (request) => {
-  const ip = (request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0] || "unknown").trim();
+  const ip = request.headers.get("x-real-ip")?.trim();
   const secret = process.env.ADMIN_SESSION_SECRET;
-  if (!secret) throw new Error("Rate-limit secret is not configured.");
+  if (!ip || !secret || secret.length < 32) throw new Error("Trusted rate-limit identity is not configured.");
   return crypto.createHmac("sha256", secret).update(ip).digest("hex");
 };
 
 export async function POST(request) {
   if (!process.env.SAFEGUARDING_PUBLIC_DATABASE_URL) return NextResponse.json({ error: "The confidential reporting service is temporarily unavailable. Please use another trusted VSI safeguarding contact channel." }, { status: 503 });
   const length = Number(request.headers.get("content-length") || 0);
-  if (length > 20000) return NextResponse.json({ error: "The report is too large. Please shorten it and try again." }, { status: 413 });
+  if (length > MAX_BODY_BYTES) return NextResponse.json({ error: "The report is too large. Please shorten it and try again." }, { status: 413 });
+  let rawBody;
+  try { rawBody = await request.text(); } catch { return NextResponse.json({ error: "Please submit a valid report." }, { status: 400 }); }
+  if (Buffer.byteLength(rawBody, "utf8") > MAX_BODY_BYTES) return NextResponse.json({ error: "The report is too large. Please shorten it and try again." }, { status: 413 });
   let body;
-  try { body = await request.json(); } catch { return NextResponse.json({ error: "Please submit a valid report." }, { status: 400 }); }
+  try { body = JSON.parse(rawBody); } catch { return NextResponse.json({ error: "Please submit a valid report." }, { status: 400 }); }
   if (clean(body.website, 200)) return NextResponse.json({ ok: true, reference: "Received" });
   const reporterType = clean(body.reporterType, 40);
   const affectedType = clean(body.affectedPersonType, 40);
