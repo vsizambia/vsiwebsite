@@ -693,3 +693,155 @@
  .vsi-team-person{grid-template-columns:76px 1fr}
  .vsi-team-person-photo{width:76px;height:82px}
 }
+
+
+/* Team directory experiment: preserve the existing white sidebar and restyle
+   only the two content panels on the /team page. */
+.vsi-inner-main:has(.vsi-team-intro){
+  grid-template-columns:minmax(250px,.88fr) minmax(0,1.72fr);
+  column-gap:clamp(16px,1.8vw,26px);
+  padding:0 clamp(16px,1.8vw,26px) 0 0;
+  box-sizing:border-box;
+}
+.vsi-inner-main:has(.vsi-team-intro) .vsi-inner-copy{
+  height:578px;
+  min-height:578px;
+  margin:0 0 0 clamp(16px,2vw,30px);
+  padding:clamp(24px,2.6vw,38px);
+  box-sizing:border-box;
+  border-radius:20px;
+  background:#e52532;
+  color:#fff;
+  justify-content:center;
+}
+.vsi-team-intro{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.vsi-team-intro-icon{margin-bottom:20px;color:#fff;font-size:38px;line-height:1}
+.vsi-team-intro h1{
+  margin:0 0 20px!important;
+  color:#fff!important;
+  font-size:clamp(32px,3vw,46px)!important;
+  line-height:1.05!important;
+  text-transform:none!important;
+  letter-spacing:-.02em!important;
+}
+.vsi-team-intro p{
+  margin:0 0 15px!important;
+  color:rgba(255,255,255,.96)!important;
+  font-size:clamp(12px,.95vw,15px)!important;
+  line-height:1.65!important;
+  text-align:left!important;
+}
+.vsi-inner-main:has(.vsi-team-intro) .vsi-inner-slideshow{
+  height:578px;
+  min-height:578px;
+  width:100%;
+  margin:0;
+  padding:14px;
+  box-sizing:border-box;
+  overflow-y:auto;
+  overflow-x:hidden;
+  border:0;
+  background:#f1f1f1;
+}
+.vsi-inner-main:has(.vsi-team-intro) .vsi-inner-slide-shade{display:none}
+.vsi-team-directory{
+  width:100%;
+  min-height:100%;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:auto repeat(3,minmax(0,1fr));
+  gap:12px;
+  align-content:stretch;
+}
+.vsi-team-directory-heading{
+  grid-column:1/-1;
+  margin:0;
+  align-self:center;
+  color:#17314d;
+  font-size:clamp(13px,1.1vw,16px);
+  line-height:1.2;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.vsi-team-profile{
+  min-width:0;
+  box-sizing:border-box;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  background:#fff;
+  border-radius:15px;
+  box-shadow:0 5px 16px rgba(13,32,55,.06);
+  overflow:hidden;
+}
+.vsi-team-profile img{
+  display:block;
+  width:100%;
+  height:clamp(70px,10vh,102px);
+  flex:0 0 auto;
+  object-fit:cover;
+  object-position:center 25%;
+  border-radius:10px;
+}
+.vsi-team-profile-copy{padding:9px 2px 0;min-width:0}
+.vsi-team-profile-role{
+  display:block;
+  margin:0 0 5px;
+  color:#89919a;
+  font-size:clamp(8px,.68vw,10px);
+  line-height:1.25;
+  font-weight:600;
+  text-transform:lowercase;
+}
+.vsi-team-profile h2,.vsi-team-profile h3{
+  margin:0;
+  color:#b52637;
+  font-size:clamp(12px,1.05vw,16px);
+  line-height:1.22;
+  font-weight:850;
+  overflow-wrap:anywhere;
+}
+.vsi-team-profile-copy p{
+  margin:5px 0 0;
+  color:#67717c;
+  font-size:10px;
+  line-height:1.3;
+  text-align:left;
+}
+.vsi-team-profile-founder{
+  border-top:4px solid #d8bd80;
+}
+.vsi-team-profile:not(.vsi-team-profile-founder){border-top:4px solid #368f9a}
+.vsi-team-profile:nth-child(3){border-top-color:#419b49}
+.vsi-team-profile:nth-child(4){border-top-color:#009bd7}
+.vsi-team-profile:nth-child(5){border-top-color:#419b49}
+@media(max-width:900px){
+  .vsi-inner-main:has(.vsi-team-intro){
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    padding:0;
+    gap:16px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-inner-copy{
+    height:auto;min-height:0;margin:22px 22px 0;padding:28px;border-radius:16px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-inner-slideshow{
+    width:calc(100% - 44px);height:auto;min-height:0;margin:0 22px 22px;padding:14px;
+  }
+  .vsi-team-directory{grid-template-rows:auto repeat(3,minmax(150px,auto))}
+  .vsi-team-profile img{height:clamp(90px,15vw,145px)}
+}
+@media(max-width:640px){
+  .vsi-inner-main:has(.vsi-team-intro){gap:12px}
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-inner-copy{margin:18px 16px 0;padding:24px}
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-inner-slideshow{width:calc(100% - 32px);margin:0 16px 18px;padding:10px}
+  .vsi-team-intro-icon{font-size:32px;margin-bottom:12px}
+  .vsi-team-intro h1{font-size:34px!important;margin-bottom:13px!important}
+  .vsi-team-directory{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:9px}
+  .vsi-team-profile{padding:9px;border-radius:12px}
+  .vsi-team-profile img{height:clamp(76px,27vw,120px);border-radius:8px}
+  .vsi-team-profile-role{font-size:8px}
+  .vsi-team-profile h2,.vsi-team-profile h3{font-size:12px}
+}
