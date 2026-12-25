@@ -34,7 +34,7 @@ function TeamDirectory() {
           </div>
         </article>
         <article className="vsi-team-profile">
-          <Image src="/images/Felix Kangwa.jpg" alt="Mr. Felix Kangwa" width={220} height={150} />
+          <Image src="/images/Felix Kangwa.jpg" alt="Mr. Felix Kangwa" width={220} height={150} className="vsi-team-profile-felix-photo" />
           <div className="vsi-team-profile-copy">
             <span className="vsi-team-profile-role">Programmes Officer — Public Health</span>
             <h3>Mr. Felix Kangwa</h3>
