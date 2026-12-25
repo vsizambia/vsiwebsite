@@ -989,3 +989,155 @@
     grid-row:1;
   }
 }
+
+
+/* Two-column team directory: full-height Founder card on the left and Secretariat on the right. */
+@media(min-width:901px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory{
+    display:grid;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    grid-template-rows:auto minmax(0,1fr);
+    align-content:stretch;
+    align-items:stretch;
+    gap:12px;
+    min-height:100%;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder{
+    grid-column:1;
+    grid-row:1 / span 2;
+    width:100%;
+    min-height:0;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:14px;
+    padding:16px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder img{
+    width:100%;
+    height:clamp(220px,34vh,310px);
+    min-height:220px;
+    object-fit:contain;
+    object-position:center center;
+    background:#e8edf3;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-copy{
+    width:100%;
+    padding:0 2px;
+    text-align:center;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-role,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder h2,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-copy p{
+    text-align:center;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-heading{
+    grid-column:2;
+    grid-row:1;
+    align-self:end;
+    padding:3px 2px 0;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid{
+    grid-column:2;
+    grid-row:2;
+    min-height:0;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(2,minmax(0,1fr));
+    align-content:stretch;
+    gap:10px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile{
+    min-height:0;
+    height:100%;
+    grid-template-columns:minmax(64px,36%) minmax(0,1fr);
+    column-gap:8px;
+    padding:8px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile img{
+    height:100px;
+    min-height:100px;
+    object-fit:cover;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile-role{
+    font-size:8px;
+    overflow-wrap:anywhere;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile h3{
+    font-size:clamp(10px,.82vw,13px);
+  }
+}
+@media(max-width:900px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    min-height:0;
+    gap:12px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder{
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    height:auto;
+    min-height:0;
+    display:grid;
+    grid-template-columns:minmax(130px,32%) minmax(0,1fr);
+    grid-template-rows:1fr;
+    align-items:center;
+    gap:14px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder img{
+    grid-column:1;
+    grid-row:1;
+    height:190px;
+    min-height:190px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-copy{
+    grid-column:2;
+    grid-row:1;
+    text-align:left;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-role,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder h2,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-copy p{
+    text-align:left;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-heading,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid{
+    grid-column:1;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto;
+  }
+}
+@media(max-width:640px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto;
+    gap:10px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder img{
+    grid-column:1;
+    grid-row:1;
+    height:clamp(180px,58vw,250px);
+    min-height:180px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-copy{
+    grid-column:1;
+    grid-row:2;
+    text-align:center;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-role,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder h2,
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-copy p{
+    text-align:center;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
