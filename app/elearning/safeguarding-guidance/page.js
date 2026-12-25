@@ -1,6 +1,6 @@
 import "../../elearning.css";
 import "../safeguarding.css";
-import { SiteHeader, SiteFooter } from "../../components/SiteChrome";
+import ElearningCalendarShell from "../ElearningCalendarShell";
 
 export const metadata = {
   title: "Safeguarding Guidance for Sensitive Modules | VSI E-Learning",
@@ -21,7 +21,7 @@ const postSession = ["Remind learners where they can obtain help.", "Make truste
 function NumberedList({ items }) { return <div className="safeguarding-list">{items.map((item, index) => <div key={item}><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></div>)}</div>; }
 
 export default function SafeguardingGuidancePage() {
-  return <main><SiteHeader /><section className="lesson-hero safeguarding-hero"><div className="section-shell"><a className="lesson-back" href="/elearning">← Back to E-Learning</a><p className="kicker light">VSI E-LEARNING · SAFEGUARDING</p><h1>Safeguarding Guidance for <em>Sensitive Modules.</em></h1><p className="lesson-subtitle">Guidance for facilitators working with Modules 4: Mental Health Resilience and 5: Suicide Prevention.</p><div className="lesson-meta"><span><strong>Module 04</strong> Mental Health Resilience</span><span><strong>Module 05</strong> Suicide Prevention</span><span><strong>Facilitator guidance</strong> Safe learning &amp; referral</span></div></div></section>
+  return <ElearningCalendarShell><main><section className="lesson-hero safeguarding-hero"><div className="section-shell"><a className="lesson-back" href="/elearning">← Back to E-Learning</a><p className="kicker light">VSI E-LEARNING · SAFEGUARDING</p><h1>Safeguarding Guidance for <em>Sensitive Modules.</em></h1><p className="lesson-subtitle">Guidance for facilitators working with Modules 4: Mental Health Resilience and 5: Suicide Prevention.</p><div className="lesson-meta"><span><strong>Module 04</strong> Mental Health Resilience</span><span><strong>Module 05</strong> Suicide Prevention</span><span><strong>Facilitator guidance</strong> Safe learning &amp; referral</span></div></div></section>
     <article className="lesson-content section-shell safeguarding-content">
       <section className="safeguarding-intro"><p className="kicker">IMPORTANT SAFEGUARDING NOTE</p><h2>Education, awareness, early recognition and <em>safe referral.</em></h2><p>The programme is intended for education, awareness, early recognition and safe referral. It is not a substitute for counselling, psychotherapy, medical care or crisis intervention.</p></section>
       <section className="lesson-section safeguarding-section"><p className="kicker">01 · GENERAL SAFEGUARDING PRINCIPLES</p><h2>Create a <em>Safe Learning Environment.</em></h2><NumberedList items={generalPrinciples} /></section>
@@ -31,5 +31,5 @@ export default function SafeguardingGuidancePage() {
       <section className="lesson-section safeguarding-section"><p className="kicker">05 · SAFEGUARDING DURING ROLE-PLAY</p><h2>Practise Safe <em>Responses.</em></h2><p>For Module 5, role-plays should focus on recognising concerning behaviour, starting a supportive conversation, listening without judgement and connecting someone to a trusted adult.</p><div className="safeguarding-roleplay"><div><span className="module-label">SAFE ROLE-PLAY FOCUS</span><ul><li>Recognising concerning behaviour.</li><li>Starting a supportive conversation.</li><li>Listening without judgement.</li><li>Connecting someone to a trusted adult.</li></ul></div><div><span className="module-label">DO NOT ROLE-PLAY</span><ul><li>A suicide attempt.</li><li>A suicide method.</li><li>A traumatic experience.</li><li>A graphic crisis scenario.</li></ul></div></div><div className="lesson-note"><strong>Participation choice</strong><p>Participants should be allowed to opt out of a sensitive role-play without penalty.</p></div></section>
       <section className="lesson-section safeguarding-section"><p className="kicker">06 · POST-SESSION SUPPORT</p><h2>Support Does Not <em>End at the Session.</em></h2><NumberedList items={postSession} /></section>
       <section className="safeguarding-closing"><p className="kicker">SAFEGUARDING PRINCIPLE</p><div className="safeguarding-flow"><span>CREATE SAFETY</span><b>→</b><span>LISTEN WITHOUT JUDGEMENT</span><b>→</b><span>DO NOT PROMISE SECRECY</span><b>→</b><span>CONNECT TO APPROPRIATE HELP</span><b>→</b><span>FOLLOW UP THROUGH SAFEGUARDING PROCEDURES</span></div><blockquote>Young people should be empowered to support one another, but they should never be expected to manage serious mental-health, suicide or safeguarding concerns on their own.</blockquote></section>
-    </article><SiteFooter /></main>;
+    </article></main></ElearningCalendarShell>;
 }
