@@ -1196,11 +1196,3 @@
     min-height:105px;
   }
 }
-
-
-/* Show Felix's portrait from head through hands without cutting off the lower frame. */
-.vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile img.vsi-team-profile-felix-photo{
-  object-fit:contain;
-  object-position:center top;
-  background:#e8edf3;
-}
