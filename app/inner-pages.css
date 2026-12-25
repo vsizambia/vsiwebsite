@@ -1674,3 +1674,48 @@
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+
+
+/* On mobile, keep the Founder profile free-standing while restoring the
+   individual desktop-style cards for the four Secretariat members. */
+@media(max-width:640px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid{
+    gap:18px;
+    padding:0 2px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile{
+    box-sizing:border-box;
+    width:100%;
+    max-width:520px;
+    padding:14px;
+    gap:12px;
+    background:#fff;
+    border:1px solid rgba(216,189,128,.85);
+    border-top:4px solid #d8bd80;
+    box-shadow:0 8px 22px rgba(0,0,0,.16);
+    color:#17314d;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile img{
+    width:100%;
+    height:clamp(190px,58vw,260px);
+    min-height:0;
+    max-height:none;
+    object-fit:cover;
+    object-position:center 24%;
+    background:#e8edf3;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile-copy{
+    padding:0 4px 2px;
+    color:#17314d;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile-role{
+    color:#368f9a;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile h3{
+    color:#17314d;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile-description{
+    color:#5d6976;
+  }
+}
