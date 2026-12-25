@@ -845,3 +845,30 @@
   .vsi-team-profile-role{font-size:8px}
   .vsi-team-profile h2,.vsi-team-profile h3{font-size:12px}
 }
+
+/* Team portraits: keep each photograph proportionate and fully visible inside
+   a consistent image frame, without stretching or cutting off faces. */
+.vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile img{
+  display:block;
+  width:100%;
+  height:clamp(112px,15vh,148px);
+  flex:0 0 auto;
+  box-sizing:border-box;
+  object-fit:contain;
+  object-position:center center;
+  padding:4px;
+  background:#e8edf3;
+  border:1px solid #dce2e9;
+  border-radius:8px;
+}
+@media(max-width:900px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile img{
+    height:clamp(120px,19vw,168px);
+  }
+}
+@media(max-width:640px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile img{
+    height:clamp(100px,34vw,145px);
+    padding:3px;
+  }
+}
