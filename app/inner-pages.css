@@ -1469,3 +1469,29 @@
   .vsi-team-statistics-heading,.vsi-team-gender-statistic{grid-column:1}
   .vsi-team-gender-values{gap:6px 12px}
 }
+
+
+/* Keep the gender breakdown on the same desktop statistics row, immediately
+   after verified service hours. */
+@media(min-width:901px){
+  .vsi-team-statistics{
+    grid-template-columns:minmax(135px,1.05fr) minmax(110px,.72fr) minmax(145px,1fr) minmax(210px,1.45fr);
+    gap:clamp(10px,1.25vw,20px);
+  }
+  .vsi-team-gender-statistic{
+    grid-column:auto;
+    align-self:center;
+  }
+  .vsi-team-gender-values{
+    flex-wrap:nowrap;
+    gap:5px 12px;
+  }
+  .vsi-team-gender-values>span{
+    font-size:10px;
+    white-space:nowrap;
+  }
+  .vsi-team-gender-values b{
+    font-size:clamp(18px,1.6vw,23px);
+    line-height:1;
+  }
+}
