@@ -34,11 +34,11 @@ export default function VolunteerStatistics() {
         <span>VSI VOLUNTEER STATISTICS</span>
         <small>Live organisational figures</small>
       </div>
-      <div className="vsi-team-statistic">
+      <div className="vsi-team-statistic vsi-team-total-statistic">
         <span>Total volunteers</span>
         <strong>{stats ? number(stats.totalVolunteers) : failed ? "—" : "…"}</strong>
       </div>
-      <div className="vsi-team-statistic">
+      <div className="vsi-team-statistic vsi-team-hours-statistic">
         <span>Verified service hours</span>
         <strong>{stats ? number(stats.verifiedServiceHours) : failed ? "—" : "…"}</strong>
       </div>
