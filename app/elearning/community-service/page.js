@@ -1,5 +1,5 @@
 import "../../elearning.css";
-import { SiteHeader, SiteFooter } from "../../components/SiteChrome";
+import ElearningCalendarShell from "../ElearningCalendarShell";
 
 export const metadata = {
   title: "Generosity, Volunteerism and Community Service | VSI E-Learning",
@@ -17,8 +17,8 @@ const takeaways = ["Generosity means giving and helping others.", "Volunteerism 
 
 export default function CommunityServicePage() {
   return (
-    <main>
-      <SiteHeader />
+    <ElearningCalendarShell><main>
+      
       <section className="lesson-hero"><div className="section-shell"><a className="lesson-back" href="/elearning">← Back to E-Learning</a><p className="kicker light">MODULE 02 · VSI E-LEARNING</p><h1>Generosity, Volunteerism <em>and Community Service.</em></h1><p className="lesson-subtitle">Teaching Notes for Secondary School Students</p><div className="lesson-meta"><span><strong>2 Hours</strong> Duration</span><span><strong>SDG 11 &amp; 17</strong> Sustainable Communities &amp; Partnerships</span><span><strong>AU Goal 18</strong> Engaged and empowered youth and children</span></div></div></section>
       <article className="lesson-content section-shell">
         <section className="lesson-section"><p className="kicker">01 · FOUNDATIONS</p><h2>Understanding Generosity, Volunteerism <em>and Community Service.</em></h2><div className="lesson-card-list"><div className="lesson-row-card"><span className="module-label">GENEROSITY</span><h3>Giving without expecting something in return.</h3><p>Generosity means being willing to give, share or help others without expecting something in return. It is not only about money. We can give our time, skills, knowledge, food or clothing, ideas, encouragement and support to people in need.</p><div className="lesson-note"><strong>Example</strong><p>A student who shares learning materials with a classmate who cannot afford them is showing generosity.</p></div></div><div className="lesson-row-card"><span className="module-label">VOLUNTEERISM</span><h3>Freely offering time, skills or effort.</h3><p>Volunteerism means freely offering your time, skills or effort to help other people or improve your community. A volunteer does not necessarily expect payment.</p><div className="bullet-grid compact"><p>Helping elderly people with household tasks.</p><p>Supporting a school club.</p><p>Helping younger pupils with reading or mathematics.</p><p>Assisting at a community information activity.</p><p>Sharing useful skills with others.</p><p>Helping organise a youth activity.</p></div></div><div className="lesson-row-card"><span className="module-label">COMMUNITY SERVICE</span><h3>Turning concern into practical local action.</h3><p>Community service is work done by individuals or groups to improve the lives of people in their community. It can involve identifying a problem and working together to find a practical solution.</p><div className="lesson-note"><strong>Example</strong><p>Young people notice that a shared community facility is not being well cared for. They work with the people who use it to agree on a simple improvement plan and share responsibilities.</p></div></div></div></section>
@@ -39,7 +39,7 @@ export default function CommunityServicePage() {
         <section className="lesson-closing"><p className="kicker">09 · FINAL CLASS ACTIVITY</p><h2>My Community, <em>My Responsibility.</em></h2><div className="reflection-grid"><div><span>01</span><strong>One problem I see in my community</strong><p>________________________________</p></div><div><span>02</span><strong>One thing young people can do about it</strong><p>________________________________</p></div><div><span>03</span><strong>One person or organisation we can work with</strong><p>________________________________</p></div><div><span>04</span><strong>One action I am willing to take</strong><p>________________________________</p></div></div><div className="closing-message"><strong>Closing message</strong><p>You do not have to wait until you are older to make a difference. Start where you are, use what you have, work with others, and serve your community.</p></div><div className="lesson-note emphasis"><strong>Next: From service to environmental action</strong><p>Module 03 takes one area of community action deeper: keeping Zambia clean, green and healthy.</p></div></section>
         <section className="lesson-section lesson-takeaways"><p className="kicker">10 · KEY TAKEAWAYS</p><h2>Remember the <em>essentials.</em></h2><div className="focus-list mini-focus">{takeaways.map((item, index) => <div key={item}><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></div>)}</div></section>
       </article>
-      <SiteFooter />
-    </main>
+      
+    </main></ElearningCalendarShell>
   );
 }
