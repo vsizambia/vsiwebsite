@@ -172,3 +172,20 @@
  .vsi-elearning-calendar .module-card{grid-template-columns:32px minmax(0,1fr)}
  .vsi-elearning-calendar .module-main{padding-inline:10px}
 }
+
+
+/* Three-card overview immediately above the module list. */
+.vsi-elearning-calendar .elearning-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:42px;padding-bottom:8px;align-items:stretch}
+.vsi-elearning-calendar .elearning-overview-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:28px 26px 25px;background:#fff;border:1px solid #dbe3eb;border-top:4px solid #094074;box-shadow:0 8px 24px rgba(9,64,116,.06)}
+.vsi-elearning-calendar .elearning-overview-card.safeguarding-card{border-top-color:#c6a15b}
+.vsi-elearning-calendar .elearning-overview-card.modules-card{border-top-color:#3c6997}
+.vsi-elearning-calendar .elearning-overview-card .kicker{margin:0 0 16px;color:#3c6997;font-size:10px;font-weight:800;letter-spacing:.14em}
+.vsi-elearning-calendar .elearning-overview-card h2{margin:0 0 16px;color:#094074;font-size:clamp(23px,2.1vw,30px);line-height:1.12;letter-spacing:-.035em}
+.vsi-elearning-calendar .elearning-overview-card h2 em{color:#3c6997;font-style:normal}
+.vsi-elearning-calendar .elearning-overview-card>p:not(.kicker){margin:0 0 13px;color:#526579;font-size:14px;line-height:1.7}
+.vsi-elearning-calendar .elearning-overview-card .module-open{margin-top:auto;padding-top:16px}
+.vsi-elearning-calendar .overview-module-count{display:flex;align-items:center;gap:13px;margin-top:auto;padding-top:14px;color:#526579;font-size:11px;line-height:1.5}
+.vsi-elearning-calendar .overview-module-count strong{color:#c6a15b;font-size:34px;line-height:1;letter-spacing:-.05em}
+.vsi-elearning-calendar .modules-section{padding-top:34px}
+@media(max-width:900px){.vsi-elearning-calendar .elearning-overview{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:30px}.vsi-elearning-calendar .elearning-overview-card:last-child{grid-column:1/-1}}
+@media(max-width:640px){.vsi-elearning-calendar .elearning-overview{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:22px;padding-bottom:0}.vsi-elearning-calendar .elearning-overview-card{padding:22px 20px}.vsi-elearning-calendar .elearning-overview-card:last-child{grid-column:auto}.vsi-elearning-calendar .elearning-overview-card h2{font-size:26px}.vsi-elearning-calendar .modules-section{padding-top:28px}}
