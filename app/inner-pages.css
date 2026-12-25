@@ -1196,3 +1196,47 @@
     min-height:105px;
   }
 }
+
+
+/* Compact role-focused descriptions for the VSI team profiles. */
+.vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-description{
+  margin:8px 0 0;
+  color:#5d6976;
+  font-size:clamp(10px,.76vw,12px);
+  line-height:1.48;
+  font-weight:400;
+  text-align:left;
+}
+.vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-description{
+  max-width:520px;
+  margin:10px auto 0;
+  text-align:center;
+}
+.vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-qualifications{
+  margin:6px 0 0;
+  color:#67717c;
+  font-size:11px;
+  line-height:1.3;
+  text-align:center;
+}
+@media(max-width:900px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-description{
+    font-size:11px;
+    line-height:1.45;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-description{
+    text-align:left;
+    margin-left:0;
+    margin-right:0;
+  }
+}
+@media(max-width:640px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-description{
+    font-size:10px;
+    line-height:1.4;
+    margin-top:6px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-description{
+    text-align:center;
+  }
+}
