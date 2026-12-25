@@ -628,3 +628,51 @@
     line-height:1.15;
   }
 }
+
+
+/* VSI team hierarchy in the Discover-style visual panel. */
+.vsi-inner-slideshow.vsi-team-hierarchy-panel{
+  height:578px;min-height:578px;width:calc(100% - clamp(18px,2vw,34px));
+  margin-right:clamp(18px,2vw,34px);padding:clamp(18px,2vw,30px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:12px;overflow:auto;background:linear-gradient(145deg,#102f79 0%,#071d55 100%);
+  border:4px solid #ef7622;
+}
+.vsi-team-top-label,.vsi-team-section-label{
+  margin:0;color:#d8bd80;font-size:9px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;text-align:center;
+}
+.vsi-team-founder{
+  width:min(88%,520px);padding:22px 24px;text-align:center;
+  background:#fff;border:3px solid #d8bd80;box-shadow:0 12px 30px rgba(0,0,0,.2);
+}
+.vsi-team-founder .vsi-team-role{color:#8b6e37}
+.vsi-team-founder h2{font-size:clamp(18px,2vw,26px)}
+.vsi-team-founder .vsi-team-qualifications{color:#52657a}
+.vsi-team-connector{width:2px;height:18px;flex:0 0 18px;background:#d8bd80}
+.vsi-team-secretariat{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.vsi-team-section-label{color:#fff;font-size:11px;letter-spacing:.24em}
+.vsi-team-people{
+  width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+.vsi-team-person{
+  min-height:106px;padding:15px 12px;display:flex;flex-direction:column;justify-content:center;
+  text-align:center;background:rgba(255,255,255,.97);border-top:3px solid #368f9a;color:#17314d;
+}
+.vsi-team-person:nth-child(2){border-top-color:#419b49}
+.vsi-team-person:nth-child(3){border-top-color:#009bd7}
+.vsi-team-person:nth-child(4){border-top-color:#d8bd80}
+.vsi-team-role{display:block;margin-bottom:7px;color:#368f9a;font-size:8px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.vsi-team-person h3,.vsi-team-founder h2{margin:0 0 5px;color:#102d50;font-size:clamp(12px,1.2vw,16px);line-height:1.2}
+.vsi-team-person p,.vsi-team-founder p{margin:0;color:#52657a;font-size:10px;line-height:1.4;text-align:center}
+.vsi-team-founder .vsi-team-role{font-size:9px}
+@media(max-width:900px){
+ .vsi-inner-slideshow.vsi-team-hierarchy-panel{height:auto;min-height:500px;max-height:none;width:calc(100% - 24px);margin:0 24px 0 0;padding:24px}
+}
+@media(max-width:640px){
+ .vsi-inner-slideshow.vsi-team-hierarchy-panel{width:calc(100% - 16px);min-height:0;height:auto;max-height:none;margin:0 16px 18px 0;padding:22px 14px}
+ .vsi-team-founder{width:100%;padding:19px 12px}
+ .vsi-team-people{grid-template-columns:1fr;gap:8px}
+ .vsi-team-person{min-height:86px}
+ .vsi-team-person h3{font-size:15px}
+ .vsi-team-person p{font-size:11px}
+}
