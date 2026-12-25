@@ -42,12 +42,12 @@ export async function POST(request) {
   try { body = JSON.parse(rawBody); }
   catch { return json({ error: "Please provide your password and current authenticator code." }, 400); }
 
-  const normalizedTotpSecret = String(totpSecret).replace(/\\s+/g, "").replace(/=+$/g, "").toUpperCase();
+  const normalizedTotpSecret = String(totpSecret).replace(/\s+/g, "").replace(/=+$/g, "").toUpperCase();
   if (!/^[A-Z2-7]+$/.test(normalizedTotpSecret) || normalizedTotpSecret.length < 16) {
     return json({ error: "The server's ADMIN_TOTP_SECRET is not a valid Base32 setup key. Correct the Production value in Vercel and redeploy before trying again." }, 503);
   }
 
-  const code = typeof body?.code === "string" ? body.code.replace(/\\s+/g, "") : "";
+  const code = typeof body?.code === "string" ? body.code.replace(/\s+/g, "") : "";
   const password = body?.password;
   const ipHash = hashIp(ip);
   let client;
