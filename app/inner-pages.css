@@ -1267,3 +1267,11 @@
     margin-top:12px;
   }
 }
+
+
+/* Bring the Founder role label closer to the portrait without changing card proportions. */
+@media(min-width:901px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder{gap:0}
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-copy{padding:0 8px 14px}
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-role{margin-bottom:4px}
+}
