@@ -1,5 +1,6 @@
 import Image from "next/image";
 import InnerPageLayout from "../components/InnerPageLayout";
+import VolunteerStatistics from "./VolunteerStatistics";
 
 export const metadata = {
   title: "Our Team | Visionary Students Initiative",
@@ -65,7 +66,7 @@ function TeamDirectory() {
 
 export default function TeamPage() {
   return (
-    <InnerPageLayout slideshowContent={<TeamDirectory />}>
+    <InnerPageLayout slideshowContent={<TeamDirectory />} bottomContent={<VolunteerStatistics />}>
       <div className="vsi-team-intro">
         <div className="vsi-team-intro-icon" aria-hidden="true">▥</div>
         <h1>Our Team</h1>
