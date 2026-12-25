@@ -11,7 +11,7 @@ const nav = [
   { label: "IMPACT & EVIDENCE", color: "#f5b82e", title: "Impact & Evidence", eyebrow: "RESULTS AND LEARNING", body: "Explore the programmes, activities and community outcomes that demonstrate VSI’s work, and the evidence behind our efforts.", link: "/impact", linkLabel: "VIEW IMPACT & EVIDENCE" },
   { label: "NEWS", color: "#a7193d", title: "News", eyebrow: "LATEST UPDATES", body: "Read updates, announcements and stories from Visionary Students Initiative.", link: "/news", linkLabel: "VISIT VSI NEWS" },
   { label: "PARTNERS", color: "#079ed0", title: "Partners", eyebrow: "WORKING TOGETHER", body: "We value collaboration with public institutions, civil society, development partners, communities and the media in advancing our shared development goals.", link: "/partners", linkLabel: "List of VSI Partners" },
-  { label: "TEAM", color: "#a7193d", title: "Team", eyebrow: "THE PEOPLE BEHIND THE WORK", body: "Our work is advanced by a network of young leaders, volunteers and collaborators committed to student participation and community development.", links: [{ label: "Core Team & Volunteers", href: "/discover" }, { label: "Join the Team", href: "/volunteer" }] }
+  { label: "TEAM", color: "#a7193d", title: "Team", eyebrow: "THE PEOPLE BEHIND THE WORK", body: "Our work is advanced by a network of young leaders, volunteers and collaborators committed to student participation and community development.", links: [{ label: "Meet the VSI Team", href: "/team" }, { label: "Join the Team", href: "/volunteer" }] }
 ];
 
 export default function HomeExperience() {
