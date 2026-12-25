@@ -80,3 +80,95 @@
  .vsi-elearning-calendar .lesson-row-card,.vsi-elearning-calendar .value-card{padding:19px}
 }
 @media(prefers-reduced-motion:reduce){.vsi-elearning-calendar *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Mobile and narrow-tablet refinements shared by the E-Learning landing page,
+   all five modules and Safeguarding Guidance. */
+.vsi-elearning-calendar,
+.vsi-elearning-calendar main,
+.vsi-elearning-calendar section,
+.vsi-elearning-calendar article,
+.vsi-elearning-calendar .section-shell,
+.vsi-elearning-calendar .lesson-content{min-width:0;max-width:100%}
+.vsi-elearning-calendar img,
+.vsi-elearning-calendar video,
+.vsi-elearning-calendar iframe{max-width:100%}
+.vsi-elearning-calendar p,
+.vsi-elearning-calendar li,
+.vsi-elearning-calendar h1,
+.vsi-elearning-calendar h2,
+.vsi-elearning-calendar h3,
+.vsi-elearning-calendar blockquote{overflow-wrap:anywhere}
+.vsi-elearning-calendar .lesson-table-wrap,
+.vsi-elearning-calendar .module5-support-map{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.vsi-elearning-calendar .lesson-table{width:100%}
+.vsi-elearning-calendar .module-open,
+.vsi-elearning-calendar .lesson-back{min-height:44px}
+@media(max-width:760px){
+ .vsi-inner-page:has(.vsi-elearning-calendar){display:flex;flex-direction:column;min-height:100svh}
+ .vsi-inner-page:has(.vsi-elearning-calendar) .vsi-inner-sidebar{position:relative;top:auto;width:100%;height:auto;min-height:0}
+ .vsi-inner-page:has(.vsi-elearning-calendar) .vsi-inner-main-full{width:100%;min-width:0}
+ .vsi-elearning-calendar .section-shell,
+ .vsi-elearning-calendar .lesson-content{width:calc(100% - 36px)}
+}
+@media(max-width:640px){
+ .vsi-inner-page:has(.vsi-elearning-calendar) .vsi-inner-sidebar{grid-template-columns:82px minmax(0,1fr);gap:10px;padding:10px 12px 12px}
+ .vsi-inner-page:has(.vsi-elearning-calendar) .vsi-inner-logo{width:78px;max-width:78px}
+ .vsi-inner-page:has(.vsi-elearning-calendar) .vsi-inner-mobile-menu summary{min-height:44px;padding:12px;font-size:11px}
+ .vsi-inner-page:has(.vsi-elearning-calendar) .vsi-inner-contact{align-items:flex-start;flex-direction:column;gap:7px}
+ .vsi-inner-page:has(.vsi-elearning-calendar) .vsi-inner-contact address{font-size:10px;line-height:1.45}
+ .vsi-inner-page:has(.vsi-elearning-calendar) .vsi-inner-legal{justify-content:flex-start;flex-wrap:wrap}
+ .vsi-inner-page:has(.vsi-elearning-calendar) .vsi-inner-legal a{font-size:8px;padding:5px 7px}
+ .vsi-inner-page:has(.vsi-elearning-calendar) .vsi-inner-main-full{padding-inline:0}
+ .vsi-elearning-calendar .section-shell,
+ .vsi-elearning-calendar .lesson-content{width:calc(100% - 28px)}
+ .vsi-elearning-calendar .elearning-hero-inner{grid-template-columns:minmax(0,1fr);gap:22px}
+ .vsi-elearning-calendar .elearning-hero-panel{width:100%;padding:17px}
+ .vsi-elearning-calendar .programme-intro,
+ .vsi-elearning-calendar .learning-focus-grid,
+ .vsi-elearning-calendar .safeguarding-hub-inner,
+ .vsi-elearning-calendar .framework-resource-inner{grid-template-columns:minmax(0,1fr);gap:20px}
+ .vsi-elearning-calendar .module-card{grid-template-columns:38px minmax(0,1fr)}
+ .vsi-elearning-calendar .module-main{min-width:0;padding:16px 13px}
+ .vsi-elearning-calendar .module-title-row{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+ .vsi-elearning-calendar .module-title-row h3{font-size:19px;line-height:1.25}
+ .vsi-elearning-calendar .duration{white-space:normal}
+ .vsi-elearning-calendar .module-details,
+ .vsi-elearning-calendar .alignment-row,
+ .vsi-elearning-calendar .value-grid,
+ .vsi-elearning-calendar .lesson-card-list,
+ .vsi-elearning-calendar .bullet-grid,
+ .vsi-elearning-calendar .case-grid,
+ .vsi-elearning-calendar .safeguarding-two-col,
+ .vsi-elearning-calendar .safeguarding-roleplay,
+ .vsi-elearning-calendar .module5-myth-grid,
+ .vsi-elearning-calendar .module5-do-dont-grid,
+ .vsi-elearning-calendar .module5-support-friend-grid,
+ .vsi-elearning-calendar .module5-practice-grid,
+ .vsi-elearning-calendar .module5-support-grid,
+ .vsi-elearning-calendar .module5-gatekeeper-grid{grid-template-columns:minmax(0,1fr)!important}
+ .vsi-elearning-calendar .module-details>div:last-child{grid-column:auto}
+ .vsi-elearning-calendar .module5-support-map>div{min-width:460px}
+ .vsi-elearning-calendar .safeguarding-intro,
+ .vsi-elearning-calendar .safeguarding-high-risk,
+ .vsi-elearning-calendar .safeguarding-panel,
+ .vsi-elearning-calendar .safeguarding-callout,
+ .vsi-elearning-calendar .safeguarding-learner-message{padding:18px}
+ .vsi-elearning-calendar .safeguarding-list>div{grid-template-columns:30px minmax(0,1fr);gap:10px}
+ .vsi-elearning-calendar .safeguarding-response-grid article{grid-template-columns:34px minmax(0,1fr);gap:12px;padding:15px}
+ .vsi-elearning-calendar .lesson-section{padding-bottom:32px;margin-bottom:32px}
+ .vsi-elearning-calendar .lesson-section>p:not(.kicker),
+ .vsi-elearning-calendar .lesson-closing>p:not(.kicker){font-size:15px;line-height:1.7}
+ .vsi-elearning-calendar .lesson-section h2,
+ .vsi-elearning-calendar .lesson-closing h2{font-size:clamp(26px,8vw,34px);line-height:1.08}
+ .vsi-elearning-calendar .lesson-closing blockquote{font-size:clamp(23px,6.5vw,30px)}
+ .vsi-elearning-calendar .module-open{width:100%;justify-content:center;text-align:center}
+}
+@media(max-width:380px){
+ .vsi-inner-page:has(.vsi-elearning-calendar) .vsi-inner-sidebar{grid-template-columns:70px minmax(0,1fr);padding-inline:9px}
+ .vsi-inner-page:has(.vsi-elearning-calendar) .vsi-inner-logo{width:68px;max-width:68px}
+ .vsi-elearning-calendar .section-shell,
+ .vsi-elearning-calendar .lesson-content{width:calc(100% - 24px)}
+ .vsi-elearning-calendar .module-card{grid-template-columns:32px minmax(0,1fr)}
+ .vsi-elearning-calendar .module-main{padding-inline:10px}
+}
