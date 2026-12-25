@@ -1,5 +1,5 @@
 import "../../elearning.css";
-import { SiteHeader, SiteFooter } from "../../components/SiteChrome";
+import ElearningCalendarShell from "../ElearningCalendarShell";
 
 export const metadata = {
   title: "Mental Health Resilience | VSI E-Learning",
@@ -24,8 +24,8 @@ function NumberedList({ items, className = "" }) {
 
 export default function MentalHealthResiliencePage() {
   return (
-    <main>
-      <SiteHeader />
+    <ElearningCalendarShell><main>
+      
       <section className="lesson-hero module4-hero">
         <div className="section-shell">
           <a className="lesson-back" href="/elearning">← Back to E-Learning</a>
@@ -166,7 +166,7 @@ export default function MentalHealthResiliencePage() {
         </section>
       </article>
 
-      <SiteFooter />
-    </main>
+      
+    </main></ElearningCalendarShell>
   );
 }
