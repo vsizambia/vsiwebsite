@@ -1141,3 +1141,58 @@
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
+
+
+/* Secretariat cards: portrait above the name and role, while the Founder card remains unchanged. */
+.vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:9px;
+  height:100%;
+  min-height:0;
+  padding:10px;
+  text-align:center;
+}
+.vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile img{
+  display:block;
+  width:100%;
+  height:clamp(105px,16vh,145px);
+  min-height:105px;
+  flex:0 0 auto;
+  object-fit:cover;
+  object-position:center 25%;
+}
+.vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile-copy{
+  width:100%;
+  min-width:0;
+  padding:0 2px;
+  text-align:center;
+}
+.vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile-role,
+.vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile h3{
+  text-align:center;
+}
+@media(max-width:900px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile{
+    display:flex;
+    flex-direction:column;
+    height:auto;
+    min-height:0;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile img{
+    height:clamp(130px,24vw,190px);
+    min-height:130px;
+  }
+}
+@media(max-width:640px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile{
+    padding:8px;
+    gap:8px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile img{
+    height:clamp(105px,32vw,150px);
+    min-height:105px;
+  }
+}
