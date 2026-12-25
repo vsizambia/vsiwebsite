@@ -101,3 +101,43 @@
 .vsi-home-hero-bg{background-image:none}
 .vsi-home-hero-bg img{object-fit:cover;object-position:center}
 @media(max-width:760px){.vsi-home-hero-bg img{object-position:58% center}}
+
+
+/* Social links sit at the bottom of every homepage information popup. */
+.vsi-home-modal-social{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:30px;
+  padding-top:14px;
+  border-top:1px solid rgba(16,45,80,.16);
+}
+.vsi-home-modal-social span{
+  margin-right:3px;
+  color:#52677d;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.13em;
+}
+.vsi-home-modal-social a{
+  width:29px;
+  height:29px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#0b2568;
+  border:1px solid rgba(210,189,152,.75);
+  transition:background .2s ease,transform .2s ease;
+}
+.vsi-home-modal-social a:hover,.vsi-home-modal-social a:focus-visible{
+  background:#31588e;
+  transform:translateY(-2px);
+  outline:2px solid #d2bd98;
+  outline-offset:2px;
+}
+.vsi-home-modal-social img{display:block;width:16px;height:16px;object-fit:contain}
+@media(max-width:420px){
+  .vsi-home-modal-social{gap:9px;margin-top:22px;padding-top:11px}
+  .vsi-home-modal-social a{width:27px;height:27px}
+}
