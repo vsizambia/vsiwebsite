@@ -1,6 +1,6 @@
 import Image from "next/image";
 import InnerPageNavigation from "./InnerPageNavigation";
-export default function InnerPageLayout({ children, slides = [], fullWidth = false, slideshowContent = null }) {
+export default function InnerPageLayout({ children, slides = [], fullWidth = false, slideshowContent = null, bottomContent = null }) {
 return <main className="vsi-inner-page"><aside className="vsi-inner-sidebar">
 <a className="vsi-inner-logo" href="/" aria-label="Visionary Students Initiative home"><Image src="/images/vsi logo blue text.png" alt="Visionary Students Initiative" width={300} height={120} priority /></a>
 <InnerPageNavigation />
@@ -8,5 +8,5 @@ return <main className="vsi-inner-page"><aside className="vsi-inner-sidebar">
 <div className="vsi-inner-color-strip" aria-hidden="true"><i /><i /><i /><i /><i /></div>
 </aside>{fullWidth ? <section className="vsi-inner-main vsi-inner-main-full"><div className="vsi-inner-dashboard-content">{children}</div></section> : <section className="vsi-inner-main"><div className="vsi-inner-copy">{children}</div><div className="vsi-inner-slideshow" aria-label="VSI photographs">
 {slideshowContent || slides.map((slide,index)=><div className="vsi-inner-slide" key={slide.src} style={{"--slide-index":index}}><Image src={slide.src} alt={slide.alt} fill sizes="(max-width: 760px) 100vw, 65vw" priority={index===0}/></div>)}
-<div className="vsi-inner-slide-shade" /></div></section>}</main>;
+<div className="vsi-inner-slide-shade" /></div>{bottomContent}</section>}</main>;
 }
