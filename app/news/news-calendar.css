@@ -1,0 +1,31 @@
+/* VSI News uses the Calendar-style Explore VSI sidebar layout. */
+.vsi-inner-page:has(.vsi-news-calendar){height:auto;min-height:100svh;overflow:visible;align-items:stretch}
+.vsi-inner-page:has(.vsi-news-calendar) .vsi-inner-sidebar{align-self:stretch}
+.vsi-inner-page:has(.vsi-news-calendar) .vsi-inner-main-full{height:auto;min-height:100svh;overflow:visible;display:block;box-sizing:border-box;padding:42px clamp(24px,2.8vw,44px);background:#f5f7fa;color:#17324d}
+.vsi-inner-page:has(.vsi-news-calendar) .vsi-inner-main-full:before{display:none}
+.vsi-inner-page:has(.vsi-news-calendar) .vsi-inner-dashboard-content{height:auto;min-height:100svh;overflow:visible;display:block;flex:none}
+.vsi-news-calendar{min-height:100svh;background:#f5f7fa;color:#17324d}
+.vsi-news-heading{max-width:1380px;margin:0 auto 30px;padding:0 0 24px;border-bottom:1px solid #dce4ec}
+.vsi-news-kicker{margin:0 0 10px;color:#9a741f;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.vsi-news-heading h1{margin:0;color:#0b2568;font-size:clamp(34px,4vw,52px);line-height:1.06;letter-spacing:-.035em}
+.vsi-news-heading p{max-width:760px;margin:14px 0 0;color:#58677c;font-size:15px;line-height:1.7}
+.vsi-news-cards{width:min(100%,1380px);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.vsi-news-card{min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid #dce4ec;border-radius:2px;overflow:hidden}
+.vsi-news-image{position:relative;height:210px;background:#e9eef5;overflow:hidden}
+.vsi-news-image img{object-fit:cover}
+.vsi-news-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:22px}
+.vsi-news-category{margin:0 0 10px;color:#9a741f;font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.vsi-news-copy h2{margin:0 0 9px;color:#0b2568;font-size:22px;line-height:1.2}
+.vsi-news-copy h2 a{color:inherit;text-decoration:none}
+.vsi-news-date{margin:0 0 12px;color:#778397;font-size:12px}
+.vsi-news-excerpt{margin:0 0 20px;color:#58677c;font-size:14px;line-height:1.7}
+.vsi-news-read{margin-top:auto;padding:10px 14px;background:#094074;color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.04em}
+.vsi-news-read:hover{background:#0b2568}
+.vsi-news-empty{width:min(100%,1380px);margin:0 auto;padding:50px 28px;background:#fff;border:1px solid #dce4ec;text-align:center}
+.vsi-news-empty h2{margin:0 0 10px;color:#0b2568;font-size:26px}
+.vsi-news-empty p{margin:0;color:#58677c;line-height:1.7}
+.vsi-news-loading{width:min(100%,1380px);margin:0 auto;padding:40px;color:#58677c;text-align:center}
+.vsi-news-archive-note{width:min(100%,1380px);margin:22px auto 0;color:#778397;font-size:12px}
+@media(max-width:1050px){.vsi-news-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.vsi-inner-page:has(.vsi-news-calendar) .vsi-inner-main-full{padding:28px 20px}.vsi-news-heading{margin-bottom:22px}.vsi-news-cards{grid-template-columns:1fr;gap:16px}.vsi-news-image{height:230px}.vsi-news-copy{padding:19px}.vsi-news-copy h2{font-size:20px}}
+@media(max-width:420px){.vsi-inner-page:has(.vsi-news-calendar) .vsi-inner-main-full{padding-inline:14px}.vsi-news-image{height:205px}}
