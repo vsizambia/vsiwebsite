@@ -1019,8 +1019,8 @@
     width:100%;
     height:clamp(220px,34vh,310px);
     min-height:220px;
-    object-fit:contain;
-    object-position:center center;
+    object-fit:cover;
+    object-position:center 25%;
     background:#e8edf3;
   }
   .vsi-inner-main:has(.vsi-team-intro) .vsi-team-profile-founder .vsi-team-profile-copy{
