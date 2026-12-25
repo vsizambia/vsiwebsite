@@ -25,7 +25,6 @@ function TeamDirectory() {
           <p className="vsi-team-profile-description">Provides strategic direction and institutional leadership, guiding VSI’s vision, partnerships and programmes in support of student leadership and sustainable national development.</p>
         </div>
       </article>
-      <h2 className="vsi-team-directory-heading">Secretariat</h2>
       <div className="vsi-team-directory-grid">
         <article className="vsi-team-profile">
           <Image src="/images/Hope Mukwinda.jpg" alt="Ms. Hope Mukwinda" width={220} height={150} />
