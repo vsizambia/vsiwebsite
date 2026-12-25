@@ -21,7 +21,8 @@ function TeamDirectory() {
         <div className="vsi-team-profile-copy">
           <span className="vsi-team-profile-role">Founder and Executive Director</span>
           <h2>Mr. Matthews Lungu</h2>
-          <p>IMPA, BSc. IT</p>
+          <p className="vsi-team-profile-qualifications">IMPA, BSc. IT</p>
+          <p className="vsi-team-profile-description">Provides strategic direction and institutional leadership, guiding VSI’s vision, partnerships and programmes in support of student leadership and sustainable national development.</p>
         </div>
       </article>
       <h2 className="vsi-team-directory-heading">Secretariat</h2>
@@ -31,6 +32,7 @@ function TeamDirectory() {
           <div className="vsi-team-profile-copy">
             <span className="vsi-team-profile-role">Programmes Manager</span>
             <h3>Ms. Hope Mukwinda</h3>
+            <p className="vsi-team-profile-description">Leads programme planning and coordination, supporting teams to translate VSI’s priorities into organised, community-focused activities.</p>
           </div>
         </article>
         <article className="vsi-team-profile">
@@ -38,6 +40,7 @@ function TeamDirectory() {
           <div className="vsi-team-profile-copy">
             <span className="vsi-team-profile-role">Programmes Officer — Public Health</span>
             <h3>Mr. Felix Kangwa</h3>
+            <p className="vsi-team-profile-description">Supports the design and delivery of public-health initiatives, helping connect health information and practical outreach with the communities VSI serves.</p>
           </div>
         </article>
         <article className="vsi-team-profile">
@@ -45,6 +48,7 @@ function TeamDirectory() {
           <div className="vsi-team-profile-copy">
             <span className="vsi-team-profile-role">Programmes Officer — Volunteer Coordinator</span>
             <h3>Ms. Lisa Mutema</h3>
+            <p className="vsi-team-profile-description">Coordinates VSI’s volunteer network, supporting recruitment, engagement and the organisation of volunteer participation across programmes.</p>
           </div>
         </article>
         <article className="vsi-team-profile">
@@ -52,6 +56,7 @@ function TeamDirectory() {
           <div className="vsi-team-profile-copy">
             <span className="vsi-team-profile-role">Programmes Officer — Public Health</span>
             <h3>Dr. Musonda Mwalula (MD)</h3>
+            <p className="vsi-team-profile-description">Contributes medical and public-health expertise to VSI’s health-related initiatives, supporting evidence-informed programming and community health awareness.</p>
           </div>
         </article>
       </div>
