@@ -1364,3 +1364,47 @@
     line-height:1.35;
   }
 }
+
+
+/* Keep the desktop team directory and all four Secretariat cards inside the
+   fixed photo frame, with no vertical scrolling. */
+@media(min-width:901px){
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-inner-slideshow{
+    overflow:hidden;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory{
+    box-sizing:border-box;
+    height:100%;
+    min-height:0;
+    overflow:hidden;
+    grid-template-rows:minmax(0,1fr);
+    align-content:stretch;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid{
+    box-sizing:border-box;
+    height:100%;
+    min-height:0;
+    grid-template-rows:repeat(2,minmax(0,1fr));
+    gap:8px;
+    overflow:hidden;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile{
+    box-sizing:border-box;
+    height:100%;
+    min-height:0;
+    padding:6px;
+    gap:0;
+    overflow:hidden;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile img{
+    min-height:0;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile-copy{
+    padding:6px 2px 3px;
+  }
+  .vsi-inner-main:has(.vsi-team-intro) .vsi-team-directory-grid .vsi-team-profile-description{
+    margin-top:4px;
+    font-size:clamp(8px,.62vw,9px);
+    line-height:1.22;
+  }
+}
