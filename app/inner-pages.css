@@ -1408,3 +1408,64 @@
     line-height:1.22;
   }
 }
+
+
+/* Compact live volunteer statistics in the blue area beneath the team frame. */
+.vsi-team-statistics{
+  grid-column:1/-1;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:minmax(150px,1.1fr) minmax(120px,.8fr) minmax(250px,1.7fr);
+  align-items:center;
+  gap:clamp(12px,1.8vw,26px);
+  padding:10px clamp(16px,2vw,26px);
+  border-top:1px solid rgba(216,189,128,.72);
+  border-bottom:1px solid rgba(216,189,128,.42);
+  background:rgba(4,22,68,.42);
+  color:#fff;
+}
+.vsi-team-statistics-heading{display:flex;flex-direction:column;gap:4px;min-width:0}
+.vsi-team-statistics-heading span{color:#f2d48e;font-size:clamp(9px,.72vw,11px);font-weight:900;letter-spacing:.12em}
+.vsi-team-statistics-heading small{color:rgba(255,255,255,.68);font-size:9px}
+.vsi-team-statistic{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vsi-team-statistic>span{color:rgba(255,255,255,.76);font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.vsi-team-statistic>strong{color:#fff;font-size:clamp(20px,2vw,27px);line-height:1;font-weight:850;font-variant-numeric:tabular-nums}
+.vsi-team-gender-values{display:flex;flex-wrap:wrap;align-items:center;gap:5px 13px}
+.vsi-team-gender-values>span{color:rgba(255,255,255,.84);font-size:10px;white-space:nowrap}
+.vsi-team-gender-values b{color:#f2d48e;font-size:14px;font-weight:850;font-variant-numeric:tabular-nums}
+.vsi-team-gender-values small,.vsi-team-statistics-note{color:rgba(255,255,255,.7);font-size:9px}
+.vsi-team-statistics-note{grid-column:1/-1;margin-top:-5px}
+@media(min-width:901px){
+  .vsi-inner-main:has(.vsi-team-intro){
+    height:100svh;
+    min-height:680px;
+    grid-template-rows:578px 80px;
+    row-gap:10px;
+    align-content:center;
+  }
+}
+@media(max-width:900px){
+  .vsi-team-statistics{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px 18px;
+    margin:0 22px 22px;
+    width:calc(100% - 44px);
+    padding:14px 16px;
+  }
+  .vsi-team-statistics-heading{grid-column:1/-1}
+  .vsi-team-statistic>strong{font-size:24px}
+  .vsi-team-gender-statistic{grid-column:1/-1}
+}
+@media(max-width:640px){
+  .vsi-team-statistics{
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+    margin:0 16px 18px;
+    width:calc(100% - 32px);
+    padding:13px 14px;
+  }
+  .vsi-team-statistics-heading,.vsi-team-gender-statistic{grid-column:1}
+  .vsi-team-gender-values{gap:6px 12px}
+}
