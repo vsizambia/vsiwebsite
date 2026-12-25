@@ -1,5 +1,5 @@
 import "../../elearning.css";
-import { SiteHeader, SiteFooter } from "../../components/SiteChrome";
+import ElearningCalendarShell from "../ElearningCalendarShell";
 
 export const metadata = {
   title: "Suicide Prevention | VSI E-Learning",
@@ -43,8 +43,8 @@ function StepFlow({ items }) {
 
 export default function SuicidePreventionPage() {
   return (
-    <main>
-      <SiteHeader />
+    <ElearningCalendarShell><main>
+      
       <section className="lesson-hero module5-hero">
         <div className="section-shell">
           <a className="lesson-back" href="/elearning">← Back to E-Learning</a>
@@ -209,7 +209,7 @@ export default function SuicidePreventionPage() {
         </section>
       </article>
 
-      <SiteFooter />
-    </main>
+      
+    </main></ElearningCalendarShell>
   );
 }
