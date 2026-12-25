@@ -1745,3 +1745,45 @@
     grid-row:3;
   }
 }
+
+
+/* Social links in the Explore VSI sidebar. */
+.vsi-inner-social{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  margin-top:9px;
+}
+.vsi-inner-social a{
+  width:23px;
+  height:23px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:#0b2568;
+  border:1px solid rgba(210,189,152,.7);
+  transition:background .2s ease,transform .2s ease;
+}
+.vsi-inner-social a:hover,.vsi-inner-social a:focus-visible{
+  background:#31588e;
+  transform:translateY(-2px);
+  outline:2px solid #d2bd98;
+  outline-offset:2px;
+}
+.vsi-inner-social img{display:block;width:14px;height:14px;object-fit:contain}
+@media(max-width:900px){
+  .vsi-inner-social{gap:9px;margin-top:8px}
+}
+@media(max-width:640px){
+  .vsi-inner-social{
+    grid-column:1/-1;
+    justify-content:center;
+    gap:15px;
+    margin-top:7px;
+    padding:7px 0 1px;
+    border-top:1px solid rgba(16,44,94,.12);
+  }
+  .vsi-inner-social a{width:27px;height:27px}
+  .vsi-inner-social img{width:16px;height:16px}
+}
