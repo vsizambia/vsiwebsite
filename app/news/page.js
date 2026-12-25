@@ -1,12 +1,18 @@
 "use client";
-import Image from "next/image";
-import "../destination-hero.css";
-import DestinationHero from "../components/DestinationHero";
-import { useEffect, useState } from "react";
-import { SiteHeader, SiteFooter } from "../components/SiteChrome";
-import styles from "./news.module.css";
 
-const dateValue = (v) => v ? new Date(v).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import InnerPageLayout from "../components/InnerPageLayout";
+import "./news-calendar.css";
+
+const dateValue = (value) =>
+  value
+    ? new Date(value).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      })
+    : "";
 
 export default function NewsPage() {
   const [articles, setArticles] = useState([]);
@@ -14,52 +20,77 @@ export default function NewsPage() {
 
   useEffect(() => {
     fetch("/api/news", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((d) => setArticles(Array.isArray(d.articles) ? d.articles : []))
+      .then((response) => response.json())
+      .then((data) =>
+        setArticles(Array.isArray(data.articles) ? data.articles : [])
+      )
       .catch(() => setArticles([]))
       .finally(() => setLoading(false));
   }, []);
 
   return (
-    <main>
-      <SiteHeader />
-      <DestinationHero eyebrow="COMMUNITY VOICES" title={<>Every young person has a voice worth <em>hearing.</em></>} description="Explore the latest stories, community voices, programme updates and announcements from Visionary Students Initiative." image="/images/vsi-community-action.jpg" alt="Young people participating in community action" primaryLabel="Explore our work" primaryHref="/projects" secondaryLabel="Volunteer with VSI" secondaryHref="/volunteer" />
+    <InnerPageLayout fullWidth>
+      <div className="vsi-news-calendar">
+        <header className="vsi-news-heading">
+          <p className="vsi-news-kicker">VISIONARY STUDENTS INITIATIVE</p>
+          <h1>VSI News</h1>
+          <p>
+            Published stories, community voices, programme updates and
+            announcements from Visionary Students Initiative.
+          </p>
+        </header>
 
-      <section className={`${styles.list} section-shell`}>
         {loading ? (
-          <div className={styles.empty}>Loading the latest VSI stories...</div>
+          <div className="vsi-news-loading">Loading published articles...</div>
         ) : articles.length === 0 ? (
-          <div className={styles.empty}>
-            <h2>VSI News is coming soon.</h2>
-            <p>New stories will appear here as they are published by the VSI team.</p>
+          <div className="vsi-news-empty">
+            <h2>No published articles yet.</h2>
+            <p>New stories will appear here once they are published by VSI.</p>
           </div>
         ) : (
           <>
-            <div className={styles.cards}>
-              {articles.map((a) => (
-                <article className={styles.card} key={a.id}>
-                  <a href={`/news/${a.slug}`}>
-                    <div className={styles.image}>
-                      {a.featured_image && (
-                        <Image src={a.featured_image} alt={a.title} fill sizes="(max-width: 850px) 100vw, 33vw" />
-                      )}
+            <section className="vsi-news-cards" aria-label="Published VSI news articles">
+              {articles.map((article) => (
+                <article className="vsi-news-card" key={article.id}>
+                  <a
+                    href={`/news/${article.slug}`}
+                    aria-label={`Read ${article.title}`}
+                  >
+                    <div className="vsi-news-image">
+                      {article.featured_image ? (
+                        <Image
+                          src={article.featured_image}
+                          alt={article.title}
+                          fill
+                          sizes="(max-width: 760px) 100vw, (max-width: 1050px) 50vw, 33vw"
+                        />
+                      ) : null}
                     </div>
                   </a>
-                  <div className={styles.copy}>
-                    <span className={styles.label}>{a.category}</span>
-                    <h2><a href={`/news/${a.slug}`}>{a.title}</a></h2>
-                    <p className={styles.date}>{dateValue(a.published_at)}</p>
-                    <p>{a.excerpt}</p>
-                    <a className={styles.link} href={`/news/${a.slug}`}>Read story →</a>
+                  <div className="vsi-news-copy">
+                    {article.category ? (
+                      <p className="vsi-news-category">{article.category}</p>
+                    ) : null}
+                    <h2>
+                      <a href={`/news/${article.slug}`}>{article.title}</a>
+                    </h2>
+                    <p className="vsi-news-date">{dateValue(article.published_at)}</p>
+                    {article.excerpt ? (
+                      <p className="vsi-news-excerpt">{article.excerpt}</p>
+                    ) : null}
+                    <a className="vsi-news-read" href={`/news/${article.slug}`}>
+                      Read article
+                    </a>
                   </div>
                 </article>
               ))}
-            </div>
-            <p className={styles.archiveNote}>Showing all published VSI News stories.</p>
+            </section>
+            <p className="vsi-news-archive-note">
+              Showing published VSI News articles.
+            </p>
           </>
         )}
-      </section>
-      <SiteFooter />
-    </main>
+      </div>
+    </InnerPageLayout>
   );
 }
