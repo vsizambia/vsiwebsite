@@ -32,12 +32,19 @@ export default function NewsPage() {
     <InnerPageLayout fullWidth>
       <div className="vsi-news-calendar">
         <header className="vsi-news-heading">
-          <p className="vsi-news-kicker">VISIONARY STUDENTS INITIATIVE</p>
           <h1>VSI News</h1>
           <p>
             Published stories, community voices, programme updates and
             announcements from Visionary Students Initiative.
           </p>
+          <a
+            className="vsi-news-latest"
+            href="https://web.facebook.com/vsizambia"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            MOST RECENT STORY
+          </a>
         </header>
 
         {loading ? (
@@ -85,9 +92,6 @@ export default function NewsPage() {
                 </article>
               ))}
             </section>
-            <p className="vsi-news-archive-note">
-              Showing published VSI News articles.
-            </p>
           </>
         )}
       </div>
