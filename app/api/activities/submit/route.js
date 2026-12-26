@@ -133,7 +133,7 @@ export async function POST(request){
     }catch{await volunteerPortalPool.query("DELETE FROM volunteer_portal_challenges WHERE id=$1",[challengeId]).catch(()=>{});return NextResponse.json({error:"We could not send the verification email. Please try again later."},{status:503})}
     if(!mail.ok){await volunteerPortalPool.query("DELETE FROM volunteer_portal_challenges WHERE id=$1",[challengeId]).catch(()=>{});return NextResponse.json({error:"We could not send the verification email. Please try again later."},{status:503})}
    }
-   return NextResponse.json({message:GENERIC_CODE_MESSAGE,challengeId},{headers:{"Cache-Control":"no-store"}});
+   return NextResponse.json({message:GENERIC_CODE_MESSAGE,...(found.rowCount?{challengeId}:{})},{headers:{"Cache-Control":"no-store"}});
   }
 
   if(b.action==="verify-code"){
