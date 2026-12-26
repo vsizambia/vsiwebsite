@@ -208,6 +208,7 @@ export default function VolunteerPortalClient() {
             <button className={tab==="service"?styles.activeTab:""} onClick={()=>setTab("service")}>Service & development</button>
             <button className={tab==="finance"?styles.activeTab:""} onClick={()=>setTab("finance")}>Contribution statement</button>
             <button className={tab==="records"?styles.activeTab:""} onClick={()=>setTab("records")}>Finance records</button>
+            <a className={styles.activeTab} href="/activities/submit">Submit activity</a>
           </nav>
         </div>
         <section className={styles.profileDashboard} aria-label="Volunteer profile dashboard">
