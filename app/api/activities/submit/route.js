@@ -8,7 +8,7 @@ const hours=(s,e)=>{const[a,b]=String(s).split(":").map(Number),[c,d]=String(e).
 const clean=v=>typeof v==="string"?v.trim():"";
 const ACTIVITY_RATE_LIMIT=20;
 const VERIFY_RATE_LIMIT=10;
-const VERIFY_TTL_SECONDS=15*60;
+const VERIFY_TTL_SECONDS=4*60*60;
 const CODE_TTL_MINUTES=10;
 const GENERIC_CODE_MESSAGE="If the VSI ID and email match an approved volunteer application, a verification code will be sent to the registered email address.";
 const MAX_BODY_BYTES=16000;
