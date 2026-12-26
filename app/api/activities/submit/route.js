@@ -46,7 +46,7 @@ function verificationToken(applicationId){
  const exp=Math.floor(Date.now()/1000)+VERIFY_TTL_SECONDS;
  const payload=`${applicationId}:${exp}`;
  const sig=crypto.createHmac("sha256",secret).update(payload).digest("hex");
- return Buffer.from(JSON.stringify({a:applicationId,e:exp,s:sig})).toString("base64url");
+ return Buffer.from(JSON.stringify({a:String(applicationId),e:exp,s:sig})).toString("base64url");
 }
 
 function verifiedApplicationId(token){
