@@ -79,7 +79,7 @@ export async function POST(request){
    if(!await allowRate(request,"activity-code-request",10))return NextResponse.json({error:"Too many verification requests. Please try again later."},{status:429});
    const volunteerId=clean(b.volunteerId).toUpperCase();
    const email=clean(b.email).toLowerCase();
-   if(!/^[A-Z0-9-]{3,32}$/.test(volunteerId)||email.length>254||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email))return NextResponse.json({message:GENERIC_CODE_MESSAGE},{headers:{"Cache-Control":"no-store"}});
+   if(!/^[A-Z0-9-]{3,32}$/.test(volunteerId)||email.length>254||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return NextResponse.json({message:GENERIC_CODE_MESSAGE},{headers:{"Cache-Control":"no-store"}});
    portalSecret();
    const identityHash=identityDigest(volunteerId,email);
    const clientIpHash=ipDigest(request);
@@ -139,7 +139,7 @@ export async function POST(request){
   if(b.action==="verify-code"){
    if(!await allowRate(request,"activity-code-verify",20))return NextResponse.json({error:"Too many code attempts. Please request a new code later."},{status:429});
    const challengeId=clean(b.challengeId),code=clean(b.code);
-   if(!/^[0-9a-f-]{36}$/i.test(challengeId)||!/^\\d{6}$/.test(code))return NextResponse.json({error:"The verification code is invalid or expired."},{status:400});
+   if(!/^[0-9a-f-]{36}$/i.test(challengeId)||!/^\d{6}$/.test(code))return NextResponse.json({error:"The verification code is invalid or expired."},{status:400});
    const challengeClient=await volunteerPortalPool.connect();
    let applicationId=null;
    try{
@@ -178,10 +178,10 @@ export async function POST(request){
 
   if(!b.activityDate||!b.activityCode||!b.startTime||!b.endTime||!b.description)return NextResponse.json({error:"Please complete all required activity fields."},{status:400});
   const activityDate=clean(b.activityDate);
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(activityDate))return NextResponse.json({error:"Please enter a valid activity date."},{status:400});
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(activityDate))return NextResponse.json({error:"Please enter a valid activity date."},{status:400});
   const parsedDate=new Date(activityDate+"T00:00:00.000Z");
   if(Number.isNaN(parsedDate.getTime())||parsedDate.toISOString().slice(0,10)!==activityDate)return NextResponse.json({error:"Please enter a valid activity date."},{status:400});
-  if(!/^\\d{2}:\\d{2}$/.test(String(b.startTime))||!/^\\d{2}:\\d{2}$/.test(String(b.endTime)))return NextResponse.json({error:"Please enter valid activity start and end times."},{status:400});
+  if(!/^\d{2}:\d{2}$/.test(String(b.startTime))||!/^\d{2}:\d{2}$/.test(String(b.endTime)))return NextResponse.json({error:"Please enter valid activity start and end times."},{status:400});
   const duration=hours(b.startTime,b.endTime);
   if(!Number.isFinite(duration)||duration<=0||duration>24)return NextResponse.json({error:"Activity duration must be greater than zero and no more than 24 hours."},{status:400});
   const description=clean(b.description),location=clean(b.location),facilitator=clean(b.facilitator);
