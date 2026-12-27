@@ -4,7 +4,7 @@ import { safeguardingAdminPool } from "../../../../lib/db";
 import { isAdminAuthenticated } from "../../../../lib/admin-auth";
 import {
   encryptSafeguardingTotp, generateSafeguardingTotpSecret,
-  generateTemporaryPassword, hashSafeguardingPassword, safeguardingRoleLabels
+  generateTemporaryPassword, hashSafeguardingPassword, safeguardingRoleLabels, revokeUserSafeguardingSessions
 } from "../../../../lib/safeguarding-auth";
 
 const roles = new Set(["safeguarding_lead", "case_officer", "read_only"]);
@@ -58,6 +58,7 @@ export async function PATCH(request) {
     if (!Number.isInteger(id) || id < 1 || typeof active !== "boolean") return NextResponse.json({ error: "Provide an account ID and active true/false." }, { status: 400 });
     const result = await safeguardingAdminPool.query("UPDATE safeguarding_users SET active=$1,updated_at=NOW() WHERE id=$2 RETURNING id,username,display_name,role,active", [active, id]);
     if (!result.rows[0]) return NextResponse.json({ error: "Account not found." }, { status: 404 });
+    if (!active) await revokeUserSafeguardingSessions(id);
     await safeguardingAdminPool.query("INSERT INTO safeguarding_audit_log(report_id,action,actor,details) VALUES(NULL,'user_status_changed','Authenticated VSI Admin',$1::jsonb)", [JSON.stringify({ username: result.rows[0].username, active })]);
     return NextResponse.json({ ok: true, user: result.rows[0] });
   } catch (error) {
