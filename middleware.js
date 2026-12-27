@@ -31,40 +31,25 @@ function sameOrigin(request){
   try{return new URL(referer).origin===requestOrigin;}catch{return false;}
 }
 
-async function isValidSafeguardingSession(request){
+// Navigation-only check for the opaque safeguarding session cookie. The
+// safeguarding API performs the authoritative database, role, idle-timeout,
+// fingerprint and revocation checks before returning any case information.
+function isValidSafeguardingSession(request){
   const token=request.cookies.get("vsi_safeguarding_session")?.value;
-  const secret=process.env.ADMIN_SESSION_SECRET;
-  if(!token||!secret||secret.length<32)return false;
-  const parts=token.split(".");
-  if(parts.length!==2)return false;
-  const [payload,signature]=parts;
-  if(!payload||!signature)return false;
-  try{
-    const decodeBase64Url=value=>{
-      const normalized=value.replace(/-/g,"+").replace(/_/g,"/");
-      const padded=normalized+"=".repeat((4-normalized.length%4)%4);
-      return Uint8Array.from(atob(padded),character=>character.charCodeAt(0));
-    };
-    const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["verify"]);
-    const validSignature=await crypto.subtle.verify("HMAC",key,decodeBase64Url(signature),new TextEncoder().encode(payload));
-    if(!validSignature)return false;
-    const session=JSON.parse(new TextDecoder().decode(decodeBase64Url(payload)));
-    const roles=new Set(["safeguarding_lead","case_officer","read_only"]);
-    return typeof session.sub==="string"&&session.sub.length>0&&
-      typeof session.username==="string"&&session.username.length>0&&
-      roles.has(session.role)&&Number.isInteger(session.exp)&&
-      session.exp>Math.floor(Date.now()/1000);
-  }catch{return false;}
+  return typeof token==="string"&&/^[a-f0-9]{64}$/.test(token);
 }
 
+// This signed-cookie check is only a page-navigation gate. Admin API routes
+// perform the authoritative database-backed session check and idle timeout.
 async function isValidAdminSession(request){
   const token=request.cookies.get(ADMIN_COOKIE)?.value;
   const secret=process.env.ADMIN_SESSION_SECRET;
   if(!token||!secret)return false;
-  const [expires,signature]=token.split(".");
-  if(!expires||!signature||Number(expires)<Math.floor(Date.now()/1000))return false;
+  const [expires,nonce,signature,extra]=token.split(".");
+  if(!expires||!nonce||!signature||extra||!/^[0-9]+$/.test(expires)||!/^[a-f0-9]{32}$/.test(nonce)||Number(expires)<=Math.floor(Date.now()/1000))return false;
+  const payload=expires+"."+nonce;
   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
-  const signed=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(expires));
+  const signed=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(payload));
   const expected=Array.from(new Uint8Array(signed)).map(b=>b.toString(16).padStart(2,"0")).join("");
   if(signature.length!==expected.length)return false;
   let diff=0;for(let i=0;i<signature.length;i++)diff|=signature.charCodeAt(i)^expected.charCodeAt(i);

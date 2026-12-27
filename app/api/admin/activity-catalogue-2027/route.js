@@ -19,7 +19,7 @@ function validate(v){
   return null;
 }
 export async function GET(request){
-  if(!isAdminAuthenticated(request))return unauthorized();
+  if (!(await isAdminAuthenticated(request)))return unauthorized();
   try{
     const active=new URL(request.url).searchParams.get("active");
     const params=[];let where="";
@@ -29,7 +29,7 @@ export async function GET(request){
   }catch(e){console.error("2027 catalogue GET failed:",e);return NextResponse.json({error:"Unable to load the 2027 VSI Activity Catalogue."},{status:500});}
 }
 export async function POST(request){
-  if(!isAdminAuthenticated(request))return unauthorized();
+  if (!(await isAdminAuthenticated(request)))return unauthorized();
   try{
     const v=values(await request.json()),problem=validate(v);if(problem)return NextResponse.json({error:problem},{status:400});
     const r=await pool.query(`INSERT INTO vsi_2027_activity_catalogue (directorate,programme_code,programme,project_code,project,activity_code,activity,sdgs,au_agenda_2063,zambia_8ndp_alignment) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`,[v.directorate,v.programmeCode,v.programme,v.projectCode,v.project,v.activityCode,v.activity,v.sdgs,v.au,v.ndp]);
@@ -37,7 +37,7 @@ export async function POST(request){
   }catch(e){if(e.code==="23505")return NextResponse.json({error:"That 2027 activity code already exists."},{status:409});console.error("2027 catalogue POST failed:",e);return NextResponse.json({error:"Unable to add the 2027 activity."},{status:500});}
 }
 export async function PUT(request){
-  if(!isAdminAuthenticated(request))return unauthorized();
+  if (!(await isAdminAuthenticated(request)))return unauthorized();
   try{
     const b=await request.json(),id=Number(b.id),v=values(b),problem=validate(v);if(!id)return NextResponse.json({error:"Activity ID is required."},{status:400});if(problem)return NextResponse.json({error:problem},{status:400});
     const r=await pool.query(`UPDATE vsi_2027_activity_catalogue SET directorate=$1,programme_code=$2,programme=$3,project_code=$4,project=$5,activity_code=$6,activity=$7,sdgs=$8,au_agenda_2063=$9,zambia_8ndp_alignment=$10,updated_at=NOW() WHERE id=$11 RETURNING *`,[v.directorate,v.programmeCode,v.programme,v.projectCode,v.project,v.activityCode,v.activity,v.sdgs,v.au,v.ndp,id]);
@@ -46,7 +46,7 @@ export async function PUT(request){
   }catch(e){if(e.code==="23505")return NextResponse.json({error:"That 2027 activity code already exists."},{status:409});console.error("2027 catalogue PUT failed:",e);return NextResponse.json({error:"Unable to update the 2027 activity."},{status:500});}
 }
 export async function DELETE(request){
-  if(!isAdminAuthenticated(request))return unauthorized();
+  if (!(await isAdminAuthenticated(request)))return unauthorized();
   try{
     const {id}=await request.json(),r=await pool.query("DELETE FROM vsi_2027_activity_catalogue WHERE id=$1 RETURNING id,activity_code",[Number(id)]);
     if(!r.rowCount)return NextResponse.json({error:"2027 activity not found."},{status:404});

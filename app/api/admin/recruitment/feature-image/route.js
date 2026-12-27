@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 const MAX_SIZE = 5 * 1024 * 1024;
 export async function POST(request) {
-  if (!isAdminAuthenticated(request)) return NextResponse.json({ error: "Admin authentication required." }, { status: 401 });
+  if (!(await isAdminAuthenticated(request))) return NextResponse.json({ error: "Admin authentication required." }, { status: 401 });
   try {
     const contentLength = Number(request.headers.get("content-length") || 0);
     if (contentLength > MAX_SIZE + 256 * 1024) return NextResponse.json({ error: "Image upload is too large." }, { status: 413 });

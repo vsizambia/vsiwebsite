@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import crypto from "node:crypto";
 import { safeguardingAdminPool } from "../../../../lib/db";
 import {
-  SAFEGUARDING_COOKIE, createSafeguardingSession, decryptSafeguardingTotp,
+  SAFEGUARDING_COOKIE, createSafeguardingSession, decryptSafeguardingTotp, revokeSafeguardingSession,
   verifySafeguardingPassword, verifySafeguardingTotp
 } from "../../../../lib/safeguarding-auth";
 
@@ -42,15 +42,22 @@ export async function POST(request) {
     await safeguardingAdminPool.query("DELETE FROM safeguarding_login_attempts WHERE ip_hash=$1", [key]);
     await safeguardingAdminPool.query("UPDATE safeguarding_users SET last_login_at=NOW() WHERE id=$1", [user.id]);
     await safeguardingAdminPool.query("INSERT INTO safeguarding_audit_log(report_id,action,actor,details) VALUES(NULL,'user_login',$1,$2::jsonb)", [user.username, JSON.stringify({ role: user.role })]);
+    const sessionToken = await createSafeguardingSession(user, request);
     const response = NextResponse.json({ ok: true, user: { username: user.username, displayName: user.display_name, role: user.role } });
-    response.cookies.set(SAFEGUARDING_COOKIE, createSafeguardingSession(user), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 60 * 60 * 8 });
+    response.cookies.set(SAFEGUARDING_COOKIE, sessionToken, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 60 * 60 * 4 });
     return response;
   } catch (error) {
     console.error("Safeguarding sign-in failed:", error?.message || "unknown error");
     return NextResponse.json({ error: "Unable to sign in to safeguarding records." }, { status: 500 });
   }
 }
-export async function DELETE() {
+export async function DELETE(request) {
+  try {
+    await revokeSafeguardingSession(request);
+  } catch (error) {
+    console.error("Safeguarding session revocation failed:", error?.message || "unknown error");
+    return NextResponse.json({ error: "Unable to securely end the safeguarding session." }, { status: 500 });
+  }
   const response = NextResponse.json({ ok: true });
   response.cookies.set(SAFEGUARDING_COOKIE, "", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 0 });
   return response;
