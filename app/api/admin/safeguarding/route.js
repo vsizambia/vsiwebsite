@@ -8,15 +8,12 @@ const urgencies = new Set(["unassessed","urgent","high","standard"]);
 const noteTypes = new Set(["triage","risk_assessment","protective_action","referral","follow_up","decision","general"]);
 const clean = (v,max=5000) => typeof v === "string" ? v.trim().slice(0,max) : "";
 async function resolveSafeguardingAccess(request, permission) {
-  const tokenSession = await readSafeguardingSession(request);
-  if (!tokenSession) return { allowed: false, session: null };
-  const result = await safeguardingAdminPool.query("SELECT username,display_name,role,active FROM safeguarding_users WHERE id=$1 LIMIT 1", [Number(tokenSession.sub)]);
-  const user = result.rows[0];
-  if (!user || !user.active) return { allowed: false, session: null };
-  const allowed = user.role === "safeguarding_lead" ||
-    (user.role === "case_officer" && ["read", "write_cases"].includes(permission)) ||
-    (user.role === "read_only" && permission === "read");
-  return { allowed, session: { ...tokenSession, username: user.username, name: user.display_name, role: user.role } };
+  const session = await readSafeguardingSession(request);
+  if (!session) return { allowed: false, session: null };
+  const allowed = session.role === "safeguarding_lead" ||
+    (session.role === "case_officer" && ["read", "write_cases"].includes(permission)) ||
+    (session.role === "read_only" && permission === "read");
+  return { allowed, session };
 }
 
 export async function GET(request) {
