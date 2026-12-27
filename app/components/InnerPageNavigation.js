@@ -19,7 +19,7 @@ useEffect(()=>{if(!active)return;const onKeyDown=e=>{if(e.key==="Escape")closePo
 const buttons=()=>navigation.map(item=><button key={item.label} type="button" style={{backgroundColor:item.color}} onClick={()=>clickItem(item)} aria-haspopup="dialog" aria-expanded={active?.label===item.label}>{item.label}</button>);
 return <>
 <nav className="vsi-inner-nav vsi-inner-nav-desktop" aria-label="Explore VSI">{buttons()}</nav>
-<details className="vsi-inner-mobile-menu"><summary>EXPLORE VSI</summary><nav className="vsi-inner-nav vsi-inner-nav-mobile" aria-label="Explore VSI">{buttons()}</nav></details>
+<details className="vsi-inner-mobile-menu"><summary>EXPLORE VSI</summary><nav className="vsi-inner-nav vsi-inner-nav-mobile" aria-label="Explore VSI">{buttons()}<a className="vsi-inner-mobile-quick-link vsi-inner-mobile-join" href="/volunteer">JOIN US</a><a className="vsi-inner-mobile-quick-link vsi-inner-mobile-calendar" href="/calendar/2027">ACTIVITY CALENDAR</a></nav></details>
 {active&&<div className="vsi-inner-modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget&&pinned)closePopup()}}>
 <section className="vsi-inner-modal" role="dialog" aria-modal="true" aria-labelledby="vsi-inner-modal-title" style={{"--popup-accent":active.color}}>
 <button className="vsi-inner-modal-close" type="button" onClick={closePopup} aria-label="Close popup">×</button>
