@@ -15,11 +15,5 @@ CREATE INDEX IF NOT EXISTS admin_sessions_active_expiry_idx
 CREATE INDEX IF NOT EXISTS admin_sessions_idle_lookup_idx
   ON public.admin_sessions (token_hash, last_seen_at)
   WHERE revoked_at IS NULL;
-DO $$
-BEGIN
-  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'vsi_app') THEN
-    GRANT SELECT, INSERT, UPDATE ON public.admin_sessions TO vsi_app;
-    GRANT USAGE, SELECT ON SEQUENCE public.admin_sessions_id_seq TO vsi_app;
-  END IF;
-END
-$$;
+GRANT SELECT, INSERT, UPDATE ON TABLE public.admin_sessions TO vsi_app;
+GRANT USAGE, SELECT ON SEQUENCE public.admin_sessions_id_seq TO vsi_app;
