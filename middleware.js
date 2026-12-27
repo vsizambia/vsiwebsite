@@ -40,6 +40,8 @@ async function isValidSafeguardingSession(request){
   }catch{return false;}
 }
 
+// This signed-cookie check protects page navigation only. Every admin API route
+// performs the authoritative database-backed session and idle-timeout check.
 async function isValidAdminSession(request){
   const token=request.cookies.get(ADMIN_COOKIE)?.value;
   const secret=process.env.ADMIN_SESSION_SECRET;
