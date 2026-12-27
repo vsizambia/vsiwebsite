@@ -4,7 +4,7 @@ import {isAdminAuthenticated} from "../../../../lib/admin-auth";
 const unauthorized=()=>NextResponse.json({error:"Admin authentication required."},{status:401});
 const monthStart=v=>{const d=v?new Date(v):new Date();return new Date(d.getFullYear(),d.getMonth(),1).toISOString().slice(0,10)};
 export async function GET(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  try{await ensureVolunteerFinanceTables();const {searchParams}=new URL(request.url);const volunteerId=searchParams.get("volunteerId");const params=volunteerId?[Number(volunteerId)]:[];
  const where=volunteerId?"WHERE p.volunteer_id=$1":"";
  const [payments,donations,otherPayments,spending,volunteers,summary]=await Promise.all([
@@ -20,7 +20,7 @@ export async function GET(request){
  }catch(e){console.error(e);return NextResponse.json({error:"Unable to load volunteer finance."},{status:500})}
 }
 export async function POST(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  try{await ensureVolunteerFinanceTables();const b=await request.json();
  if(b.type==="membership"){
   const volunteerId=Number(b.volunteerId),amountDue=Number(b.amountDue||0),amountPaid=Number(b.amountPaid||0),status=b.status||"unpaid";
@@ -43,7 +43,7 @@ export async function POST(request){
  }catch(e){console.error(e);return NextResponse.json({error:"Unable to save volunteer finance record."},{status:500})}
 }
 export async function PATCH(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  try{await ensureVolunteerFinanceTables();const b=await request.json();const id=Number(b.id);if(!id)return NextResponse.json({error:"Record ID is required."},{status:400});
  if(b.type==="membership"){
   const volunteerId=Number(b.volunteerId),amountDue=Number(b.amountDue||0),amountPaid=Number(b.amountPaid||0),status=b.status||"unpaid";
@@ -66,7 +66,7 @@ export async function PATCH(request){
  }catch(e){console.error(e);return NextResponse.json({error:"Unable to update volunteer finance record."},{status:500})}
 }
 export async function DELETE(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  try{await ensureVolunteerFinanceTables();const {searchParams}=new URL(request.url);const id=Number(searchParams.get("id")),type=searchParams.get("type");if(!id||!type)return NextResponse.json({error:"Record ID and type are required."},{status:400});
  const table=type==="membership"?"volunteer_membership_payments":type==="donation"?"volunteer_donations":type==="other_payment"?"volunteer_other_payments":type==="spending"?"volunteer_finance_spending":null;if(!table)return NextResponse.json({error:"Unknown finance record type."},{status:400});
  const r=await financeAdminPool.query(`DELETE FROM ${table} WHERE id=$1 RETURNING id`,[id]);if(!r.rowCount)return NextResponse.json({error:"Finance record not found."},{status:404});return NextResponse.json({deleted:true,id});
