@@ -15,12 +15,12 @@ async function recordsFor(volunteerId){
 }
 
 export async function GET(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  try{const volunteerId=Number(new URL(request.url).searchParams.get("volunteerId"));if(!Number.isInteger(volunteerId)||volunteerId<1)return NextResponse.json({error:"A valid volunteer is required."},{status:400});await ensureProfessionalDevelopmentTable();return NextResponse.json({records:await recordsFor(volunteerId)});}catch(e){console.error(e);return NextResponse.json({error:"Unable to load professional development records."},{status:500});}
 }
 
 export async function POST(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  try{const b=await request.json(),volunteerId=Number(b.volunteerId),hours=Number(b.hours),programmeName=typeof b.programme_name==="string"?b.programme_name.trim():"",developmentDate=typeof b.development_date==="string"?b.development_date.trim():"",provider=typeof b.provider==="string"?b.provider.trim():"",notes=typeof b.notes==="string"?b.notes.trim():"",status=typeof b.status==="string"?b.status:"";
  if(!Number.isInteger(volunteerId)||volunteerId<1)return NextResponse.json({error:"A valid volunteer is required."},{status:400});
  if(!programmeName||!developmentDate)return NextResponse.json({error:"Programme and date are required."},{status:400});
@@ -33,7 +33,7 @@ export async function POST(request){
 }
 
 export async function PUT(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  try{const b=await request.json(),id=Number(b.id),reviewStatus=typeof b.review_status==="string"?b.review_status.toUpperCase():"",reviewComment=typeof b.review_comment==="string"?b.review_comment.trim():"",reviewedBy=typeof b.reviewed_by==="string"?b.reviewed_by.trim():"ADMIN";
  if(!Number.isInteger(id)||id<1)return NextResponse.json({error:"A valid record is required."},{status:400});
  if(!allowedReviewStatuses.includes(reviewStatus))return NextResponse.json({error:"Please select a valid review status."},{status:400});
@@ -46,7 +46,7 @@ export async function PUT(request){
 }
 
 export async function DELETE(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  try{const b=await request.json(),id=Number(b.id),volunteerId=Number(b.volunteerId);if(!Number.isInteger(id)||id<1||!Number.isInteger(volunteerId)||volunteerId<1)return NextResponse.json({error:"A valid record is required."},{status:400});await ensureProfessionalDevelopmentTable();const r=await pool.query("DELETE FROM volunteer_professional_development WHERE id=$1 AND volunteer_id=$2 RETURNING id",[id,volunteerId]);if(!r.rowCount)return NextResponse.json({error:"Professional development record not found."},{status:404});return NextResponse.json({ok:true,records:await recordsFor(volunteerId)});
  }catch(e){console.error(e);return NextResponse.json({error:"Unable to remove professional development record."},{status:500});}
 }
