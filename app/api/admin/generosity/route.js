@@ -7,7 +7,7 @@ const allowedStatuses = ["offer_received","contact_in_progress","collection_arra
 const clean = (value, max = 2000) => typeof value === "string" ? value.trim().slice(0, max) : "";
 
 export async function GET(request) {
-  if (!isAdminAuthenticated(request)) return unauthorized();
+  if (!(await isAdminAuthenticated(request))) return unauthorized();
   const showArchived = new URL(request.url).searchParams.get("archived") === "true";
   try {
     const [summary, offers] = await Promise.all([
@@ -43,7 +43,7 @@ export async function GET(request) {
 }
 
 export async function PATCH(request) {
-  if (!isAdminAuthenticated(request)) return unauthorized();
+  if (!(await isAdminAuthenticated(request))) return unauthorized();
   let client;
   try {
     const body = await request.json();
@@ -186,7 +186,7 @@ export async function PATCH(request) {
 
 
 export async function DELETE(request) {
-  if (!isAdminAuthenticated(request)) return unauthorized();
+  if (!(await isAdminAuthenticated(request))) return unauthorized();
   const url = new URL(request.url);
   const id = clean(url.searchParams.get("id"), 80);
   const permanent = url.searchParams.get("permanent") === "true";
