@@ -57,14 +57,17 @@ async function isValidSafeguardingSession(request){
   }catch{return false;}
 }
 
+// This signed-cookie check is only a page-navigation gate. Admin API routes
+// perform the authoritative database-backed session check and idle timeout.
 async function isValidAdminSession(request){
   const token=request.cookies.get(ADMIN_COOKIE)?.value;
   const secret=process.env.ADMIN_SESSION_SECRET;
   if(!token||!secret)return false;
-  const [expires,signature]=token.split(".");
-  if(!expires||!signature||Number(expires)<Math.floor(Date.now()/1000))return false;
+  const [expires,nonce,signature,extra]=token.split(".");
+  if(!expires||!nonce||!signature||extra||!/^[0-9]+$/.test(expires)||!/^[a-f0-9]{32}$/.test(nonce)||Number(expires)<=Math.floor(Date.now()/1000))return false;
+  const payload=expires+"."+nonce;
   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
-  const signed=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(expires));
+  const signed=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(payload));
   const expected=Array.from(new Uint8Array(signed)).map(b=>b.toString(16).padStart(2,"0")).join("");
   if(signature.length!==expected.length)return false;
   let diff=0;for(let i=0;i<signature.length;i++)diff|=signature.charCodeAt(i)^expected.charCodeAt(i);
