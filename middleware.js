@@ -46,7 +46,6 @@ async function isValidAdminSession(request){
   if(!token||!secret)return false;
   const [expires,nonce,signature,extra]=token.split(".");
   if(!expires||!nonce||!signature||extra||!/^[0-9]+$/.test(expires)||!/^[a-f0-9]{32}$/.test(nonce)||Number(expires)<=Math.floor(Date.now()/1000))return false;
-  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
   const payload=expires+"."+nonce;
   const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
   const signed=await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(payload));
