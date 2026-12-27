@@ -43,7 +43,7 @@ export async function POST(request) {
     await safeguardingAdminPool.query("UPDATE safeguarding_users SET last_login_at=NOW() WHERE id=$1", [user.id]);
     await safeguardingAdminPool.query("INSERT INTO safeguarding_audit_log(report_id,action,actor,details) VALUES(NULL,'user_login',$1,$2::jsonb)", [user.username, JSON.stringify({ role: user.role })]);
     const response = NextResponse.json({ ok: true, user: { username: user.username, displayName: user.display_name, role: user.role } });
-    response.cookies.set(SAFEGUARDING_COOKIE, createSafeguardingSession(user), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 60 * 60 * 8 });
+    response.cookies.set(SAFEGUARDING_COOKIE, createSafeguardingSession(user), { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 60 * 60 * 4 });
     return response;
   } catch (error) {
     console.error("Safeguarding sign-in failed:", error?.message || "unknown error");
