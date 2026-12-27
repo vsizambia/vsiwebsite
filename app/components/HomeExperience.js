@@ -62,5 +62,20 @@ export default function HomeExperience() {
         </section>
       </div>}
     </section>
+    <footer className="vsi-home-mobile-footer" aria-label="VSI contact and legal information">
+      <div className="vsi-home-mobile-footer-address">
+        <strong>VISIT VSI</strong>
+        <address>Plot No. 9173, Ben Bella Road<br/>Peace Embassy, Lusaka</address>
+      </div>
+      <nav className="vsi-home-mobile-footer-social" aria-label="Follow VSI">
+        {socialLinks.map(([name, href, icon]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={name}><Image src={icon} alt="" width={19} height={19}/></a>)}
+      </nav>
+      <nav className="vsi-home-mobile-footer-legal" aria-label="Legal information">
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/data-protection">Data Protection</a>
+        <a href="/legal-status">Legal Status</a>
+      </nav>
+      <div className="vsi-home-mobile-footer-copy">© {new Date().getFullYear()} Visionary Students Initiative</div>
+    </footer>
   </div>;
 }
