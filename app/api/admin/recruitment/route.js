@@ -7,7 +7,7 @@ const statuses = ["received","under_review","shortlisted","interview","selected"
 const unauthorized = () => NextResponse.json({ error:"Admin authentication required." }, { status:401 });
 const validId = value => Number.isSafeInteger(Number(value)) && Number(value) > 0;
 export async function GET(request) {
-  if (!isAdminAuthenticated(request)) return unauthorized();
+  if (!(await isAdminAuthenticated(request))) return unauthorized();
   try {
     const [opportunities,applications,totals] = await Promise.all([
       pool.query("SELECT * FROM vsi_recruitment_opportunities ORDER BY created_at DESC"),
@@ -18,7 +18,7 @@ export async function GET(request) {
   } catch(error) { console.error("Admin recruitment:",error); return NextResponse.json({error:"Unable to load recruitment records. Confirm the recruitment database setup."},{status:500}); }
 }
 export async function POST(request) {
-  if (!isAdminAuthenticated(request)) return unauthorized();
+  if (!(await isAdminAuthenticated(request))) return unauthorized();
   try {
     const body=await request.json();
     if(!body||typeof body!=="object"||Array.isArray(body)) return NextResponse.json({error:"Invalid opportunity details."},{status:400});
@@ -35,7 +35,7 @@ export async function POST(request) {
   } catch(error) { console.error("Create recruitment opportunity:",error); return NextResponse.json({error:"Unable to save opportunity."},{status:500}); }
 }
 export async function PATCH(request) {
-  if (!isAdminAuthenticated(request)) return unauthorized();
+  if (!(await isAdminAuthenticated(request))) return unauthorized();
   try {
     const body=await request.json();
     if(!body||typeof body!=="object"||Array.isArray(body)) return NextResponse.json({error:"Invalid update."},{status:400});
@@ -77,7 +77,7 @@ export async function PATCH(request) {
 }
 
 export async function DELETE(request) {
-  if (!isAdminAuthenticated(request)) return unauthorized();
+  if (!(await isAdminAuthenticated(request))) return unauthorized();
   let client;
   try {
     const body=await request.json();
