@@ -28,7 +28,7 @@ async function retentionQueue(){
 }
 
 export async function GET(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  try{await ensureDataProtectionTables();
  const [requests,incidents,consents,volunteerConsent,retention,recentActions,retentionQueueRecords]=await Promise.all([
  dataProtectionAdminPool.query("SELECT * FROM data_protection_requests ORDER BY received_at DESC LIMIT 100"),
@@ -48,7 +48,7 @@ export async function GET(request){
 }
 
 export async function PATCH(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  try{await ensureDataProtectionTables();const b=await request.json();
  if(b.kind==="request"){const status=String(b.status||"").trim();if(!["received","in_progress","completed","closed"].includes(status))return NextResponse.json({error:"Invalid request status."},{status:400});const r=await dataProtectionAdminPool.query("UPDATE data_protection_requests SET status=$1,completed_at=CASE WHEN $1 IN ('completed','closed') THEN COALESCE(completed_at,NOW()) ELSE NULL END WHERE id=$2 RETURNING *",[status,Number(b.id)]);return NextResponse.json({record:r.rows[0]});}
  if(b.kind==="incident"){const status=String(b.status||"").trim();if(!["open","contained","investigating","resolved"].includes(status))return NextResponse.json({error:"Invalid incident status."},{status:400});const r=await dataProtectionAdminPool.query("UPDATE data_protection_incidents SET status=$1,resolved_at=CASE WHEN $1='resolved' THEN COALESCE(resolved_at,NOW()) ELSE NULL END WHERE id=$2 RETURNING *",[status,Number(b.id)]);return NextResponse.json({record:r.rows[0]});}
@@ -58,7 +58,7 @@ export async function PATCH(request){
 }
 
 export async function POST(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  try{await ensureDataProtectionTables();const b=await request.json();
  if(b.kind==="retention_action"){
   const action=String(b.action||"");const type=String(b.recordType||"");const id=Number(b.recordId);
