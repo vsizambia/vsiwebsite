@@ -1834,3 +1834,35 @@
     text-underline-offset:3px;
   }
 }
+
+
+/* Quick-action links appear after TEAM in the mobile Explore VSI sidebar. */
+@media(max-width:640px){
+  .vsi-inner-nav-mobile .vsi-inner-mobile-quick-link{
+    box-sizing:border-box;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:42px;
+    margin-top:5px;
+    padding:10px 12px;
+    color:#102d50;
+    background:#d8bd80;
+    border:1px solid #c6a866;
+    text-decoration:none;
+    text-align:center;
+    font-size:10px;
+    line-height:1.2;
+    font-weight:900;
+    letter-spacing:.08em;
+  }
+  .vsi-inner-nav-mobile .vsi-inner-mobile-calendar{
+    background:#0b2568;
+    border-color:#0b2568;
+    color:#fff;
+  }
+  .vsi-inner-nav-mobile .vsi-inner-mobile-quick-link:focus-visible{
+    outline:2px solid #d8bd80;
+    outline-offset:2px;
+  }
+}
