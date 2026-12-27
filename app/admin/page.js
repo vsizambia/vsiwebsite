@@ -24,8 +24,6 @@ const groups=[
     ["Volunteer Rankings","/admin/volunteer-rankings"],
     ["Volunteer Portal","/volunteer/portal"],
     ["Recruitment","/admin/recruitment"],
-    ["Safeguarding Accounts","/admin/safeguarding-accounts"],
-    ["Safeguarding Cases","/admin/safeguarding"],
   ]},
   {label:"FINANCE & RESOURCES",items:[
     ["Volunteer Finance","/admin/volunteer-finance"],

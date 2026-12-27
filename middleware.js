@@ -3,6 +3,23 @@ import {NextResponse} from "next/server";
 const SAFE_METHODS=new Set(["GET","HEAD","OPTIONS"]);
 const ADMIN_COOKIE="vsi_admin_session";
 
+// The safeguarding module is intentionally suspended. Keep its routes and
+// database intact so the module can be restored later, but deny public and
+// staff access while it is unpublished.
+const SUSPENDED_SAFEGUARDING_PATHS=[
+  "/safeguarding",
+  "/auth/safeguarding",
+  "/admin/safeguarding",
+  "/admin/safeguarding-accounts",
+  "/api/safeguarding",
+  "/api/admin/safeguarding",
+  "/api/admin/safeguarding-users",
+  "/api/admin/safeguarding-login",
+];
+function isSuspendedSafeguardingPath(pathname){
+  return SUSPENDED_SAFEGUARDING_PATHS.some(path=>pathname===path||pathname.startsWith(path+"/"));
+}
+
 // Validate against the actual request origin so protected admin writes work on
 // branch/deployment previews without allowing cross-site requests.
 function sameOrigin(request){
@@ -62,6 +79,11 @@ export async function middleware(request){
     return NextResponse.redirect(url,308);
   }
   const pathname=request.nextUrl.pathname;
+  // Return a not-found response for all suspended UI and API endpoints,
+  // including direct requests that bypass navigation links.
+  if(isSuspendedSafeguardingPath(pathname)){
+    return NextResponse.json({error:"Not found."},{status:404});
+  }
   if(pathname === "/admin/safeguarding" || pathname === "/admin/safeguarding/"){
     if(await isValidSafeguardingSession(request))return NextResponse.next();
     const loginUrl=request.nextUrl.clone();
