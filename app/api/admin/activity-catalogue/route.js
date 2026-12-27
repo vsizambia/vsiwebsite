@@ -32,7 +32,7 @@ async function seedCatalogue(){
 function clean(value){return typeof value==="string"?value.trim():value??null}
 
 export async function GET(request){
-  if(!isAdminAuthenticated(request))return unauthorized();
+  if (!(await isAdminAuthenticated(request)))return unauthorized();
   try{
     await seedCatalogue();
     const qs=new URL(request.url).searchParams;
@@ -47,7 +47,7 @@ export async function GET(request){
 }
 
 export async function POST(request){
-  if(!isAdminAuthenticated(request))return unauthorized();
+  if (!(await isAdminAuthenticated(request)))return unauthorized();
   try{
     await seedCatalogue();
     const b=await request.json();const year=2026;const directorate=clean(b.directorate),programme=clean(b.programme),project=clean(b.project),activityCode=clean(b.activityCode),activity=clean(b.activity),sdgs=clean(b.sdgs),au=clean(b.auAgenda2063);
@@ -59,7 +59,7 @@ export async function POST(request){
 }
 
 export async function PUT(request){
-  if(!isAdminAuthenticated(request))return unauthorized();
+  if (!(await isAdminAuthenticated(request)))return unauthorized();
   try{
     const b=await request.json();const id=Number(b.id);const year=2026;const directorate=clean(b.directorate),programme=clean(b.programme),project=clean(b.project),activityCode=clean(b.activityCode),activity=clean(b.activity),sdgs=clean(b.sdgs),au=clean(b.auAgenda2063);
     if(!Number.isInteger(year)||year<2026||year>2100)return NextResponse.json({error:"Invalid catalogue year."},{status:400});
@@ -71,7 +71,7 @@ export async function PUT(request){
 }
 
 export async function DELETE(request){
-  if(!isAdminAuthenticated(request))return unauthorized();
+  if (!(await isAdminAuthenticated(request)))return unauthorized();
   try{
     const b=await request.json();const id=Number(b.id);
     if(!id)return NextResponse.json({error:"Activity ID is required."},{status:400});
