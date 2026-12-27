@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 
 export async function POST(request) {
   try {
-    if (!isAdminAuthenticated(request)) {
+    if (!(await isAdminAuthenticated(request))) {
       return NextResponse.json({ error: "Admin authentication required." }, { status: 401 });
     }
 
