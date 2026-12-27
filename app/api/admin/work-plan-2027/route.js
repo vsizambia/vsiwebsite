@@ -66,7 +66,7 @@ function params(v){return [
 ];}
 
 export async function GET(request){
-  if(!isAdminAuthenticated(request))return unauthorized();
+  if (!(await isAdminAuthenticated(request)))return unauthorized();
   try{
     const [plan,events]=await Promise.all([
       pool.query(`SELECT c.directorate,c.programme_code,c.programme,c.project_code,c.project,c.activity_code,c.activity,c.sdgs,c.au_agenda_2063,c.zambia_8ndp_alignment,w.annual_target,w.target_quantity,w.target_unit,w.quarterly_focus,w.measurement_notes FROM vsi_2027_annual_work_plan w JOIN vsi_2027_activity_catalogue c ON c.activity_code=w.activity_code WHERE c.active=TRUE ORDER BY c.directorate,c.programme_code,c.project_code,c.activity_code`),
@@ -77,7 +77,7 @@ export async function GET(request){
 }
 
 export async function POST(request){
-  if(!isAdminAuthenticated(request))return unauthorized();
+  if (!(await isAdminAuthenticated(request)))return unauthorized();
   try{
     const v=eventValues(await request.json()),problem=validate(v);
     if(problem)return NextResponse.json({error:problem},{status:400});
@@ -90,7 +90,7 @@ export async function POST(request){
 }
 
 export async function PUT(request){
-  if(!isAdminAuthenticated(request))return unauthorized();
+  if (!(await isAdminAuthenticated(request)))return unauthorized();
   try{
     const body=await request.json();
     if(body.action==="update_plan"){
@@ -116,7 +116,7 @@ export async function PUT(request){
 }
 
 export async function DELETE(request){
-  if(!isAdminAuthenticated(request))return unauthorized();
+  if (!(await isAdminAuthenticated(request)))return unauthorized();
   try{
     const body=await request.json(),id=Number(body.id);
     if(!Number.isInteger(id)||id<=0)return NextResponse.json({error:"A valid event ID is required."},{status:400});
