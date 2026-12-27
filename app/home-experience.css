@@ -169,3 +169,46 @@
   .vsi-home-mobile-footer-legal a{color:#fff;font-size:10px;line-height:1.4;text-decoration:underline;text-decoration-color:rgba(216,189,128,.8);text-underline-offset:3px}
   .vsi-home-mobile-footer-copy{width:100%;padding-top:9px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.75);font-size:9px}
 }
+
+
+/* Homepage sidebar quick actions follow TEAM on desktop and mobile. */
+.vsi-home-side-nav .vsi-home-quick-link{
+  box-sizing:border-box;
+  width:100%;
+  min-height:44px;
+  padding:8px 5px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#102d50;
+  background:#d8bd80;
+  border:1px solid rgba(255,255,255,.55);
+  text-decoration:none;
+  text-align:center;
+  font-family:inherit;
+  font-size:clamp(8px,.68vw,10px);
+  line-height:1.15;
+  font-weight:900;
+  letter-spacing:.04em;
+  transition:filter .2s ease,transform .2s ease;
+}
+.vsi-home-side-nav .vsi-home-quick-calendar{
+  color:#fff;
+  background:#0b2568;
+  border-color:#d8bd80;
+}
+.vsi-home-side-nav .vsi-home-quick-link:hover,
+.vsi-home-side-nav .vsi-home-quick-link:focus-visible{
+  filter:brightness(1.12);
+  transform:translateX(3px);
+  outline:2px solid #fff;
+  outline-offset:2px;
+}
+@media(max-width:760px){
+  .vsi-home-side-nav .vsi-home-quick-link{
+    min-height:48px;
+    padding:5px 3px;
+    font-size:8px;
+    line-height:1.15;
+  }
+}
