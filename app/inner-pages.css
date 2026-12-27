@@ -1814,3 +1814,23 @@
   .vsi-inner-mobile-footer-social img{width:17px;height:17px;object-fit:contain}
   .vsi-inner-mobile-footer-copy{flex:0 0 100%;padding-top:9px;border-top:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.75);font-size:9px}
 }
+
+@media(max-width:640px){
+  .vsi-inner-mobile-footer-legal{
+    display:flex;
+    flex:0 0 100%;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px 18px;
+    padding:10px 0 2px;
+    border-top:1px solid rgba(255,255,255,.18);
+  }
+  .vsi-inner-mobile-footer-legal a{
+    color:#fff;
+    font-size:10px;
+    line-height:1.4;
+    text-decoration:underline;
+    text-decoration-color:rgba(216,189,128,.8);
+    text-underline-offset:3px;
+  }
+}
