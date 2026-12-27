@@ -1,5 +1,5 @@
--- Apply to the dedicated safeguarding database using its owner/migrator.
--- The general VSI application role receives no access to this session table.
+-- Apply to the VSI Neon database using its owner/migrator.
+-- Runtime access is limited to the dedicated safeguarding DB role; the general app role receives none.
 CREATE TABLE IF NOT EXISTS public.safeguarding_sessions (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   user_id BIGINT NOT NULL REFERENCES public.safeguarding_users(id) ON DELETE CASCADE,
