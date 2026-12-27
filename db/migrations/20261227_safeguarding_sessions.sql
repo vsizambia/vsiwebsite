@@ -17,6 +17,8 @@ CREATE INDEX IF NOT EXISTS safeguarding_sessions_active_expiry_idx
 CREATE INDEX IF NOT EXISTS safeguarding_sessions_user_active_idx
   ON public.safeguarding_sessions (user_id, last_seen_at)
   WHERE revoked_at IS NULL;
+REVOKE ALL PRIVILEGES ON public.safeguarding_sessions FROM PUBLIC, vsi_app;
+REVOKE ALL PRIVILEGES ON SEQUENCE public.safeguarding_sessions_id_seq FROM PUBLIC, vsi_app;
 ALTER TABLE public.safeguarding_sessions ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS vsi_safeguarding_sessions_access ON public.safeguarding_sessions;
 CREATE POLICY vsi_safeguarding_sessions_access ON public.safeguarding_sessions
