@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { ADMIN_COOKIE, ADMIN_PENDING_COOKIE, isAdminTwoFactorPending, makeSignedToken, validAdminPassword } from "../../../../lib/admin-auth";
+import { ADMIN_COOKIE, ADMIN_PENDING_COOKIE, createAdminSession, isAdminTwoFactorPending, makeSignedToken, revokeAdminSession, validAdminPassword } from "../../../../lib/admin-auth";
 import { getAdminTotpSecret, verifyTotp } from "../../../../lib/totp";
 import { pool } from "../../../../lib/db";
 import crypto from "node:crypto";
 
-const MAX_AGE = 60 * 60 * 8;
+const MAX_AGE = 60 * 60 * 4;
 const PENDING_AGE = 5 * 60;
 const LOGIN_WINDOW_SECONDS = 10 * 60;
 const MAX_FAILED_ATTEMPTS = 5;
@@ -93,8 +93,10 @@ export async function POST(request) {
 
     await client.query("DELETE FROM admin_login_attempts WHERE ip_hash=$1", [ipHash]);
     await client.query("COMMIT");
+    const sessionToken = makeSignedToken(MAX_AGE);
+    await createAdminSession(sessionToken, request, MAX_AGE);
     const response = json({ ok: true, authenticated: true });
-    response.cookies.set(ADMIN_COOKIE, makeSignedToken(MAX_AGE), {
+    response.cookies.set(ADMIN_COOKIE, sessionToken, {
       httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: MAX_AGE
     });
     clearCookie(response, ADMIN_PENDING_COOKIE);
@@ -108,7 +110,9 @@ export async function POST(request) {
   }
 }
 
-export async function DELETE() {
+export async function DELETE(request) {
+  try { await revokeAdminSession(request); }
+  catch (error) { console.error("Admin session revocation failed:", error); return json({ error: "Unable to securely end the administrator session. Please try again." }, 500); }
   const response = json({ ok: true });
   clearCookie(response, ADMIN_COOKIE);
   clearCookie(response, ADMIN_PENDING_COOKIE);
