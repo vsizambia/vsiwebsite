@@ -43,7 +43,7 @@ export default function HomeExperience() {
       </div>
       <div className="vsi-home-hero-shade"/>
       <nav className="vsi-home-side-nav" aria-label="Explore VSI">
-        {nav.map((item) => <button key={item.label} type="button" style={{backgroundColor:item.color}} onMouseEnter={() => hoverItem(item)} onClick={() => clickItem(item)} aria-haspopup="dialog" aria-expanded={active?.label === item.label}>{item.label}</button>)}
+        {nav.map((item) => <button key={item.label} type="button" style={{backgroundColor:item.color}} onMouseEnter={() => hoverItem(item)} onClick={() => clickItem(item)} aria-haspopup="dialog" aria-expanded={active?.label === item.label}>{item.label}</button>)}<a className="vsi-home-quick-link vsi-home-quick-join" href="/volunteer">JOIN US</a><a className="vsi-home-quick-link vsi-home-quick-calendar" href="/calendar/2027">ACTIVITY CALENDAR</a>
       </nav>
       <a className="vsi-home-brand" href="/" aria-label="Visionary Students Initiative home"><Image src="/images/VSI LOGO white.png" alt="Visionary Students Initiative" width={300} height={120} priority/></a>
       <div className="vsi-home-address"><address>Plot No. 9173, Ben Bella Road<br/>Peace Embassy, Lusaka</address><div className="vsi-home-legal"><a href="/privacy-policy">Privacy Policy</a><a href="/data-protection">Data Protection Policy</a><a href="/legal-status">Legal Status</a></div></div>
