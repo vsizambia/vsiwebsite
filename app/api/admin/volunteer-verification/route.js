@@ -17,7 +17,7 @@ async function sendVerificationEmail({email,fullName,token}){
 }
 
 export async function GET(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  try{
   await ensureVolunteerTable();
   const r=await pool.query(`SELECT a.id,a.full_name,a.email,a.created_at,v.expires_at,v.used_at
@@ -34,7 +34,7 @@ export async function GET(request){
 }
 
 export async function POST(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  let client;
  try{
   const body=await request.json();
@@ -60,7 +60,7 @@ export async function POST(request){
 
 
 export async function DELETE(request){
- if(!isAdminAuthenticated(request))return unauthorized();
+ if (!(await isAdminAuthenticated(request)))return unauthorized();
  let client;
  try{
   const body=await request.json();

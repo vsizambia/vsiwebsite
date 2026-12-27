@@ -13,7 +13,7 @@ function proxyUrl(request, blobUrl) {
 }
 
 export async function GET(request) {
-  if (!isAdminAuthenticated(request)) return unauthorized();
+  if (!(await isAdminAuthenticated(request))) return unauthorized();
   try {
     const url = new URL(request.url);
     const prefix = url.searchParams.get("prefix") || "website-media/";
@@ -30,7 +30,7 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
-  if (!isAdminAuthenticated(request)) return unauthorized();
+  if (!(await isAdminAuthenticated(request))) return unauthorized();
   try {
     const contentLength = Number(request.headers.get("content-length") || 0);
     if (contentLength > 10 * 1024 * 1024 + 256 * 1024) {

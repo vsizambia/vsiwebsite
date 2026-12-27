@@ -19,7 +19,7 @@ export async function GET() {
 }
 
 export async function POST(request) {
-  if (!isAdminAuthenticated(request)) {
+  if (!(await isAdminAuthenticated(request))) {
     return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 

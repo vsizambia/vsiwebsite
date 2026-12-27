@@ -10,7 +10,7 @@ import {
 const roles = new Set(["safeguarding_lead", "case_officer", "read_only"]);
 const denied = () => NextResponse.json({ error: "Existing VSI Admin authentication is required to manage safeguarding accounts." }, { status: 401 });
 export async function GET(request) {
-  if (!isAdminAuthenticated(request)) return denied();
+  if (!(await isAdminAuthenticated(request))) return denied();
   try {
     const result = await safeguardingAdminPool.query("SELECT id,username,display_name,role,active,created_at,updated_at,last_login_at FROM safeguarding_users ORDER BY display_name,username");
     return NextResponse.json({ users: result.rows.map(user => ({ ...user, roleLabel: safeguardingRoleLabels(user.role) })) });
@@ -20,7 +20,7 @@ export async function GET(request) {
   }
 }
 export async function POST(request) {
-  if (!isAdminAuthenticated(request)) return denied();
+  if (!(await isAdminAuthenticated(request))) return denied();
   try {
     const body = await request.json();
     const username = typeof body?.username === "string" ? body.username.trim().toLowerCase() : "";
@@ -50,7 +50,7 @@ export async function POST(request) {
   }
 }
 export async function PATCH(request) {
-  if (!isAdminAuthenticated(request)) return denied();
+  if (!(await isAdminAuthenticated(request))) return denied();
   try {
     const body = await request.json();
     const id = Number(body?.id);
