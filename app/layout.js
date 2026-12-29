@@ -8,8 +8,8 @@ import "./mobile.css";
 import "./accessibility.css";
 import "./qa.css";
 import "./admin-dob.css";
-import { Analytics } from "@vercel/analytics/next";
 import VsiAssistant from "./components/VsiAssistant";
+import CookieConsent from "./components/CookieConsent";
 
 const siteUrl = "https://www.vsizambia.org";
 
@@ -72,10 +72,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <Analytics />
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <div id="main-content">{children}</div>
         <VsiAssistant />
+        <CookieConsent />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       </body>
     </html>
