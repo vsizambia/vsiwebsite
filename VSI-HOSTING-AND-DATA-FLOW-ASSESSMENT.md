@@ -48,7 +48,7 @@ Registration browser → Vercel API function (\`iad1\`) → Neon event registrat
 Pledge form → Cloudflare Turnstile verification → Vercel API function (\`iad1\`) → Neon pledge/item tables (London). Email verification → Resend. Records include contact details, area/pickup address, contact preferences, age range/gender and goods pledged.
 
 ### E. Safeguarding
-Public report API → Vercel API function (\`iad1\`) → dedicated safeguarding public database role → Neon safeguarding report table (London). Restricted casework/admin APIs use a separate safeguarding role but the tables remain in the same Neon project/database. The public page is absent from the current main branch, but the API route and production public-intake database credential remain. The route must be disabled to complete the previously requested suspension.
+The report API implementation and dedicated public database role remain in the project, but current production \`middleware.js\` returns HTTP 404 for \`/api/safeguarding\` and all child paths, including this endpoint. Thus public requests are already blocked at the middleware layer; this review did not establish that submissions were being accepted. PR #175 adds a route-level HTTP 404 guard as defence in depth, pending deployment. Restricted casework/admin APIs use a separate safeguarding role; existing records and restricted access are untouched.
 
 ### F. Volunteer portal and finance
 Volunteer portal requests → Vercel API functions (\`iad1\`) → dedicated volunteer portal and finance database roles → Neon (London). Session tokens, one-time challenges, activity records, professional development, membership payments, donations and spending are represented in the production schema.
@@ -98,7 +98,7 @@ Public static website content can be evaluated separately. Do not assume that pu
 
 ### Interim controls while the location issue is resolved
 1. Do not add new sensitive-data collection fields without a documented purpose and DPO/legal review.
-2. Disable the public safeguarding intake API until VSI formally reactivates the service and has approved a compliant processing location. Preserve existing case records and restricted access.
+2. Retain the existing middleware 404 block and deploy the additional route-level 404 guard in PR #175. Verify the public endpoint returns 404 in production after deployment. Only then assess whether the dedicated public-intake credential can be removed safely; preserve existing case records and restricted access.
 3. Keep the current role separation and private Blob access; these are useful safeguards but do not solve data residency.
 4. Restrict access to volunteer, recruitment, event and finance exports; prohibit production data in preview/test environments.
 5. Confirm and document all provider contracts and data-location commitments.
@@ -112,7 +112,7 @@ Public static website content can be evaluated separately. Do not assume that pu
 - Vercel Blob metadata: \`vsi-volunteer-photos\` is private in \`cpt1\`; \`vsi-news-media\` is public in \`cpt1\`.
 - Application source: volunteer/recruitment/Generosity verification email calls use Resend; Generosity form calls Cloudflare Turnstile; volunteer photo upload uses private Blob.
 - Application source: the public assistant uses a curated allowlist of published pages and public feeds.
-- Application source and production environment metadata: safeguarding public intake route remains configured.
+- Application source and production environment metadata: safeguarding public intake implementation and dedicated credential remain configured; the production middleware blocks the entire path with HTTP 404. PR #175 adds a route-level denial as defence in depth.
 
 No personal table rows were read, no secrets were decrypted, no uploads were downloaded, and no production setting or record was changed.
 
