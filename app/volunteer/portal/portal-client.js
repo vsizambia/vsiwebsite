@@ -209,6 +209,7 @@ export default function VolunteerPortalClient() {
             <button className={tab==="finance"?styles.activeTab:""} onClick={()=>setTab("finance")}>Contribution statement</button>
             <button className={tab==="records"?styles.activeTab:""} onClick={()=>setTab("records")}>Finance records</button>
             <button className={tab==="duties"?styles.activeTab:""} onClick={()=>setTab("duties")}>My Duties</button>
+            {volunteer?.volunteer_id === "VSIV042" && <button className={tab==="job-description"?styles.activeTab:""} onClick={()=>setTab("job-description")}>My Job Description</button>}
             <a className={styles.activeTab} href="/activities/submit">Submit activity</a>
           </nav>
         </div>
@@ -324,6 +325,57 @@ export default function VolunteerPortalClient() {
                 <li>These shared duties do not replace the specific instructions or deliverables given for your programme, project or role.</li>
               </ul>
               <p>Your supervisor: <strong>{volunteer?.line_manager_name || "Contact VSI to confirm your supervisor"}</strong>{volunteer?.line_manager_title ? ` · ${volunteer.line_manager_title}` : ""}</p>
+            </div>
+          </section>
+        ) : tab==="job-description" && volunteer?.volunteer_id === "VSIV042" ? (
+          <section ref={sectionContentRef} className={`${styles.panel} ${styles.sectionContent} ${styles.dutiesPanel}`}>
+            <div className={styles.panelHeading}>
+              <div>
+                <div className={styles.eyebrow}>ROLE PROFILE · VOLUNTEER COORDINATION</div>
+                <h2>My Job Description</h2>
+                <p className={styles.muted}>Volunteer Coordinator · Visionary Students Initiative</p>
+              </div>
+            </div>
+            <div className={styles.dutiesAssignment}>
+              <div><span>JOB TITLE</span><strong>Programmes Officer – Volunteer Coordinator</strong></div>
+              <div><span>ROLE HOLDER</span><strong>{volunteer?.full_name || "Lisa Mutema"}</strong></div>
+              <div><span>FUNCTION</span><strong>Volunteer coordination and engagement</strong></div>
+              <div><span>REPORTS TO</span><strong>Programmes Manager / designated VSI management</strong></div>
+            </div>
+            <div className={styles.dutiesIntro}>
+              <strong>Role purpose</strong>
+              <p>To coordinate the recruitment, onboarding, engagement, support and day-to-day administration of VSI volunteers, helping ensure that volunteers are appropriately assigned, informed, supported and able to contribute effectively to VSI programmes and activities.</p>
+            </div>
+            <div className={styles.dutiesGrid}>
+              {[
+                ["Volunteer recruitment and onboarding","Support volunteer outreach and recruitment; guide prospective volunteers through the application process; coordinate induction and orientation; and help new volunteers understand VSI’s mission, policies, expectations and code of conduct."],
+                ["Volunteer records and profiles","Maintain accurate and up-to-date volunteer coordination records, including contact details, locations, skills, availability, assignments and engagement status. Identify missing or inconsistent information and refer corrections to authorised administration staff."],
+                ["Volunteer placement and assignment","Work with the Programmes Manager, project leads and supervisors to understand volunteer needs, identify suitable volunteers based on skills and availability, and coordinate assignment and placement communication."],
+                ["Volunteer communication and engagement","Serve as a routine coordination contact for volunteers; share approved announcements, schedules, opportunities and instructions; maintain constructive communication; and encourage participation, belonging and continued engagement."],
+                ["Attendance and activity follow-up","Coordinate attendance tracking and follow up on assigned activities, outstanding reports and volunteer participation. Remind volunteers to submit accurate activity records through the portal and liaise with supervisors on verification."],
+                ["Volunteer support and welfare","Listen to volunteer questions and concerns, provide guidance within the scope of the role, help address routine coordination challenges and refer matters requiring management decisions to the appropriate supervisor."],
+                ["Performance, learning and development","Monitor participation and agreed commitments, identify training and support needs, coordinate relevant learning opportunities and induction refreshers, and encourage volunteers to apply feedback and improve their contribution."],
+                ["Reporting and coordination","Prepare periodic volunteer coordination updates for management, including recruitment and onboarding progress, active participation, assignments, attendance, engagement issues, training needs and recommendations."],
+                ["Policy compliance and safeguarding awareness","Promote compliance with VSI policies, procedures, confidentiality requirements and the Volunteer Code of Conduct. Receive and promptly escalate safeguarding, misconduct, safety or serious welfare concerns through the designated channels; do not investigate such matters independently."],
+                ["Internal and partner liaison","Coordinate with VSI directorates, programme teams, project supervisors and approved partners on volunteer requirements, schedules, briefings and deployment arrangements, ensuring that instructions are clear and consistent."]
+              ].map(([heading,body],index)=>(
+                <article className={styles.dutyCard} key={heading}>
+                  <span className={styles.dutyNumber}>{String(index+1).padStart(2,"0")}</span>
+                  <div><h3>{heading}</h3><p>{body}</p></div>
+                </article>
+              ))}
+            </div>
+            <div className={styles.dutiesBottom}>
+              <h3>Authority and accountability</h3>
+              <ul>
+                <li>Work under the direction of the Programmes Manager and within responsibilities delegated by VSI management.</li>
+                <li>Coordinate volunteer engagement and maintain authorised operational records, but do not independently approve applications, change official volunteer status, alter verified service hours or edit financial records.</li>
+                <li>Respect role-based access controls and keep personal and organisational information confidential. Access only information necessary for assigned duties.</li>
+                <li>Do not promise placements, benefits, reimbursements or other commitments on behalf of VSI without approval.</li>
+                <li>Immediately refer safeguarding disclosures, allegations, serious misconduct, safety incidents and sensitive complaints to the designated VSI reporting contact. Do not conduct investigations or circulate details.</li>
+                <li>Maintain professional boundaries, impartiality and accurate records, and provide timely updates to the reporting supervisor.</li>
+              </ul>
+              <p><strong>Performance expectation:</strong> Volunteers should receive timely communication, clear assignment information and appropriate follow-up, while VSI management receives reliable coordination records and reports to support effective volunteer management.</p>
             </div>
           </section>
         ) : tab==="finance" ? (
