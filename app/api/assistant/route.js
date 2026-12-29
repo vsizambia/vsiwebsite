@@ -140,9 +140,9 @@ function extractPartnerRegister(html) {
     const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)]
       .map((match) => htmlFragmentToText(match[1]));
     if (cells.length >= 2 && cells[0] && current) {
-      const support = cells[1] ? \` — Support: \${cells[1]}\` : "";
-      const commencement = cells[2] ? \` — Commencement: \${cells[2]}\` : "";
-      current.names.push(\`\${cells[0]}\${support}\${commencement}\`);
+      const support = cells[1] ? " — Support: " + cells[1] : "";
+      const commencement = cells[2] ? " — Commencement: " + cells[2] : "";
+      current.names.push(cells[0] + support + commencement);
     }
   }
   return groups.filter((group) => group.names.length);
