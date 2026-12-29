@@ -30,6 +30,11 @@ export default function DiscoverPage() {
       <p><strong>WE ARE GUIDED</strong> by the Constitution of the Republic of Zambia, the principles of good governance, respect for human rights, the rule of law, accountability, integrity, and evidence-based decision-making.</p>
       <p>Through the VSI-established legal framework, <strong>WE SHALL ENSURE</strong> that the Organization remains non-profit, non-partisan, inclusive, and dedicated to serving the public interest.</p>
       </div>
+      <div className="vsi-inner-statement-box">
+        <h2>MEMBERSHIP</h2>
+        <p>Membership of Visionary Students Initiative (VSI) is open to individuals who are at least <strong>18 years old</strong> and currently reside in the Republic of Zambia, as well as institutions that support VSI’s Vision, Mission, Core Values and Objects and are based or operating in Zambia.</p>
+        <p>Membership is voluntary. Applicants must be committed to student leadership, civic participation, integrity, community service and sustainable national development. Meeting the age and residence requirements does not automatically guarantee admission; applications remain subject to VSI’s membership procedures.</p>
+      </div>
     </InnerPageLayout>
   );
 }

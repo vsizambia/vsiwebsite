@@ -252,10 +252,27 @@ function findRelevantContent(question, pages) {
     const key = item.url + "|" + item.text.slice(0, 120);
     if (!unique.has(key)) unique.set(key, item);
   }
-  return [...unique.values()].slice(0, 8);
+  return [...unique.values()].slice(0, 4);
 }
 
 async function answerQuestion(question) {
+  const normalized = question.toLowerCase();
+  const asksAboutJoining = /volunteer|volunteering|membership|member|eligib|join vsi|apply to/i.test(normalized);
+  const ageMatch = normalized.match(/\b(?:i am|i'm|im|am|aged|age is|age of|my (?:child|son|daughter) is)\s*(\d{1,2})\b/) || normalized.match(/\b(\d{1,2})\s*(?:years? old|yrs? old)\b/);
+  const statedAge = ageMatch ? Number(ageMatch[1]) : null;
+
+  if (asksAboutJoining && statedAge !== null && statedAge < 18) {
+    return `Thank you for your interest in VSI! Our membership and volunteer eligibility requirements start at 18 years old. Because you are ${statedAge}, you are not yet eligible to apply for VSI membership or become a VSI volunteer. Please do not submit an application or share personal details here. You can learn about VSI’s work with students and communities with a parent, guardian or teacher.\n\nWhen you are 18 or older and living in Zambia, you can review the requirements here: https://www.vsizambia.org/volunteer and https://www.vsizambia.org/discover.`;
+  }
+
+  if (/volunteer|volunteering|volunteer application|eligib/i.test(normalized)) {
+    return "To be eligible to apply as a VSI volunteer, you must be at least 18 years old on the date of application and currently reside in the Republic of Zambia. This requirement applies regardless of nationality. Applicants must also demonstrate integrity, reliability, respect, teamwork and commitment to VSI’s mission. Applications are assessed against programme and role requirements; meeting the minimum criteria does not guarantee selection.\n\nRead the full Eligibility and Selection Criteria: https://www.vsizambia.org/volunteer.";
+  }
+
+  if (/membership|become a member|join vsi/i.test(normalized)) {
+    return "VSI membership is open to individuals who are at least 18 years old and currently reside in the Republic of Zambia, as well as eligible institutions based or operating in Zambia. Membership is voluntary and subject to VSI’s membership procedures.\n\nLearn more: https://www.vsizambia.org/discover.";
+  }
+
   const pages = await Promise.all(PUBLIC_PAGES.map(fetchPublicPage));
   const results = findRelevantContent(question, pages);
   if (!results.length) {
@@ -263,7 +280,7 @@ async function answerQuestion(question) {
   }
 
   const lines = results.map((item) => `${item.title}\n${item.text}\nSource: ${item.url}`);
-  return `Here is information I found in VSI’s published website:\n\n${lines.join("\n\n")}\n\nIf you need more detail, open the source page above.`;
+  return `Here is the most relevant information from VSI’s published website:\n\n${lines.join("\n\n")}\n\nRead more on the linked source page.`;
 }
 
 export async function POST(request) {
