@@ -2,6 +2,15 @@ import { NextResponse } from "next/server";
 import crypto from "node:crypto";
 import { safeguardingPublicPool } from "../../../../lib/db";
 
+// VSI safeguarding intake is suspended. Keep the implementation and records
+// intact for a possible future, formally approved reactivation, but deny every
+// direct invocation here as defence in depth alongside the middleware 404.
+export async function POST() {
+  return NextResponse.json({ error: "Not found." }, { status: 404 });
+}
+
+/* Suspended implementation retained below for controlled future review.
+
 const categories = new Set(["abuse","neglect","exploitation","sexual_exploitation_abuse","harassment","bullying","unsafe_practice","retaliation","other"]);
 const reporterTypes = new Set(["affected_person","witness","parent_guardian","staff_volunteer","partner","other"]);
 const affectedTypes = new Set(["child","programme_participant","volunteer","staff","partner","other","unknown"]);
@@ -71,3 +80,5 @@ export async function POST(request) {
     client?.release();
   }
 }
+
+*/
