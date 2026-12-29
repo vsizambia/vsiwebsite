@@ -58,6 +58,15 @@ export default function VsiAssistant() {
     if (open) endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, open, busy]);
 
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
   async function send(text) {
     const question = String(text || "").trim().slice(0, 1200);
     if (!question || busy) return;
@@ -84,6 +93,7 @@ export default function VsiAssistant() {
 
   return (
     <div className="vsi-assistant-root">
+      {open && <button className="vsi-assistant-backdrop" type="button" onClick={() => setOpen(false)} aria-label="Close VSI Virtual Assistant" />}
       {open && (
         <section className="vsi-assistant-panel" aria-label="VSI Virtual Assistant" aria-live="polite">
           <header className="vsi-assistant-header">
