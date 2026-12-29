@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
+const whatsappContact = "VSI WhatsApp Number: 0767669186 — https://wa.me/260767669186";
+
 const answers = [
   {
     test: /\b(who are you|what is vsi|about vsi|organisation|organization)\b/i,
@@ -21,7 +23,7 @@ const answers = [
   },
   {
     test: /\b(recruit|recruitment|vacanc|job|employment|career|content creator|programmes officer|programs officer)\b/i,
-    reply: "For recruitment information, please check VSI’s official website and published notices. I cannot confirm whether a particular position is currently open or check an application. You can contact the secretariat at vsizambia@gmail.com or +260 968 623 786.",
+    reply: `For recruitment information, please check VSI’s official website and published notices. I cannot confirm whether a particular position is currently open or check an application. You can contact the secretariat at vsizambia@gmail.com or ${whatsappContact}.`,
   },
   {
     test: /\b(calendar|event|activity|schedule|when is|2027)\b/i,
@@ -40,8 +42,8 @@ const answers = [
     reply: "You can find VSI’s published news and updates at https://www.vsizambia.org/news.",
   },
   {
-    test: /\b(contact|email|phone|telephone|call|address|office|where are you|visit)\b/i,
-    reply: "You can contact the VSI secretariat by email at vsizambia@gmail.com or by phone at +260 968 623 786. Office address: Plot No. 9173, Ben Bella Road, Peace Embassy Building, 1st Floor, Lusaka, Zambia.",
+    test: /\b(contact|email|phone|telephone|call|address|office|where are you|visit|whatsapp)\b/i,
+    reply: `You can contact the VSI secretariat by email at vsizambia@gmail.com. ${whatsappContact}. Office address: Plot No. 9173, Ben Bella Road, Peace Embassy Building, 1st Floor, Lusaka, Zambia.`,
   },
   {
     test: /\b(facebook|instagram|youtube|linkedin|social media|socials)\b/i,
@@ -53,14 +55,14 @@ const answers = [
   },
   {
     test: /\b(safeguard|abuse|violence|child at risk|immediate danger|harm|exploitation)\b/i,
-    reply: "If someone is in immediate danger, contact the appropriate local emergency or protection services. For an organisational concern involving VSI, use the official secretariat channels: vsizambia@gmail.com or +260 968 623 786. Please do not share sensitive case details in this chat. I cannot investigate or manage safeguarding reports.",
+    reply: `If someone is in immediate danger, contact the appropriate local emergency or protection services. For an organisational concern involving VSI, use the official secretariat channels: vsizambia@gmail.com or ${whatsappContact}. Please do not share sensitive case details in this chat. I cannot investigate or manage safeguarding reports.`,
   },
 ];
 
 function answerQuestion(question) {
   const match = answers.find((item) => item.test.test(question));
   if (match) return match.reply;
-  return "I can help with public information about VSI, including our organisation, programmes, volunteering, recruitment notices, activity calendar, training, partnerships, news and contact details. I don’t have confirmed information for that specific question. Please explore https://www.vsizambia.org or contact the secretariat at vsizambia@gmail.com or +260 968 623 786.";
+  return `I can help with public information about VSI, including our organisation, programmes, volunteering, recruitment notices, activity calendar, training, partnerships, news and contact details. I don’t have confirmed information for that specific question. Please explore https://www.vsizambia.org or contact the secretariat at vsizambia@gmail.com or ${whatsappContact}.`;
 }
 
 export async function POST(request) {
