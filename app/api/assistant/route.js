@@ -31,6 +31,15 @@ const PUBLIC_PAGES = [
   { path: "/privacy-policy", title: "VSI Privacy Policy" },
 ];
 
+// Fixed public JSON feeds only. These endpoints return published/approved public
+// content; applicant, volunteer, administrator and safeguarding APIs are excluded.
+const PUBLIC_DATA_ENDPOINTS = {
+  news: "/api/news",
+  events: "/api/events",
+  calendar: "/api/calendar/2027?from=2027-01-01&to=2027-12-31",
+  opportunities: "/api/recruitment/opportunities",
+};
+
 const STOP_WORDS = new Set([
   "who", "what", "where", "when", "why", "how", "are", "the", "and", "for",
   "with", "from", "does", "did", "can", "could", "would", "should", "tell",
@@ -213,6 +222,69 @@ async function fetchPublicPage(page) {
   }
 }
 
+async function fetchPublicJson(endpoint) {
+  if (!Object.values(PUBLIC_DATA_ENDPOINTS).includes(endpoint)) return null;
+  try {
+    const sourceUrl = new URL(endpoint, SITE_ORIGIN);
+    if (sourceUrl.protocol !== "https:" || !ALLOWED_HOSTS.has(sourceUrl.hostname)) return null;
+    const response = await fetch(sourceUrl, {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      redirect: "error",
+      signal: AbortSignal.timeout(PAGE_TIMEOUT_MS),
+      cache: "no-store",
+    });
+    if (!response.ok || !(response.headers.get("content-type") || "").toLowerCase().includes("application/json")) return null;
+    const declaredLength = Number(response.headers.get("content-length") || 0);
+    if (declaredLength > MAX_PAGE_BYTES) return null;
+    const body = await response.text();
+    if (Buffer.byteLength(body, "utf8") > MAX_PAGE_BYTES) return null;
+    return JSON.parse(body);
+  } catch {
+    return null;
+  }
+}
+
+function publicFeedAnswer(question, feeds) {
+  const q = question.toLowerCase();
+  if (/news|article|story|latest update|announcement/i.test(q) && feeds.news) {
+    const articles = Array.isArray(feeds.news.articles) ? feeds.news.articles : [];
+    if (!articles.length) return "There are no published VSI news articles available at the moment. New stories will appear on https://www.vsizambia.org/news.";
+    const lines = articles.slice(0, 5).map((item) =>
+      `• ${item.title}${item.published_at ? ` — ${new Date(item.published_at).toLocaleDateString("en-ZM", { day: "numeric", month: "long", year: "numeric" })}` : ""}${item.excerpt ? `\n  ${String(item.excerpt).slice(0, 320)}` : ""}\n  https://www.vsizambia.org/news/${item.slug}`
+    );
+    return `Here are the latest published VSI stories:\n\n${lines.join("\n\n")}\n\nBrowse all published news: https://www.vsizambia.org/news.`;
+  }
+
+  if (/upcoming event|events|conference|workshop|dialogue|seminar/i.test(q) && feeds.events) {
+    const events = Array.isArray(feeds.events.events) ? feeds.events.events : [];
+    if (!events.length) return "There are no upcoming published VSI events listed at the moment. Please check https://www.vsizambia.org/events for new announcements.";
+    const lines = events.slice(0, 6).map((item) =>
+      `• ${item.title} — ${item.event_date ? new Date(String(item.event_date).slice(0, 10) + "T00:00:00").toLocaleDateString("en-ZM", { day: "numeric", month: "long", year: "numeric" }) : "Date to be confirmed"}${item.venue || item.location ? ` · ${item.venue || item.location}` : ""}${item.summary ? `\n  ${String(item.summary).slice(0, 260)}` : ""}\n  https://www.vsizambia.org/events/${item.slug}`
+    );
+    return `These are the upcoming VSI events currently published on the website:\n\n${lines.join("\n\n")}\n\nSee event details: https://www.vsizambia.org/events.`;
+  }
+
+  if (/calendar|2027 activit|scheduled activit|activities.*2027|what.*happening in 2027/i.test(q) && feeds.calendar) {
+    const events = Array.isArray(feeds.calendar.events) ? feeds.calendar.events : [];
+    if (!events.length) return "The public 2027 activity calendar does not currently show any approved activities for that period. Check https://www.vsizambia.org/calendar/2027 for updates.";
+    const lines = events.slice(0, 8).map((item) =>
+      `• ${item.public_title} — ${item.start_date ? new Date(String(item.start_date).slice(0, 10) + "T00:00:00").toLocaleDateString("en-ZM", { day: "numeric", month: "long", year: "numeric" }) : "Date to be confirmed"} · ${item.programme || "VSI activity"}${item.public_venue || item.public_location ? ` · ${item.public_venue || item.public_location}` : ""}${item.public_summary ? `\n  ${String(item.public_summary).slice(0, 240)}` : ""}`
+    );
+    return `Here are activities currently approved for public display in VSI’s 2027 calendar:\n\n${lines.join("\n\n")}\n\nView and filter the full calendar: https://www.vsizambia.org/calendar/2027.`;
+  }
+
+  if (/recruit|vacan|job|career|employment|consultant|internship|intern|opportunit/i.test(q) && feeds.opportunities) {
+    const opportunities = Array.isArray(feeds.opportunities.opportunities) ? feeds.opportunities.opportunities : [];
+    if (!opportunities.length) return "There are no currently published active VSI recruitment opportunities listed. Please revisit https://www.vsizambia.org/recruitment for new vacancies, consultancy assignments, project roles and volunteer opportunities.";
+    const lines = opportunities.slice(0, 8).map((item) =>
+      `• ${item.title} — ${item.opportunity_type || "Opportunity"}${item.department ? ` · ${item.department}` : ""}${item.duty_station ? ` · ${item.duty_station}` : ""}${item.closing_date ? ` · Closes ${new Date(String(item.closing_date).slice(0, 10) + "T00:00:00").toLocaleDateString("en-ZM", { day: "numeric", month: "long", year: "numeric" })}` : ""}${item.description ? `\n  ${String(item.description).slice(0, 260)}` : ""}`
+    );
+    return `These are the published VSI opportunities currently open for applications:\n\n${lines.join("\n\n")}\n\nRead requirements and apply through: https://www.vsizambia.org/recruitment.`;
+  }
+  return "";
+}
+
 function termsFor(question) {
   return [...new Set(
     (question.toLowerCase().match(/[a-z0-9]{3,}/g) || [])
@@ -319,7 +391,18 @@ async function answerQuestion(question) {
     return "I can share publicly advertised VSI opportunities and general recruitment guidance, but I cannot access or disclose candidate applications, shortlist decisions, interview records or recruitment dashboard information. Visit https://www.vsizambia.org/recruitment for published opportunities or contact vsizambia@gmail.com.";
   }
 
-  const pages = await Promise.all(PUBLIC_PAGES.map(fetchPublicPage));
+  const feedRequests = [];
+  if (/news|article|story|latest update|announcement/i.test(normalized)) feedRequests.push(["news", PUBLIC_DATA_ENDPOINTS.news]);
+  if (/upcoming event|events|conference|workshop|dialogue|seminar/i.test(normalized)) feedRequests.push(["events", PUBLIC_DATA_ENDPOINTS.events]);
+  if (/calendar|2027 activit|scheduled activit|activities.*2027|what.*happening in 2027/i.test(normalized)) feedRequests.push(["calendar", PUBLIC_DATA_ENDPOINTS.calendar]);
+  if (/recruit|vacan|job|career|employment|consultant|internship|intern|opportunit/i.test(normalized)) feedRequests.push(["opportunities", PUBLIC_DATA_ENDPOINTS.opportunities]);
+  const [pages, ...feedValues] = await Promise.all([
+    Promise.all(PUBLIC_PAGES.map(fetchPublicPage)),
+    ...feedRequests.map(([, endpoint]) => fetchPublicJson(endpoint)),
+  ]);
+  const feeds = Object.fromEntries(feedRequests.map(([key], index) => [key, feedValues[index]]));
+  const liveFeedReply = publicFeedAnswer(question, feeds);
+  if (liveFeedReply) return liveFeedReply;
   const results = findRelevantContent(question, pages);
   if (!results.length) {
     return "I couldn’t find a sufficiently relevant answer in the VSI public pages currently available to me. Please check https://www.vsizambia.org or contact the secretariat at vsizambia@gmail.com.";
