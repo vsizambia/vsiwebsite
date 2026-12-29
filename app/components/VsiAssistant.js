@@ -70,7 +70,7 @@ export default function VsiAssistant() {
       const response = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next.filter((m) => m.role === "user" || m.role === "assistant").slice(-8) }),
+        body: JSON.stringify({ question }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "The assistant is temporarily unavailable.");
