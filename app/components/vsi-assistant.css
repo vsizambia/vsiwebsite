@@ -11,6 +11,8 @@
 .vsi-assistant-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow-y:auto;padding:16px;background:#f5f8fb}
 .vsi-assistant-message{max-width:88%;padding:11px 13px;border-radius:14px;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .vsi-assistant-message.is-bot{align-self:flex-start;border:1px solid #e2e9f0;background:#fff;color:#24384d;border-bottom-left-radius:4px}
+.vsi-assistant-message.is-bot a{color:#075ca8;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.vsi-assistant-message.is-bot a:hover{color:#003566}
 .vsi-assistant-message.is-user{align-self:flex-end;background:#094074;color:#fff;border-bottom-right-radius:4px}
 .vsi-assistant-typing{opacity:.7;font-style:italic}.vsi-assistant-error{margin:0;color:#a12d2d;font-size:12px}
 .vsi-assistant-topics{padding:11px 14px 4px;background:#fff}.vsi-assistant-topics>span{display:block;margin-bottom:8px;color:#687b8e;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
