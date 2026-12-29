@@ -315,6 +315,13 @@ function pagePriority(path, question) {
   return rules.reduce((score, [candidate, pattern]) => score + (candidate === path && pattern.test(q) ? 12 : 0), 0);
 }
 
+function pagesForQuestion(question) {
+  const matched = PUBLIC_PAGES.filter((page) => pagePriority(page.path, question) > 0);
+  // Fall back to the full public allowlist for questions that do not match a
+  // known topic, so unusual but answerable questions are still searchable.
+  return matched.length ? matched : PUBLIC_PAGES;
+}
+
 function findRelevantContent(question, pages) {
   const terms = termsFor(question);
   const normalizedQuestion = question.toLowerCase();
@@ -397,7 +404,7 @@ async function answerQuestion(question) {
   if (/calendar|2027 activit|scheduled activit|activities.*2027|what.*happening in 2027/i.test(normalized)) feedRequests.push(["calendar", PUBLIC_DATA_ENDPOINTS.calendar]);
   if (/recruit|vacan|job|career|employment|consultant|internship|intern|opportunit/i.test(normalized)) feedRequests.push(["opportunities", PUBLIC_DATA_ENDPOINTS.opportunities]);
   const [pages, ...feedValues] = await Promise.all([
-    Promise.all(PUBLIC_PAGES.map(fetchPublicPage)),
+    Promise.all(pagesForQuestion(question).map(fetchPublicPage)),
     ...feedRequests.map(([, endpoint]) => fetchPublicJson(endpoint)),
   ]);
   const feeds = Object.fromEntries(feedRequests.map(([key], index) => [key, feedValues[index]]));
