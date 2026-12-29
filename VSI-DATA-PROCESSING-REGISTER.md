@@ -1,340 +1,157 @@
 # VSI Data Processing Register
 
 **Organisation:** Visionary Students Initiative (VSI), Zambia  
-**System:** VSI Website / Volunteer Management System  
-**Version:** 1.0  
-**Prepared:** 2026-09-05  
-**Status:** Internal compliance baseline — requires management/legal validation
-
-> This register maps the personal-data processing visible in the current VSI website codebase. It is an operational compliance document, not legal advice. The retention periods below are proposed VSI operating periods, not claims that Zambian law prescribes those exact periods.
-
-## 1. Processing inventory
-
-| Processing area | Personal data collected/processed | Purpose | Storage / system | Access | Risk | Current status |
-|---|---|---|---|---|---|---|
-| Volunteer application | Full name, date of birth, nationality, gender, faith/religion, email, phone, province, district, constituency, ward, occupation/status, education, volunteer category, skills, availability, hours/week, motivation, volunteering elsewhere, past volunteer positions, references, criminal-conviction disclosure/details, disability status/certificate, profile photo, emergency contact, membership-fee acknowledgement, consent | Volunteer recruitment, suitability review, safeguarding, communication, volunteer administration | Neon/PostgreSQL volunteer application record; private Vercel Blob for profile photo | Authorised VSI/admin personnel | **High** — includes sensitive data, identity data and potentially child data | **AMBER** |
-| Volunteer profile | Approved volunteer identity/profile information and associated records | Volunteer management and service administration | Neon/PostgreSQL and private Blob media | Authorised admin personnel; limited public display where intentionally published | High | AMBER |
-| Volunteer activity submission | Volunteer ID, registered email/phone used for verification, activity code/name, project, directorate, SDG alignment, AU Agenda 2063 alignment, date, location, facilitator, start/end time, calculated hours, contribution/role, verification state/token | Record and verify volunteer service | Neon/PostgreSQL activity register | Volunteer submitting own record; authorised reviewers/admin | Medium-High | AMBER |
-| Professional development | Development/training records, dates, provider/programme and hours, linked to volunteer | Record development received through VSI | Neon/PostgreSQL professional-development records | Authorised admin personnel | Medium | AMBER |
-| Event registration | Full name, designation, email, phone, organisation, gender, disability, province, district, residential area, event and fee selection | Event registration, participation planning and event administration | Neon/PostgreSQL event registration records | Authorised event/admin personnel | High where disability/sensitive information is involved | AMBER |
-| Profile/media photos | Identifiable volunteer images | Identity/profile administration and, where separately authorised, public communications | Vercel Blob; private profile-photo storage is implemented for volunteer applications | Admin; public only where intentionally published through approved media workflows | Medium-High | AMBER |
-| Website cookie/consent | Cookie-consent preference stored in browser local storage | Remember website privacy/cookie choice | User browser localStorage | User/browser only | Low | GREEN |
-| Rate-limiting security data | Hashed client-IP rate-limit key and timestamp | Abuse prevention and form protection | Neon/PostgreSQL rate-limit tables | System/admin operators as needed | Medium | GREEN/AMBER |
-| Admin authentication | Admin credentials, session/authenticator data and security events associated with admin access | Protect privileged system access | Application auth/session mechanisms and provider infrastructure | Authorised administrators only | High | AMBER |
+**System:** VSI public website, volunteer management, recruitment, events, Generosity, finance and internal administration  
+**Version:** 1.1 — evidence-based technical review  
+**Prepared:** 29 December 2026  
+**Status:** Internal working register for management/DPO review; not a legal opinion or a certification of compliance.
 
-## 2. Volunteer application — field-level assessment
+> This revision is based on the production application code, production database schema metadata, Vercel project configuration and Vercel Blob store metadata reviewed on 29 December 2026. No personal database rows were opened, no secret values were decrypted, and no destructive or production changes were made. Management must validate the purposes, lawful bases, actual record counts, access lists, provider contracts and retention periods.
 
-The current application form explicitly collects the following fields. The application endpoint validates and stores these values in `volunteer_applications` and stores the profile photo in private Vercel Blob storage. The current implementation also creates an IP-derived HMAC rate-limit key rather than storing the raw IP as the rate-limit identifier.
+## 1. Controller and application status
 
-### Ordinary personal data
-
-- Full name
-- Date of birth
-- Nationality
-- Email address
-- Phone number
-- Province
-- District
-- Constituency
-- Ward
-- Current occupation/status
-- Education/qualification
-- Volunteer category
-- Skills/experience/qualifications
-- Availability
-- Expected volunteer hours per week
-- Motivation
-- Current volunteering elsewhere and organisation/role details
-- Past volunteer positions/organisations
-- Reference name, organisation, phone and email
-- Emergency contact name and phone
-- Profile photograph
-
-### Potentially sensitive / higher-risk data
-
-- **Gender** — personal data and potentially sensitive depending on the applicable legal classification and processing context.
-- **Faith/religion** — should be treated as sensitive personal data and access-restricted.
-- **Criminal conviction and offence details** — high-risk data requiring a documented purpose, restricted access and lawful handling.
-- **Disability information and certificate** — health/disability-related information requires heightened protection and minimisation.
-- **Date of birth** — especially important for age determination and children's-data controls.
-- **Profile photograph** — personal data; do not treat an ordinary photograph as biometric data unless it is technically processed for unique identification.
-
-## 3. Children's data
-
-The system collects date of birth and therefore can identify whether an applicant may be a child. This makes age handling a specific compliance control rather than an assumption.
-
-### Required VSI controls
-
-- Define the minimum age for each volunteer category.
-- If children are accepted, implement an age-verification and parental/guardian-consent workflow appropriate to the role.
-- Record who gave parental/guardian consent, when, and for what processing.
-- Do not expose children's profiles or photographs publicly by default.
-- Restrict children's data to personnel who need it for the stated purpose.
-- Apply enhanced safeguarding procedures for child-facing roles.
-- Define a separate retention/disposal rule for children's records.
-
-**Current assessment: RED/CRITICAL TO VERIFY.** The current application has a DOB and a general applicant consent checkbox, but the inspected form does not show a dedicated parental/guardian consent mechanism.
-
-## 4. Volunteer photo processing
-
-### Current technical controls
-
-- The application accepts an image for the profile picture.
-- The browser compresses the image before submission.
-- The server validates image data and limits size.
-- The profile photo is stored using Vercel Blob with `access: "private"`.
-- The stored object uses a volunteer-specific path with a random suffix.
-
-### Required governance controls
-
-- Document the purpose of the profile photo.
-- Obtain an appropriate photo/privacy notice and, where required, separate public-media consent before public publication.
-- Maintain a record of withdrawal of public-media consent.
-- Ensure private profile images are not exposed through public URLs or unauthorised API routes.
-- Define deletion/replacement procedures when a volunteer leaves or requests deletion, subject to lawful retention requirements.
-
-**Current assessment: AMBER.** Technical private storage is a positive control; the consent/publication governance needs formalisation.
-
-## 5. Volunteer service/activity processing
-
-The public activity submission flow verifies a volunteer using the VSI Volunteer ID plus a registered email or phone number before permitting submission. It records activity code/name, project, directorate, SDG and AU Agenda 2063 alignment, date, location, facilitator, start/end times and the volunteer's contribution. Hours are calculated from start/end time and the record remains unverified until VSI review.
-
-### Compliance controls to formalise
-
-- Purpose: evidence of actual VSI service.
-- Verification status and reviewer identity should be retained as audit information.
-- Location should be minimised to what is actually needed.
-- Facilitator names should be handled as personal data where identifiable.
-- Do not expose service records publicly unless there is a documented purpose and lawful basis.
-- Retain the service record according to the approved VSI retention schedule.
-
-**Current assessment: AMBER.** The workflow already contains identity verification and an explicit verification state.
-
-## 6. Professional development
-
-Professional-development hours are maintained separately from verified service hours. They should remain a distinct processing category because they evidence development received through VSI rather than volunteer service delivered to VSI.
-
-Recommended controls:
-
-- Keep development provider/programme/date/hours accurate.
-- Record verification status and reviewer where applicable.
-- Avoid collecting certificates or training documents unless necessary.
-- If certificates are uploaded in future, classify them separately and apply document-storage and retention controls.
-
-## 7. Event registration
-
-The current event registration form collects:
-
-- Full name
-- Designation
-- Email
-- Phone
-- Organisation/institution
-- Gender
-- Disability status
-- Province
-- District
-- Residential area
-- Event and fee selection
-
-The registration endpoint validates the event, fee option, email and phone format, applies rate limiting and inserts the registration into `vsi_event_registrations`.
-
-**Current assessment: AMBER.** Disability information should be specifically justified, access-restricted and included in the processing register. Consider whether exact residential area is necessary for every event.
-
-## 8. Database processing
-
-The application uses PostgreSQL/Neon for structured operational records. Current code references include volunteer applications, activity records, professional development records, event records and rate-limit records.
-
-### Required database controls
-
-- Maintain a table-level inventory of all personal-data tables.
-- Identify database owners/controllers and authorised administrators.
-- Apply least-privilege database credentials.
-- Separate production from development/test data.
-- Never copy live volunteer data into development environments unless formally authorised and protected.
-- Maintain backup retention and restoration procedures.
-- Document deletion/anonymisation capability for each personal-data table.
-- Maintain an audit trail for privileged changes where practical.
-
-**Current assessment: AMBER.** The application architecture is structured, but formal governance around retention, deletion, access matrix and audit logging still needs completion.
-
-## 9. Third-party processors / service providers
-
-The current codebase visibly uses:
-
-- **Vercel** — application hosting/deployment infrastructure.
-- **Vercel Blob** — profile-photo/object storage.
-- **Neon/PostgreSQL** — production structured database.
-- **GitHub** — source-code repository and development workflow.
-- Browser localStorage — cookie/privacy preference storage on the user's device.
-
-VSI should maintain a processor register containing, for every provider:
-
-1. Provider name
-2. Service used
-3. Data categories processed
-4. Processing purpose
-5. Hosting/data-region information
-6. International transfer assessment
-7. Contract/DPA status
-8. Security commitments
-9. Sub-processors where relevant
-10. Deletion/return procedure
-11. Incident/breach notification route
-12. Contract owner at VSI
-
-**Current assessment: RED/CRITICAL TO VERIFY** until the provider contracts, data locations and international-transfer position are documented.
-
-## 10. International processing
-
-The technical stack may involve infrastructure or support services outside Zambia. VSI should not assume that hosting location is equivalent to legal compliance.
-
-For each processor, document:
-
-- where the data is stored;
-- where backups are stored;
-- where support personnel may access data;
-- whether sub-processors are involved;
-- the lawful mechanism/assessment for any cross-border transfer;
-- contractual safeguards and security measures.
-
-## 11. Proposed retention schedule
-
-These are **VSI proposed operational starting points**, not statutory periods. Management/legal counsel should approve them against safeguarding, finance, grant and other obligations.
-
-| Record | Proposed starting retention | Disposal trigger |
-|---|---:|---|
-| Unsuccessful volunteer application | 2 years | End of retention period unless legal/safeguarding hold exists |
-| Approved volunteer master profile | Active relationship + 2 years | Relationship ends and retention period expires |
-| Volunteer service/activity records | Active relationship + 2 years | Retention period expires |
-| Professional development records | Active relationship + 2 years | Retention period expires |
-| Public-media consent | Duration of publication + 2 years | Consent withdrawn/publication ends + period |
-| Event registration | Event completion + 2 years | Retention period expires |
-| Data-subject requests | 3 years | Retention period expires |
-| Consent records | Duration of processing + 2 years | Retention period expires |
-| Security/breach records | 5 years | Retention period expires |
-| Rate-limit records | Minimum period necessary for abuse prevention; review quarterly | No longer operationally necessary |
-| Backups | Defined rolling period approved by VSI | Backup expires/rotates |
-| Financial records | Per applicable finance/legal/grant requirement | Lawful retention period expires |
-
-## 12. Data-subject rights workflow
-
-VSI should establish one documented route for requests concerning:
-
-- access to personal data;
-- correction/rectification;
-- information about processing;
-- objection/restriction where applicable;
-- deletion where legally available;
-- withdrawal of consent where consent is the processing basis;
-- complaints/escalation.
-
-Each request should receive:
-
-1. Date/time received
-2. Requester identity-verification step
-3. Data subject / record involved
-4. Request type
-5. Person responsible
-6. Decision/action
-7. Date completed
-8. Reason where refused or limited
-9. Evidence of response
-
-## 13. Breach and security-incident procedure
-
-VSI should maintain a written incident procedure covering:
-
-1. Detect and contain.
-2. Preserve relevant evidence and logs.
-3. Determine what data and people are affected.
-4. Assess risk and legal reporting requirements.
-5. Escalate internally to the designated data-protection/security responsible person.
-6. Make required notifications within applicable statutory timeframes.
-7. Communicate with affected data subjects where required.
-8. Record the incident, decision-making and corrective action.
-9. Review controls after closure.
-
-The register must include a **24-hour escalation/notification decision control** because the Data Protection Act contains a 24-hour controller notification requirement for qualifying personal-data security breaches. VSI should confirm the exact notification workflow with its designated data-protection officer/legal adviser.
-
-## 14. Data Protection Commissioner requirements to verify
-
-VSI management should formally confirm:
-
-- Whether VSI is required to register as a data controller and/or processor.
-- The categories of processing covered by the registration.
-- Whether a Data Protection Officer has been appointed where required.
-- Whether required DPO/contact details are current.
-- Whether annual audit requirements apply and are being met.
-- Whether records of processing are maintained.
-- Whether cross-border processing/transfer requirements apply.
-- Whether breach-reporting procedures and records meet the applicable requirements.
-
-## 15. Access-control matrix — minimum recommended model
-
-| Role | Volunteer master data | Sensitive data | Photos | Activity records | Event records | Delete/export |
-|---|---|---|---|---|---|---|
-| System administrator | Yes | Yes, need-to-know | Yes | Yes | Yes | Restricted |
-| Volunteer reviewer | Yes | Limited | Limited | Yes | Limited | No |
-| Event officer | Limited | Event-required only | No/limited | No | Yes | No |
-| Communications/media | No | No | Only approved/public-media assets | No | No | No |
-| Volunteer | Own data only | Own data only | Own photo only | Own submissions | Own registrations where supported | Request only |
-
-This matrix must be translated into actual application permissions and checked against the production admin roles.
-
-## 16. Immediate RED actions
-
-1. **Confirm DPC registration status.**
-2. **Formally designate the VSI data-protection/DPO responsibility.**
-3. **Implement child/parental consent and age-handling controls if under-18 volunteers or participants are accepted.**
-4. **Approve the retention schedule and implement deletion/anonymisation jobs or documented manual procedures.**
-5. **Complete the third-party processor/DPA and international-transfer register.**
-6. **Implement a formal data-subject request register and workflow.**
-7. **Implement a formal breach register and 24-hour escalation procedure.**
-8. **Formalise photo/public-media consent separately from ordinary volunteer application consent.**
-9. **Complete a production data inventory from Neon and confirm every personal-data table/column.**
-10. **Confirm admin access and audit logging against the access matrix.**
-
-## 17. Current technical strengths observed
-
-- Volunteer applications have server-side validation.
-- Volunteer application submissions have IP-based rate limiting using an HMAC-derived key.
-- Profile pictures are stored as private Vercel Blob objects.
-- File-size/type checks are present for profile photos and disability certificates.
-- Activity submission requires volunteer identity verification before submission.
-- Activity records have a verification state before they count toward service totals.
-- Event registration validates the event and fee option server-side and applies rate limiting.
-- The website now has dedicated Privacy Policy and Data Protection pages and a cookie/privacy notice.
-- Admin authentication includes an authenticator/2FA step.
-
-## 18. Evidence sources reviewed
-
-This baseline was prepared from the current `main` branch code, including:
-
-- `app/volunteer/apply/page.js`
-- `app/api/volunteers/route.js`
-- `app/activities/submit/page.js`
-- `app/events/EventRegistration.js`
-- `app/api/events/register/route.js`
-- current application tree and API tree
-
-The volunteer application source shows the actual collection of DOB, nationality, gender, faith, contact/location, references, criminal-conviction disclosure, disability/certificate, photo, emergency contact, membership-fee acknowledgement and consent. fileciteturn68file0L2-L10
-
-The volunteer API confirms server-side validation, storage in the volunteer application record, private Vercel Blob storage for profile photos and rate-limiting based on an HMAC-derived client-IP key. fileciteturn69file0L2-L10
-
-The activity submission flow verifies volunteer identity using the Volunteer ID plus a registered contact detail, then records activity/project/directorate/alignment information and activity details before review/verification. fileciteturn70file0L2-L10
-
-The event registration flow collects participant identity/contact, organisation, gender, disability and location information and stores registrations in `vsi_event_registrations` after server-side validation and rate limiting. fileciteturn73file0L2-L10 fileciteturn74file0L2-L10
-
-## 19. Approval
-
-**VSI management approval required:**
-
-- Data Protection Officer / responsible person: ____________________
-- Approved by: ____________________
-- Date: ____________________
-- Retention schedule approved: Yes / No
-- Processor register approved: Yes / No
-- Child-data procedure approved: Yes / No
-- Breach procedure approved: Yes / No
-- DPC registration status confirmed: Yes / No
+VSI appears to act as the data controller for its own volunteer, recruitment, event, supporter, website and internal administration activities. The precise role for jointly delivered programmes or data received from partners must be assessed case by case.
+
+**DPC registration:** VSI has informed the project team that its registration application has already been submitted and payment remains outstanding. This register does not represent VSI as registered or certified. Record the application reference, invoice, payment evidence and certificate when available.
+
+**Overseas storage/transfer authorisation:** No separate authorisation has been evidenced in this technical review. Treat this as an outstanding compliance item pending written confirmation from VSI and the DPC.
+
+## 2. Processing inventory
+
+| Processing activity | Data categories observed in code/schema | Purpose | Main systems | Risk |
+|---|---|---|---|---|
+| Volunteer applications and profiles | Name, DOB/age, nationality, gender, faith, email, phone, Zambian location, occupation, education, skills, availability, motivation, volunteering history, references, emergency contact, criminal-conviction declaration/details, disability declaration/certificate, profile photo, guardian details/consent, application status and review notes | Recruitment, membership, placement, suitability review, communication and volunteer administration | Neon PostgreSQL; private Vercel Blob for profile photos; Resend for verification email | **Very high** |
+| Volunteer identity and portal access | Volunteer ID, linked application ID, email/identity hashes, one-time-code hashes, IP hashes, session-token hashes, expiry/consumption times | Verify volunteer identity and provide self-service access | Neon PostgreSQL; Vercel application runtime | High |
+| Volunteer service/activity records | Volunteer link/ID, activity code/name, project/directorate, date, location, start/end time, hours, contribution, supervisor/facilitator, verification status | Record and verify service delivered | Neon PostgreSQL | High |
+| Professional development | Volunteer link/ID, programme, date, provider, hours, notes, review status/comment, reviewer | Record learning and professional development | Neon PostgreSQL | Medium-high |
+| Volunteer finance | Volunteer link/ID, membership payment month, amounts due/paid, payment date/method/reference/notes, other payments, donations and spending records | Financial administration and accountability | Neon PostgreSQL; restricted finance database role | High |
+| Recruitment applications | Name, email, phone, gender, residential location, education history, occupation, experience, references, skills, interests, motivation, portfolio URL, CV reference/file name, opportunity, application status and reviewer notes | Recruitment and selection | Neon PostgreSQL; Resend verification; attachment storage destination requires confirmation | High |
+| Event registrations | Name, designation, email, phone, organisation, gender, disability/accessibility information, province/district/residential area, event, attendance mode, fee and payment status | Event registration, inclusion/accessibility planning, attendance and payment administration | Neon PostgreSQL | High |
+| Generosity goods pledges | First/last name, gender, age range, email, phone, town/area, pickup address, contact preferences/consent, item categories, quantities, notes, verification and status | Coordinate in-kind goods pledges and collection | Neon PostgreSQL; Resend verification; Cloudflare Turnstile anti-bot check | High |
+| Safeguarding reports and casework | Reporter identity/contact or anonymous status, safe contact method, affected-person type/age band, concern category and narrative, incident date, danger flags, risk assessment, protective action, referral, outcome, case notes, assigned staff and audit history | Receive, assess and manage safeguarding concerns | Neon PostgreSQL; dedicated database roles; Vercel runtime | **Critical** |
+| Data-subject requests | Requester name/email, request type, details, status and completion date | Respond to access, correction, deletion, consent withdrawal and related requests | Neon PostgreSQL; dedicated public submission function and restricted admin role | High |
+| Consent evidence | Subject type/ID, consent type, policy version, grant/withdrawal state, timestamp and source | Demonstrate and manage consent | Neon PostgreSQL | High |
+| Data incidents and retention actions | Incident type/summary, whether personal data affected, containment, DPC/data-subject notification timestamps, retention rule/action, reason and audit data | Incident response, accountability and lifecycle management | Neon PostgreSQL; restricted compliance role | High |
+| Website events and speakers | Speaker/contact names, titles, institutions, topics, photos, event contact name/role/phone/email, public event content | Publish and administer VSI events | Neon PostgreSQL; Vercel Blob public media store | Medium-high |
+| News and public media | Articles, author/editorial content and identifiable photographs/media where present | Public communications and reporting | Neon PostgreSQL; Vercel Blob public media store | Medium-high |
+| Impact and programme reporting | Activity date and location, partner/institution, programme, aggregated counts by gender/age group, outputs and notes | Monitoring, evaluation, reporting and public impact evidence | Neon PostgreSQL | Medium; re-identification risk where groups are small |
+| Admin authentication/security | Password/TOTP secrets held as protected environment variables, session-token hashes, IP hashes, user-agent hashes, failed-login timestamps and audit records | Protect privileged access and investigate misuse | Vercel environment; Neon PostgreSQL; Vercel runtime | High |
+| Public website assistant | Visitor question text is handled by the VSI application and used to retrieve only allowlisted published VSI pages/public feeds | Answer public questions about VSI | Vercel runtime and public website content | Medium; do not invite personal or confidential information |
+| Website analytics and privacy preference | Vercel Web Analytics events/metadata; browser-local privacy preference where the consent component is active | Website measurement and remember privacy choice | Vercel Analytics; visitor browser | Medium; consent implementation requires completion |
+
+## 3. High-risk field-level observations
+
+### Volunteer applications
+The production schema contains fields for faith, disability and a disability certificate, criminal-conviction declarations/details, date of birth, profile photos, references, emergency contacts and guardian information. Faith and disability/health information should be treated as sensitive personal data. Criminal-conviction information is high-risk and requires a specific legal-purpose assessment and strict access restriction.
+
+The browser form currently blocks applicants under 18, while the server route contains a guardian-consent pathway for applicants under 18. These controls are inconsistent. Management must choose and implement one clear age policy, with server-side enforcement as the authoritative control. Do not rely on a browser-only restriction.
+
+The application route requires a profile photograph and the application form requires faith information. VSI should document why each is necessary, whether a less intrusive alternative is possible, and whether the field can be optional. Keep profile administration consent separate from public-media consent.
+
+### Recruitment
+Recruitment records include CV references and structured education, experience, references, skills and interests. The exact upload mechanism, Blob store, access checks and deletion path for CV files must be confirmed before the attachment-storage mapping is considered complete.
+
+### Events
+The event registration API requires a disability/accessibility field. Confirm that the question is necessary for the specific event, explain the purpose, restrict access, and avoid retaining detailed health information where a simple accommodation request is sufficient.
+
+### Safeguarding
+The production database still contains safeguarding reports, case notes, audit logs, user/session tables and login-attempt records. Logical database-role separation is present, but these tables are in the same Neon project/database and region as the wider VSI application.
+
+The public safeguarding page is not present on the current main branch, but the API route \`POST /api/safeguarding/reports\` remains in the codebase and the production environment includes \`SAFEGUARDING_PUBLIC_DATABASE_URL\`. The route accepts and inserts reports when that variable is configured. This means removing the page alone does not fully suspend intake. This is an urgent residual endpoint to disable before the system is considered suspended. Do not delete existing safeguarding records as part of disabling intake.
+
+## 4. Production hosting and processor register
+
+| Provider/service | Observed purpose | Verified location/configuration | Data exposure and outstanding checks |
+|---|---|---|---|
+| Neon PostgreSQL | Main structured production database | AWS \`eu-west-2\` (London, United Kingdom) | Stores volunteer, recruitment, event, finance, Generosity, data-protection and safeguarding records. The production database schema includes sensitive/high-risk tables. Confirm contract/DPA, backups/PITR location, support access, retention and DPC authorisation. |
+| Vercel Functions | Website/API runtime and form processing | Project default function region \`iad1\` (Washington, D.C., United States) | Personal data is received/validated/processed by application functions before database writes and when records are served. Confirm contractual transfer safeguards, support access, logs and failover behaviour. |
+| Vercel Blob — \`vsi-volunteer-photos\` | Volunteer profile images | Private store, \`cpt1\` (Cape Town, South Africa); 194 objects reported in store metadata | Private access is a useful technical control, but storage remains outside Zambia. Review authenticated read route, cache headers, deletion and backup arrangements. |
+| Vercel Blob — \`vsi-news-media\` | Public news/media assets | Public store, \`cpt1\` (Cape Town, South Africa); 14 objects reported in store metadata | Public objects are intentionally accessible by URL and Vercel CDN delivery is global. Verify image/media consent and remove any asset lacking an appropriate publication basis. |
+| Resend | Transactional verification and notification email | Region not verified in this review | Application code sends names, email addresses, references and verification links/tokens for volunteer, recruitment and Generosity workflows. Obtain DPA, subprocessor list, data-location/transfer information, retention and incident-notification terms. |
+| Cloudflare Turnstile | Anti-bot verification on the Generosity form | Global service; exact processing/retention location not verified | Confirm privacy notice, contractual terms, data processed and international-transfer position. |
+| Google Workspace/Gmail | VSI operational email and correspondence | Account/provider known operationally; data region, admin access, retention and DPA not reviewed here | Email may contain applications, personal correspondence and attachments. Include mailbox access, forwarding, retention, MFA and shared-mailbox governance in the processor assessment. |
+| GitHub | Source-code repository and development workflow | GitHub-hosted service; exact data location not reviewed | No live applicant/volunteer database records were identified in the reviewed repository workflow. Prevent test data, secrets and exported personal records from being committed. |
+| Vercel Web Analytics | Website measurement | Enabled in Vercel project settings | Main-branch root layout loads the Analytics component unconditionally. The current main-branch cookie component is accept-only and is not mounted globally in the root layout. Consent changes are pending separately and are not production until merged/deployed. |
+
+### Important hosting conclusion
+
+The database, both Blob stores and the Vercel function runtime are all outside Zambia. The private Blob store is in Cape Town, the public media store is also in Cape Town, the database is in London, and the default application runtime is in the United States. Logical role separation reduces which application credentials can access records; it does not change the physical data location or create a separate in-country environment.
+
+Vercel documents that Blob stores are regional but their CDN delivery/caching is global. Public media therefore needs a deliberate publication basis and cache/deletion review. The precise locations of backups, Resend, Cloudflare and Google Workspace have not been verified.
+
+## 5. Data-flow summary
+
+1. A visitor submits a form or requests a page through the VSI website.
+2. Vercel's global network receives the request; application functions use the configured \`iad1\` region unless a route overrides it.
+3. API routes validate data and connect to the Neon production database in London using separate least-privilege credentials for several workflows.
+4. Volunteer profile images are stored in the private Cape Town Blob store. Public news/media assets are stored in the public Cape Town Blob store.
+5. Verification emails are sent through Resend. Generosity form submissions also use Cloudflare Turnstile.
+6. Operational correspondence may be handled through VSI's email mailbox.
+7. The public VSI assistant retrieves from fixed, allowlisted public pages and published feeds; the inspected route does not provide visitor access to private database, volunteer, recruitment, finance, admin or safeguarding endpoints.
+
+## 6. Technical safeguards observed
+
+- Separate database credentials/pools exist for volunteer submissions, recruitment submissions, volunteer portal, finance, data-protection administration, safeguarding administration, safeguarding public intake and data-protection public intake.
+- Several public workflows use \`NOBYPASSRLS\` least-privilege roles and narrowly scoped database functions.
+- Volunteer profile photos are uploaded to a private Blob store.
+- Verification codes/tokens and session tokens are represented by hashes in relevant database tables.
+- Admin session records store token hashes, with IP and user-agent hashes for security context.
+- Volunteer/recruitment email verification links are time-limited and single-use according to the application code.
+- The public assistant is constrained to a curated list of published pages and fixed public JSON feeds.
+- Data-protection request, consent, incident and retention-action tables and an admin compliance interface exist.
+
+These are useful technical controls, not proof of full compliance. The actual permissions, RLS policies, processor contracts, access roster, backups, incident drills and deletion workflows still require verification.
+
+## 7. Legal and governance controls to complete
+
+- Confirm DPC registration payment and obtain the certificate before representing VSI as registered.
+- Obtain written DPC guidance on offshore storage and cross-border processing. Section 70 of the Data Protection Act requires personal data to be processed and stored on a server/data centre in Zambia; section 70(3) separately addresses sensitive personal data. Section 71 contains specific conditions for transfers outside Zambia. Do not assume that a generic consent checkbox or the registration application itself authorises the current architecture.
+- Appoint and document a Data Protection Officer (DPO), with reporting to the highest VSI authority.
+- Complete a data protection impact/risk assessment for volunteer, safeguarding, recruitment and other high-risk processing.
+- Put written data-processing agreements and subprocessor controls in place with each relevant provider.
+- Maintain records of processing, purposes, recipients, disclosures, retention and security controls.
+- Establish a breach response process that can meet the Act's 24-hour notification requirement to the Commissioner and notification obligations to affected data subjects.
+- Approve a retention schedule consistent with section 51 and other applicable recordkeeping duties. The previous proposed retention periods are not statutory periods and must not be treated as approved policy until management/legal review.
+- Formalise data-subject request identity checks, assignment, response tracking and evidence of completion.
+- Verify children's-data and guardian-consent controls, particularly the inconsistency between the volunteer form and server route.
+- Confirm separate and valid consent for public photographs, stories and media; do not rely on profile-administration consent as public-media permission.
+
+## 8. Priority remediation register
+
+| Priority | Finding | Required action | Status |
+|---|---|---|---|
+| Critical | Neon production database is in London and contains sensitive/high-risk records | Obtain written DPC advice; plan migration of personal and sensitive records to an appropriate Zambia-based hosting environment, including backups | Open |
+| Critical | Vercel application functions default to Washington, D.C. | Obtain DPC advice on processing/transfer; design an in-country processing path or approved architecture | Open |
+| Critical | Volunteer photo and public media Blob stores are in Cape Town | Assess whether these files are personal data; plan lawful in-country storage or obtain applicable written authorisation; verify global cache behaviour | Open |
+| Critical | Safeguarding intake API remains enabled despite the page being unpublished | Disable public intake route and remove its production public-intake credential after controlled verification; preserve existing records and restricted casework access | Open |
+| High | DPO appointment not evidenced | Appoint internal or external DPO and record role, contact, authority and reporting line | Open |
+| High | Resend, Cloudflare and Google Workspace processing/locations/contracts not fully mapped | Obtain DPAs, subprocessor lists, locations, retention, access and breach terms | Open |
+| High | Volunteer age controls differ between browser form and API | Align UI and server policy; enforce age/guardian requirements server-side | Open |
+| High | Faith, disability, conviction and event accessibility fields need necessity review | Document purpose and lawful basis; make non-essential fields optional or remove them; restrict access | Open |
+| High | Analytics consent is not complete on main branch | Finish and test the consent/preference change in PR #174 before production promotion | Open |
+| High | Retention rules exist but policy periods and operational deletion evidence need review | Approve retention schedule, test each record type, record authorised actions and backup expiry | Open |
+| High | Incident register exists but response readiness is unverified | Assign incident lead/deputy, 24-hour escalation process, notification templates and conduct a tabletop exercise | Open |
+| Medium | Public media and speaker/event contact details may identify people | Verify publication basis/consent and establish takedown/withdrawal process | Open |
+| Medium | Impact statistics can risk re-identification in small cohorts | Apply aggregation and suppression thresholds before publication | Open |
+
+## 9. Retention and deletion
+
+The production database contains \`data_retention_rules\` and \`data_retention_actions\`, and the admin compliance interface supports review and authorised anonymisation/deletion actions. This review did not inspect personal rows or execute retention actions.
+
+Management must approve a record-specific schedule. Under section 51, retention must be tied to the specific purpose and relevance of the data, and the Act includes a minimum one-year post-purpose retention rule unless another period is prescribed. Finance, employment, safeguarding, grant and litigation holds may require separate schedules. Do not bulk-delete existing records to address the hosting issue.
+
+## 10. Evidence limitations and next verification
+
+This is a technical inventory, not a full audit. The following remain unverified:
+
+- DPC application reference, payment, registration certificate and any separate overseas storage/transfer authorisation.
+- DPO appointment and management approval of lawful bases/purposes.
+- Neon backup and point-in-time recovery locations, provider contract and support-access arrangements.
+- Resend, Cloudflare and Google Workspace regions, DPAs, subprocessors and retention.
+- Exact CV attachment upload path/store and deletion route.
+- Production API reachability and safeguarding route disablement.
+- Actual database record counts and whether records remain in any other system, spreadsheets, email inboxes, paper files or personal devices.
+- Access lists and effective grants/RLS policies for every production database role.
+- Full security, accessibility and legal compliance testing.
+
+No live personal record contents or secret credentials were accessed for this assessment.
