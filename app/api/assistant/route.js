@@ -12,6 +12,7 @@ const PAGE_TIMEOUT_MS = 4000;
 // Deliberately curated: the assistant can retrieve only published, public VSI pages.
 // Never accept a URL, path, hostname, or database selector from a visitor.
 const PUBLIC_PAGES = [
+  { path: "/", title: "VSI Homepage" },
   { path: "/discover", title: "About VSI" },
   { path: "/programmes", title: "VSI Programmes" },
   { path: "/partners", title: "VSI Partners" },
@@ -20,6 +21,7 @@ const PUBLIC_PAGES = [
   { path: "/calendar/2027", title: "VSI Activity Calendar 2027" },
   { path: "/elearning", title: "VSI Training and E-learning" },
   { path: "/news", title: "VSI News and Updates" },
+  { path: "/events", title: "VSI Events" },
   { path: "/privacy-policy", title: "VSI Privacy Policy" },
   { path: "/data-protection", title: "VSI Data Protection" },
   { path: "/legal-status", title: "VSI Legal Status" },
