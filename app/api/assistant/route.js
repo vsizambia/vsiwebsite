@@ -22,9 +22,13 @@ const PUBLIC_PAGES = [
   { path: "/elearning", title: "VSI Training and E-learning" },
   { path: "/news", title: "VSI News and Updates" },
   { path: "/events", title: "VSI Events" },
+  { path: "/target-audience", title: "VSI Target Audience" },
+  { path: "/impact", title: "VSI Impact and Evidence" },
+  { path: "/generosity", title: "VSI Generosity and Giving" },
+  { path: "/recruitment", title: "VSI Recruitment and Opportunities" },
+  { path: "/data-protection", title: "VSI Data Protection and Legal Framework" },
+  { path: "/data-rights", title: "VSI Data Rights" },
   { path: "/privacy-policy", title: "VSI Privacy Policy" },
-  { path: "/data-protection", title: "VSI Data Protection" },
-  { path: "/legal-status", title: "VSI Legal Status" },
 ];
 
 const STOP_WORDS = new Set([
@@ -204,46 +208,60 @@ function termsFor(question) {
   )].slice(0, 12);
 }
 
+function pagePriority(path, question) {
+  const q = question.toLowerCase();
+  const rules = [
+    ["/partners", /partner|collaborat|stakeholder|institutional relationship/],
+    ["/programmes", /program|project|pillar|ovc|mental|suicide|environment|clean.?green|substance|drug|civic|national values|financial crime|money laundering|terrorist financ/],
+    ["/discover", /vision|mission|objective|purpose|about|what is vsi|who is vsi|membership|member/],
+    ["/team", /team|staff|secretariat|founder|director|leadership|who leads/],
+    ["/volunteer", /volunteer|volunteering|eligib|duties|responsibilit|code of conduct/],
+    ["/recruitment", /recruit|vacan|job|career|employment|consultant|opportunit|apply for a job/],
+    ["/target-audience", /target|audience|beneficiar|who.*serve|who.*work with/],
+    ["/impact", /impact|evidence|results|reach|beneficiar|sdg|agenda 2063/],
+    ["/generosity", /donat|donation|give|giving|generosity|pledge|contribut.*item/],
+    ["/calendar/2027", /calendar|schedule|activity date|2027 activit|when.*activit/],
+    ["/elearning", /training|learn|course|module|e-learning|elearning|orientation/],
+    ["/news", /news|article|story|announcement|update/],
+    ["/events", /event|conference|workshop|dialogue|upcoming/],
+    ["/data-protection", /legal status|registered|registration|ngo|privacy|data protect|personal data|law/],
+    ["/data-rights", /access my data|correct.*data|delete.*data|withdraw.*consent|data rights/],
+    ["/privacy-policy", /privacy|cookies|personal information/],
+  ];
+  return rules.reduce((score, [candidate, pattern]) => score + (candidate === path && pattern.test(q) ? 12 : 0), 0);
+}
+
 function findRelevantContent(question, pages) {
   const terms = termsFor(question);
-  if (!terms.length) return [];
-
   const normalizedQuestion = question.toLowerCase();
   const partnerPage = pages.find((page) => page?.path === "/partners");
-  if (
-    partnerPage?.partnerGroups?.length &&
-    /partner|collaborat/i.test(normalizedQuestion) &&
-    /who|which|list|name|organisation|organization|institution/i.test(normalizedQuestion)
-  ) {
-    const register = partnerPage.partnerGroups
-      .map((group) => `${group.label.toUpperCase()}\n${group.names.map((name) => `• ${name}`).join("\n")}`)
-      .join("\n\n");
-    return [{
-      title: partnerPage.title,
-      url: partnerPage.url,
-      text: `The published partnership register lists:\n\n${register}`,
-      score: 100,
-    }];
+
+  if (partnerPage && /partner|partnership|collaborat|stakeholder/i.test(normalizedQuestion)) {
+    if (partnerPage.partnerGroups?.length) {
+      const register = partnerPage.partnerGroups
+        .map((group) => `${group.label.toUpperCase()}\n${group.names.map((name) => `• ${name}`).join("\n")}`)
+        .join("\n\n");
+      return [{
+        title: partnerPage.title,
+        url: partnerPage.url,
+        text: `VSI’s published partnership register groups its partners as follows:\n\n${register}\n\nThe register also describes each partner’s type of support and partnership commencement date.`,
+        score: 100,
+      }];
+    }
   }
 
+  if (!terms.length) return [];
   const ranked = [];
   for (const page of pages.filter(Boolean)) {
-    const pageHint = page.path === "/partners" && /partner|collaborat/i.test(normalizedQuestion)
-      ? 5
-      : page.path === "/programmes" && /program|project|pillar/i.test(normalizedQuestion)
-        ? 5
-        : page.path === "/discover" && /vision|mission|about|who is vsi/i.test(normalizedQuestion)
-          ? 5
-          : 0;
-
     const sourceSegments = page.path === "/partners" && page.partnerGroups?.length
       ? page.partnerGroups.flatMap((group) => group.names)
       : page.segments;
+    const hint = pagePriority(page.path, question);
     for (const segment of sourceSegments) {
       const lower = segment.toLowerCase();
       const hits = terms.reduce((count, term) => count + (lower.includes(term) ? 1 : 0), 0);
-      if (!hits && !pageHint) continue;
-      ranked.push({ title: page.title, url: page.url, text: segment, score: hits * 3 + pageHint });
+      if (!hits && !hint) continue;
+      ranked.push({ title: page.title, url: page.url, text: segment, score: hits * 3 + hint });
     }
   }
 
@@ -252,7 +270,7 @@ function findRelevantContent(question, pages) {
     const key = item.url + "|" + item.text.slice(0, 120);
     if (!unique.has(key)) unique.set(key, item);
   }
-  return [...unique.values()].slice(0, 4);
+  return [...unique.values()].slice(0, 5);
 }
 
 async function answerQuestion(question) {
@@ -271,6 +289,22 @@ async function answerQuestion(question) {
 
   if (/membership|become a member|join vsi/i.test(normalized)) {
     return "VSI membership is open to individuals who are at least 18 years old and currently reside in the Republic of Zambia, as well as eligible institutions based or operating in Zambia. Membership is voluntary and subject to VSI’s membership procedures.\n\nLearn more: https://www.vsizambia.org/discover.";
+  }
+
+  if (/contact|phone number|telephone|email address|where.*located|address|how.*reach/i.test(normalized)) {
+    return "You can contact Visionary Students Initiative (VSI) through the Secretariat:\n\nEmail: vsizambia@gmail.com\nTelephone / WhatsApp: +260 968 623 786\nOffice: Plot No. 9173, Ben Bella Road, Peace Embassy, Lusaka, Zambia.\n\nWebsite: https://www.vsizambia.org";
+  }
+
+  if (/facebook|instagram|youtube|linkedin|social media|social pages/i.test(normalized)) {
+    return "You can follow VSI through its official public channels:\n\nFacebook: https://web.facebook.com/vsizambia\nInstagram: https://www.instagram.com/vsizambia\nYouTube: https://www.youtube.com/@vsizambia\nLinkedIn: https://www.linkedin.com/in/visionary-students-initiative-vsi-0a4472382/";
+  }
+
+  if (/volunteer.*(record|profile|id|hours|application status)|application status|my application|my volunteer|volunteer database|list of volunteers|volunteer personal/i.test(normalized)) {
+    return "I can explain VSI’s public volunteering requirements and processes, but I cannot access or disclose volunteer profiles, application status, volunteer IDs, personal details, service records or internal databases. Please use the official volunteer portal or contact the Secretariat for account-specific assistance: https://www.vsizambia.org/volunteer";
+  }
+
+  if (/recruitment.*(application|status)|my recruitment application|candidate list|applicant list|shortlist|interview result/i.test(normalized)) {
+    return "I can share publicly advertised VSI opportunities and general recruitment guidance, but I cannot access or disclose candidate applications, shortlist decisions, interview records or recruitment dashboard information. Visit https://www.vsizambia.org/recruitment for published opportunities or contact vsizambia@gmail.com.";
   }
 
   const pages = await Promise.all(PUBLIC_PAGES.map(fetchPublicPage));
