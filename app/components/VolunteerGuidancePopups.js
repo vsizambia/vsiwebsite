@@ -5,13 +5,13 @@ import { useEffect, useState } from "react";
 const guidance = {
   eligibility: {
     title: "Eligibility and Selection Criteria",
-    intro: "VSI welcomes people who are willing to contribute their time, skills and ideas to meaningful student and community development.",
+    intro: "VSI volunteer opportunities are open to applicants who are at least 18 years old and currently reside in Zambia. Applicants must meet the requirements below before applying.",
     sections: [
-      ["Who may apply", "Students, young people and other interested individuals with a genuine commitment to service may apply. Applicants should be able to participate responsibly in the activities for which they are considered."],
+      ["Minimum age and residence", "Applicants must be at least 18 years old on the date they apply and must currently reside in the Republic of Zambia. This requirement applies regardless of nationality. Applications from people who are under 18 or who currently reside outside Zambia are not eligible."],
       ["What VSI looks for", "Applicants should demonstrate integrity, respect for others, willingness to learn, reliability, teamwork and an interest in VSI’s mission and programmes. Relevant skills, experience and availability may be considered depending on the role."],
       ["Selection process", "Applications are reviewed against the needs of the programme or assignment. VSI may contact applicants for clarification, an interview or further assessment. Selection is subject to role suitability, available opportunities and any applicable safeguarding checks."],
       ["Placement and participation", "Successful applicants will receive information about their role, reporting arrangements and expectations. Being registered or applying does not guarantee selection for every activity."],
-      ["Safeguarding", "Additional consent, supervision or safeguarding requirements may apply depending on an applicant’s age, the assignment and the people they will work with."]
+      ["Safeguarding", "All volunteers must complete the applicable induction and comply with VSI safeguarding requirements. Additional screening, training or role-specific safeguards may apply depending on the assignment and the people they will work with."]
     ]
   },
   conduct: {
