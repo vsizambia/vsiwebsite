@@ -1,4 +1,4 @@
-.vsi-assistant-root{position:fixed;right:24px;bottom:24px;z-index:1200;font-family:inherit;color:#18324b}
+.vsi-assistant-root{position:fixed;right:24px;bottom:104px;z-index:1200;font-family:inherit;color:#18324b}
 .vsi-assistant-launcher{display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:#094074;color:#fff;padding:13px 19px;box-shadow:0 8px 28px #071d3580;font:600 14px inherit;cursor:pointer}
 .vsi-assistant-launcher:hover{background:#003566}
 .vsi-assistant-launcher-mark,.vsi-assistant-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffc300;color:#094074;font-size:11px;font-weight:900;letter-spacing:.3px}
