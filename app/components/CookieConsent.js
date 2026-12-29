@@ -1,35 +1,84 @@
 "use client";
 
-import {useEffect,useState} from "react";
+import { useEffect, useState } from "react";
+import { Analytics } from "@vercel/analytics/next";
 import styles from "./CookieConsent.module.css";
 
-const STORAGE_KEY = "vsi-cookie-consent";
+const STORAGE_KEY = "vsi-privacy-preferences";
 
-export default function CookieConsent(){
-  const [visible,setVisible]=useState(false);
+export default function CookieConsent() {
+  const [choice, setChoice] = useState(null);
+  const [showPreferences, setShowPreferences] = useState(false);
 
-  useEffect(()=>{
-    try{setVisible(localStorage.getItem(STORAGE_KEY)!=="accepted");}
-    catch{setVisible(true);}
-  },[]);
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === "analytics" || saved === "essential") {
+        setChoice(saved);
+      } else if (saved === "accepted") {
+        // Respect the earlier affirmative choice made through the previous notice.
+        setChoice("analytics");
+        localStorage.setItem(STORAGE_KEY, "analytics");
+      }
+    } catch {
+      // If browser storage is unavailable, optional analytics remains disabled.
+    }
 
-  function accept(){
-    try{localStorage.setItem(STORAGE_KEY,"accepted");}catch{}
-    setVisible(false);
+    const openPreferences = () => setShowPreferences(true);
+    window.addEventListener("vsi:open-privacy-settings", openPreferences);
+    return () => window.removeEventListener("vsi:open-privacy-settings", openPreferences);
+  }, []);
+
+  function savePreference(nextChoice) {
+    try {
+      localStorage.setItem(STORAGE_KEY, nextChoice);
+    } catch {
+      // The choice still applies for this page view; analytics is enabled only
+      // after an explicit action by the visitor.
+    }
+    setChoice(nextChoice);
+    setShowPreferences(false);
   }
 
-  if(!visible)return null;
+  const shouldShowNotice = choice === null || showPreferences;
 
-  return <aside className={styles.banner} role="dialog" aria-label="Cookie and privacy notice">
-    <div className={styles.content}>
-      <div>
-        <strong>Cookies &amp; privacy</strong>
-        <p>VSI uses essential technologies to keep the website secure and working properly. We may also use optional technologies where enabled to understand website use and improve our services. Read our <a href="/privacy-policy">Privacy Policy</a> and <a href="/data-protection">Data Protection</a> information.</p>
-      </div>
-      <div className={styles.actions}>
-        <a className={styles.link} href="/privacy-policy">Privacy Policy</a>
-        <button type="button" onClick={accept}>Accept</button>
-      </div>
-    </div>
-  </aside>;
+  return (
+    <>
+      {choice === "analytics" && <Analytics />}
+      {shouldShowNotice ? (
+        <aside className={styles.banner} role="region" aria-label="Privacy preferences">
+          <div className={styles.content}>
+            <div className={styles.copy}>
+              <strong>Privacy preferences</strong>
+              <p>
+                VSI uses essential technologies for website security and functionality.
+                With your permission, we also use privacy-focused, cookieless Vercel
+                Analytics to understand general website use. You can choose essential
+                technologies only, or allow analytics. Read our{" "}
+                <a href="/privacy-policy">Privacy Policy</a> and{" "}
+                <a href="/data-protection">Data Protection information</a>.
+              </p>
+            </div>
+            <div className={styles.actions}>
+              <button type="button" className={styles.secondary} onClick={() => savePreference("essential")}>
+                Essential only
+              </button>
+              <button type="button" className={styles.primary} onClick={() => savePreference("analytics")}>
+                Allow analytics
+              </button>
+            </div>
+          </div>
+        </aside>
+      ) : (
+        <button
+          type="button"
+          className={styles.settings}
+          onClick={() => setShowPreferences(true)}
+          aria-label="Open privacy preferences"
+        >
+          Privacy settings
+        </button>
+      )}
+    </>
+  );
 }
