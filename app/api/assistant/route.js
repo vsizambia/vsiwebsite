@@ -130,7 +130,11 @@ function extractPartnerRegister(html) {
     }
     const cells = [...row.matchAll(/<td\\b[^>]*>([\\s\\S]*?)<\\/td>/gi)]
       .map((match) => htmlFragmentToText(match[1]));
-    if (cells.length >= 2 && cells[0] && current) current.names.push(cells[0]);
+    if (cells.length >= 2 && cells[0] && current) {
+      const support = cells[1] ? ` — Support: ${cells[1]}` : "";
+      const commencement = cells[2] ? ` — Commencement: ${cells[2]}` : "";
+      current.names.push(`${cells[0]}${support}${commencement}`);
+    }
   }
   return groups.filter((group) => group.names.length);
 }
@@ -224,8 +228,8 @@ function pagePriority(path, question) {
     ["/discover", /vision|mission|objective|purpose|about|what is vsi|who is vsi|who are you|what do you do|membership|member|join vsi|core value|principle|what.*stand for|full name|full form|meaning of vsi/],
     ["/team", /team|staff|secretariat|founder|director|leadership|who leads/],
     ["/volunteer", /volunteer|volunteering|eligib|duties|responsibilit|code of conduct/],
-    ["/recruitment", /recruit|vacan|job|career|employment|consultant|opportunit|apply for a job/],
-    ["/target-audience", /target|audience|beneficiar|who.*serve|who.*work with/],
+    ["/recruitment", /recruit|vacan|job|career|employment|consultant|opportunit|intern|apply for a job/],
+    ["/target-audience", /target|audience|beneficiar|who.*serve|who.*work with|who.*help|who.*benefit|where.*work|where.*operate|across zambia/],
     ["/impact", /impact|evidence|results|reach|beneficiar|sdg|agenda 2063/],
     ["/generosity", /donat|donation|give|giving|generosity|pledge|contribut.*item|support vsi|help vsi/],
     ["/calendar/2027", /calendar|schedule|activity date|activit|2027 activit|when.*activit/],
@@ -283,7 +287,7 @@ function findRelevantContent(question, pages) {
 
 async function answerQuestion(question) {
   const normalized = question.toLowerCase();
-  const asksAboutJoining = /volunteer|volunteering|membership|member|eligib|join vsi|apply to/i.test(normalized);
+  const asksAboutJoining = /volunteer|volunteering|membership|member|eligib|join|apply to/i.test(normalized);
   const ageMatch = normalized.match(/\b(?:i am|i'm|im|am|aged|age is|age of|at age|at|my (?:child|son|daughter) is)\s*(\d{1,2})\b/) || normalized.match(/\b(\d{1,2})\s*(?:years? old|yrs? old)\b/);
   const statedAge = ageMatch ? Number(ageMatch[1]) : null;
 
