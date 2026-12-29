@@ -258,7 +258,7 @@ function findRelevantContent(question, pages) {
 async function answerQuestion(question) {
   const normalized = question.toLowerCase();
   const asksAboutJoining = /volunteer|volunteering|membership|member|eligib|join vsi|apply to/i.test(normalized);
-  const ageMatch = normalized.match(/\b(?:i am|i'm|im|aged|age is|age of|my (?:child|son|daughter) is)\s*(\d{1,2})\b/);
+  const ageMatch = normalized.match(/\b(?:i am|i'm|im|am|aged|age is|age of|my (?:child|son|daughter) is)\s*(\d{1,2})\b/) || normalized.match(/\b(\d{1,2})\s*(?:years? old|yrs? old)\b/);
   const statedAge = ageMatch ? Number(ageMatch[1]) : null;
 
   if (asksAboutJoining && statedAge !== null && statedAge < 18) {
