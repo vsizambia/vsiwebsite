@@ -588,3 +588,25 @@
 .managedVolunteerList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0;padding:0;list-style:none}
 .managedVolunteerList li{min-width:0;padding:12px 14px;border:1px solid #dce6ee;border-radius:10px;background:#fbfdff;color:#193c54;font-size:13px;font-weight:750;line-height:1.45;overflow-wrap:anywhere}
 @media(max-width:600px){.managedVolunteersPanel{padding:18px 15px}.managedVolunteersPanel .panelHeading{align-items:flex-start}.managedVolunteerList{grid-template-columns:1fr;gap:8px}.managedVolunteerList li{padding:11px 12px}}
+
+
+/* My Duties: shared volunteer expectations and assignment context. */
+.dutiesPanel{max-width:1180px}
+.dutiesAssignment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.dutiesAssignment>div{min-width:0;padding:15px 16px;border:1px solid #dce6ee;border-radius:12px;background:#f7fafc}
+.dutiesAssignment span{display:block;margin-bottom:6px;color:#718493;font-size:9px;font-weight:900;letter-spacing:.07em}
+.dutiesAssignment strong{display:block;color:#0b3052;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.dutiesIntro{margin:0 0 17px;padding:18px 19px;border-left:4px solid #ffc300;border-radius:10px;background:#f3f7fb}
+.dutiesIntro strong{color:#0b3052;font-size:15px}
+.dutiesIntro p{margin:7px 0 0;color:#526d80;font-size:13px;line-height:1.7}
+.dutiesGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.dutyCard{display:flex;align-items:flex-start;gap:13px;min-width:0;padding:17px;border:1px solid #dce6ee;border-radius:13px;background:#fff;box-shadow:0 4px 14px rgba(11,48,82,.035)}
+.dutyNumber{display:grid;place-items:center;flex:0 0 35px;width:35px;height:35px;border-radius:10px;background:#eaf1f8;color:#094074;font-size:11px;font-weight:950}
+.dutyCard h3{margin:1px 0 6px;color:#0b3052;font-size:14px;line-height:1.4}
+.dutyCard p{margin:0;color:#526d80;font-size:12px;line-height:1.7}
+.dutiesBottom{margin-top:17px;padding:19px;border:1px solid #dce6ee;border-radius:13px;background:#fbfdff}
+.dutiesBottom h3{margin:0 0 9px;color:#0b3052;font-size:15px}
+.dutiesBottom ul{margin:0;padding-left:19px;color:#526d80;font-size:12px;line-height:1.8}
+.dutiesBottom>p{margin:14px 0 0;padding-top:12px;border-top:1px solid #e5edf2;color:#526d80;font-size:12px}
+.dutiesBottom>p strong{color:#0b3052}
+@media(max-width:700px){.dutiesAssignment{grid-template-columns:1fr}.dutiesGrid{grid-template-columns:1fr}.dutyCard{padding:14px}.dutiesBottom{padding:15px}}

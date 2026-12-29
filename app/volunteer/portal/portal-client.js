@@ -208,6 +208,7 @@ export default function VolunteerPortalClient() {
             <button className={tab==="service"?styles.activeTab:""} onClick={()=>setTab("service")}>Service & development</button>
             <button className={tab==="finance"?styles.activeTab:""} onClick={()=>setTab("finance")}>Contribution statement</button>
             <button className={tab==="records"?styles.activeTab:""} onClick={()=>setTab("records")}>Finance records</button>
+            <button className={tab==="duties"?styles.activeTab:""} onClick={()=>setTab("duties")}>My Duties</button>
             <a className={styles.activeTab} href="/activities/submit">Submit activity</a>
           </nav>
         </div>
@@ -280,6 +281,51 @@ export default function VolunteerPortalClient() {
             </section>
           )}
           </>
+        ) : tab==="duties" ? (
+          <section ref={sectionContentRef} className={`${styles.panel} ${styles.sectionContent} ${styles.dutiesPanel}`}>
+            <div className={styles.panelHeading}>
+              <div>
+                <div className={styles.eyebrow}>VOLUNTEER RESPONSIBILITIES · VSI</div>
+                <h2>My Duties</h2>
+                <p className={styles.muted}>Your shared responsibilities as a VSI volunteer, together with the assignment details currently recorded on your profile.</p>
+              </div>
+            </div>
+            <div className={styles.dutiesAssignment}>
+              <div><span>YOUR DIRECTORATE</span><strong>{volunteer?.directorate || "To be confirmed by VSI"}</strong></div>
+              <div><span>PROGRAMME / PROJECT</span><strong>{[listValue(volunteer?.programme),listValue(volunteer?.project)].filter(v=>v!=="—").join(" · ") || "To be confirmed by VSI"}</strong></div>
+              <div><span>ACTIVITY / ROLE</span><strong>{listValue(volunteer?.activity)==="—" ? "As assigned by your supervisor" : listValue(volunteer?.activity)}</strong></div>
+            </div>
+            <div className={styles.dutiesIntro}><strong>Our shared commitment</strong><p>As a VSI volunteer, you help advance the organisation’s mission through responsible service, teamwork and positive contribution to students and communities. The duties below apply to every volunteer, regardless of programme or area of service.</p></div>
+            <div className={styles.dutiesGrid}>
+              {[
+                ["Serve with integrity and respect","Act honestly, respectfully and professionally when representing VSI. Treat students, colleagues, partners and community members with dignity, fairness and courtesy."],
+                ["Carry out assigned tasks","Understand the purpose of each assignment, follow reasonable instructions from your supervisor and complete agreed tasks carefully and on time."],
+                ["Be reliable and communicate","Attend agreed activities punctually, give reasonable notice when unavailable, respond to official communication and keep your supervisor informed of progress or challenges."],
+                ["Protect children and vulnerable people","Follow VSI safeguarding guidance, maintain appropriate boundaries, respect confidentiality and report safeguarding concerns promptly through the approved VSI reporting channels."],
+                ["Respect confidentiality and privacy","Handle personal, organisational and partner information responsibly. Do not disclose, copy, publish or use confidential information without proper authorisation."],
+                ["Promote safety and wellbeing","Follow activity safety instructions, identify and report risks, use resources responsibly and avoid conduct that could expose others or VSI to harm."],
+                ["Work collaboratively","Cooperate with fellow volunteers, staff, partners and community structures. Respect diversity, avoid discrimination and help create an inclusive environment."],
+                ["Keep accurate records","Maintain honest records of attendance, tasks and service activities. Submit activity reports through the VSI portal and provide accurate information for verification."],
+                ["Represent VSI responsibly","Use VSI’s name, logo, platforms and resources only for authorised purposes. Do not make commitments, speak on behalf of VSI or publish official statements without approval."],
+                ["Learn and improve","Participate in relevant induction, training, briefings and feedback sessions. Apply what you learn and seek guidance whenever an assignment is unclear."]
+              ].map(([heading,body],index)=>(
+                <article className={styles.dutyCard} key={heading}>
+                  <span className={styles.dutyNumber}>{String(index+1).padStart(2,"0")}</span>
+                  <div><h3>{heading}</h3><p>{body}</p></div>
+                </article>
+              ))}
+            </div>
+            <div className={styles.dutiesBottom}>
+              <h3>Important expectations</h3>
+              <ul>
+                <li>Follow the VSI Constitution, Human Resources Manual, policies, procedures and Volunteer Code of Conduct.</li>
+                <li>Only undertake activities within the scope of your assignment, skills and authorisation.</li>
+                <li>Raise questions, conflicts of interest, misconduct, safety issues or concerns with your designated supervisor or the appropriate VSI office.</li>
+                <li>These shared duties do not replace the specific instructions or deliverables given for your programme, project or role.</li>
+              </ul>
+              <p>Your supervisor: <strong>{volunteer?.line_manager_name || "Contact VSI to confirm your supervisor"}</strong>{volunteer?.line_manager_title ? ` · ${volunteer.line_manager_title}` : ""}</p>
+            </div>
+          </section>
         ) : tab==="finance" ? (
           <section ref={sectionContentRef} className={`${styles.panel} ${styles.sectionContent}`}>
             <div className={styles.statementHeading}><div><div className={styles.eyebrow}>CONTRIBUTION STATEMENT · READ ONLY</div><h2>Membership contributions</h2><p>Expected contributions start in the month your application was submitted and run through the current calendar month.</p></div><button className={styles.refresh} onClick={()=>{setPhase("loading");loadPortal().then(()=>setTab("finance")).catch(()=>setPhase("portal"));}}>Refresh statement</button></div>
