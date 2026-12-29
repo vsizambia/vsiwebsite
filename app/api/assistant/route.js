@@ -110,18 +110,26 @@ function htmlFragmentToText(fragment) {
 }
 
 function extractPartnerRegister(html) {
-  const table = html.match(/<table\b[^>]*class=["'][^"']*vsi-partners-table[^"']*["'][^>]*>([\s\S]*?)<\/table>/i)?.[1];
+  const tables = [...html.matchAll(/<table\\b[^>]*>([\\s\\S]*?)<\\/table>/gi)];
+  const table = tables.find((match) =>
+    /vsi-partners-table/i.test(match[0]) ||
+    (/STATE ACTORS/i.test(match[1]) && /NON-STATE ACTORS/i.test(match[1]))
+  )?.[1];
   if (!table) return [];
+
   const groups = [];
   let current = null;
-  for (const [, row] of table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
-    const groupLabel = htmlFragmentToText(row.match(/<th\b[^>]*>([\s\S]*?)<\/th>/i)?.[1] || "");
+  for (const [, row] of table.matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)) {
+    const headerCells = [...row.matchAll(/<th\\b[^>]*>([\\s\\S]*?)<\\/th>/gi)]
+      .map((match) => htmlFragmentToText(match[1]));
+    const groupLabel = headerCells.join(" ").trim();
     if (/^(state actors|non-state actors)$/i.test(groupLabel)) {
       current = { label: groupLabel, names: [] };
       groups.push(current);
       continue;
     }
-    const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map((match) => htmlFragmentToText(match[1]));
+    const cells = [...row.matchAll(/<td\\b[^>]*>([\\s\\S]*?)<\\/td>/gi)]
+      .map((match) => htmlFragmentToText(match[1]));
     if (cells.length >= 2 && cells[0] && current) current.names.push(cells[0]);
   }
   return groups.filter((group) => group.names.length);
@@ -213,7 +221,7 @@ function pagePriority(path, question) {
   const rules = [
     ["/partners", /partner|collaborat|stakeholder|institutional relationship/],
     ["/programmes", /program|project|pillar|ovc|mental|suicide|environment|clean.?green|substance|drug|civic|national values|financial crime|money laundering|terrorist financ/],
-    ["/discover", /vision|mission|objective|purpose|about|what is vsi|who is vsi|membership|member/],
+    ["/discover", /vision|mission|objective|purpose|about|what is vsi|who is vsi|membership|member|core value|principle|what.*stand for|full name|meaning of vsi/],
     ["/team", /team|staff|secretariat|founder|director|leadership|who leads/],
     ["/volunteer", /volunteer|volunteering|eligib|duties|responsibilit|code of conduct/],
     ["/recruitment", /recruit|vacan|job|career|employment|consultant|opportunit|apply for a job/],
