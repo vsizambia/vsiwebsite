@@ -98,24 +98,24 @@ function htmlToSegments(html) {
 
 function htmlFragmentToText(fragment) {
   const text = fragment
-    .replace(/<(script|style|noscript|svg)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi, " ")
+    .replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ")
     .replace(/<[^>]+>/g, " ");
-  return decodeHtml(text).replace(/\\s+/g, " ").trim();
+  return decodeHtml(text).replace(/\s+/g, " ").trim();
 }
 
 function extractPartnerRegister(html) {
-  const table = html.match(/<table\\b[^>]*class=["'][^"']*vsi-partners-table[^"']*["'][^>]*>([\\s\\S]*?)<\\/table>/i)?.[1];
+  const table = html.match(/<table\b[^>]*class=["'][^"']*vsi-partners-table[^"']*["'][^>]*>([\s\S]*?)<\/table>/i)?.[1];
   if (!table) return [];
   const groups = [];
   let current = null;
-  for (const [, row] of table.matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)) {
-    const groupLabel = htmlFragmentToText(row.match(/<th\\b[^>]*>([\\s\\S]*?)<\\/th>/i)?.[1] || "");
+  for (const [, row] of table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const groupLabel = htmlFragmentToText(row.match(/<th\b[^>]*>([\s\S]*?)<\/th>/i)?.[1] || "");
     if (/^(state actors|non-state actors)$/i.test(groupLabel)) {
       current = { label: groupLabel, names: [] };
       groups.push(current);
       continue;
     }
-    const cells = [...row.matchAll(/<td\\b[^>]*>([\\s\\S]*?)<\\/td>/gi)].map((match) => htmlFragmentToText(match[1]));
+    const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map((match) => htmlFragmentToText(match[1]));
     if (cells.length >= 2 && cells[0] && current) current.names.push(cells[0]);
   }
   return groups.filter((group) => group.names.length);
