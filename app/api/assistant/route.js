@@ -275,20 +275,21 @@ export async function POST(request) {
       return jsonError("Request not allowed.", 403);
     }
 
+    // The browser chat uses same-origin POST requests, which include Origin.
+    // Reject absent Origin as well as malformed or cross-origin requests.
     const origin = request.headers.get("origin");
-    if (origin) {
-      let parsedOrigin;
-      try {
-        parsedOrigin = new URL(origin);
-      } catch {
-        return jsonError("Request not allowed.", 403);
-      }
-      if (
-        parsedOrigin.protocol !== "https:" ||
-        parsedOrigin.host.toLowerCase() !== host ||
-        !allowedHosts.has(parsedOrigin.hostname.toLowerCase())
-      ) return jsonError("Request not allowed.", 403);
+    if (!origin) return jsonError("Request not allowed.", 403);
+    let parsedOrigin;
+    try {
+      parsedOrigin = new URL(origin);
+    } catch {
+      return jsonError("Request not allowed.", 403);
     }
+    if (
+      parsedOrigin.protocol !== "https:" ||
+      parsedOrigin.host.toLowerCase() !== host ||
+      !allowedHosts.has(parsedOrigin.hostname.toLowerCase())
+    ) return jsonError("Request not allowed.", 403);
 
     if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
       return jsonError("Unsupported request format.", 415);
