@@ -57,7 +57,7 @@ The event registration API requires a disability/accessibility field. Confirm th
 ### Safeguarding
 The production database still contains safeguarding reports, case notes, audit logs, user/session tables and login-attempt records. Logical database-role separation is present, but these tables are in the same Neon project/database and region as the wider VSI application.
 
-The public safeguarding page is not present on the current main branch, but the API route \`POST /api/safeguarding/reports\` remains in the codebase and the production environment includes \`SAFEGUARDING_PUBLIC_DATABASE_URL\`. The route accepts and inserts reports when that variable is configured. This means removing the page alone does not fully suspend intake. This is an urgent residual endpoint to disable before the system is considered suspended. Do not delete existing safeguarding records as part of disabling intake.
+The public safeguarding page is absent from the current main branch. The API implementation and \`SAFEGUARDING_PUBLIC_DATABASE_URL\` remain in the codebase/environment, but current production \`middleware.js\` explicitly returns HTTP 404 for \`/api/safeguarding\` and all child paths, so public requests are already blocked at the middleware layer. This review did not establish that production submissions were being accepted. This PR adds a route-level HTTP 404 guard to \`POST /api/safeguarding/reports\` as defence in depth; that additional guard is not in production until merged and deployed. Existing safeguarding records and restricted casework access are not modified.
 
 ## 4. Production hosting and processor register
 
@@ -123,7 +123,7 @@ These are useful technical controls, not proof of full compliance. The actual pe
 | Critical | Neon production database is in London and contains sensitive/high-risk records | Obtain written DPC advice; plan migration of personal and sensitive records to an appropriate Zambia-based hosting environment, including backups | Open |
 | Critical | Vercel application functions default to Washington, D.C. | Obtain DPC advice on processing/transfer; design an in-country processing path or approved architecture | Open |
 | Critical | Volunteer photo and public media Blob stores are in Cape Town | Assess whether these files are personal data; plan lawful in-country storage or obtain applicable written authorisation; verify global cache behaviour | Open |
-| Critical | Safeguarding intake API remains enabled despite the page being unpublished | Disable public intake route and remove its production public-intake credential after controlled verification; preserve existing records and restricted casework access | Open |
+| High | Safeguarding public intake code and its dedicated credential remain configured, although middleware currently blocks public requests with HTTP 404 | Add route-level 404 defence in depth; after deployment, verify public route denial and then consider removing only the public-intake credential after checking no internal dependency; preserve existing records and restricted casework access | In PR #175 |
 | High | DPO appointment not evidenced | Appoint internal or external DPO and record role, contact, authority and reporting line | Open |
 | High | Resend, Cloudflare and Google Workspace processing/locations/contracts not fully mapped | Obtain DPAs, subprocessor lists, locations, retention, access and breach terms | Open |
 | High | Volunteer age controls differ between browser form and API | Align UI and server policy; enforce age/guardian requirements server-side | Open |
