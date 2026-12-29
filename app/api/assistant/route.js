@@ -1,89 +1,282 @@
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-const answers = [
-  {
-    test: /\b(who are you|what is vsi|about vsi|organisation|organization)\b/i,
-    reply: "Visionary Students Initiative (VSI) is a Zambian youth-led organisation working to place students and young people at the centre of national development through advocacy, leadership, research, innovation and community engagement. Explore the website: https://www.vsizambia.org/discover",
-  },
-  {
-    test: /\b(vision|mission|purpose|mandate|objective|aim)\b/i,
-    reply: "You can read VSI’s published vision, mission and organisational direction on the Discover VSI page: https://www.vsizambia.org/discover. I’ll avoid paraphrasing details that are not confirmed in the information available to me.",
-  },
-  {
-    test: /\b(programme|program|project|pillar|areas of work|what does vsi do)\b/i,
-    reply: "VSI’s public programme areas include education and support for orphans and vulnerable children (OVC); environmental action; mental health and suicide prevention; substance-use prevention; civic education and national values; and countering financial crimes, including financial terrorism and anti-money-laundering awareness. Details: https://www.vsizambia.org/programmes",
-  },
-  {
-    test: /\b(volunteer|volunteering|join|joining|serve with|volunteer application|apply to volunteer)\b/i,
-    reply: "To explore volunteering with VSI, visit https://www.vsizambia.org/volunteer. The official volunteer application form is available at https://www.vsizambia.org/volunteer/apply. Please use the official form for applications; this chat cannot register you or change volunteer records.",
-  },
-  {
-    test: /\b(recruit|recruitment|vacanc|job|employment|career|content creator|programmes officer|programs officer)\b/i,
-    reply: "For recruitment information, please check VSI’s official website and published notices. I cannot confirm whether a particular position is currently open or check an application. You can contact the secretariat at vsizambia@gmail.com or +260 968 623 786.",
-  },
-  {
-    test: /\b(calendar|event|activity|schedule|when is|2027)\b/i,
-    reply: "VSI’s published activity calendar is available here: https://www.vsizambia.org/calendar/2027. Please check the calendar page for the latest published activity details.",
-  },
-  {
-    test: /\b(training|on-campus|elearning|e-learning|course|learn|module)\b/i,
-    reply: "VSI’s on-campus training and learning resources are available at https://www.vsizambia.org/elearning. Please refer to that page for the modules and programme information currently published.",
-  },
-  {
-    test: /\b(partner|partnership|collaborat|work with vsi|organisation interested|organization interested)\b/i,
-    reply: "Thank you for your interest in working with VSI. You can view the public partnership information at https://www.vsizambia.org/partners. For a partnership enquiry, contact the secretariat at vsizambia@gmail.com.",
-  },
-  {
-    test: /\b(news|article|update|announcement|press|media)\b/i,
-    reply: "You can find VSI’s published news and updates at https://www.vsizambia.org/news.",
-  },
-  {
-    test: /\b(contact|email|phone|telephone|call|address|office|where are you|visit)\b/i,
-    reply: "You can contact the VSI secretariat by email at vsizambia@gmail.com or by phone at +260 968 623 786. Office address: Plot No. 9173, Ben Bella Road, Peace Embassy Building, 1st Floor, Lusaka, Zambia.",
-  },
-  {
-    test: /\b(facebook|instagram|youtube|linkedin|social media|socials)\b/i,
-    reply: "Follow VSI through its official channels: Facebook https://web.facebook.com/vsizambia; Instagram https://www.instagram.com/vsizambia; YouTube https://www.youtube.com/@vsizambia; LinkedIn https://www.linkedin.com/in/visionary-students-initiative-vsi-0a4472382/.",
-  },
-  {
-    test: /\b(privacy|data protection|personal data|legal status|registration status)\b/i,
-    reply: "VSI’s published policy and organisational information is available on the website: Privacy Policy https://www.vsizambia.org/privacy-policy; Data Protection Policy https://www.vsizambia.org/data-protection; Legal Status https://www.vsizambia.org/legal-status. For clarification, contact the secretariat.",
-  },
-  {
-    test: /\b(safeguard|abuse|violence|child at risk|immediate danger|harm|exploitation)\b/i,
-    reply: "If someone is in immediate danger, contact the appropriate local emergency or protection services. For an organisational concern involving VSI, use the official secretariat channels: vsizambia@gmail.com or +260 968 623 786. Please do not share sensitive case details in this chat. I cannot investigate or manage safeguarding reports.",
-  },
+const SITE_ORIGIN = "https://www.vsizambia.org";
+const ALLOWED_HOSTS = new Set(["www.vsizambia.org", "vsizambia.org"]);
+const MAX_REQUEST_BYTES = 4 * 1024;
+const MAX_PAGE_BYTES = 600 * 1024;
+const PAGE_TIMEOUT_MS = 4000;
+
+// Deliberately curated: the assistant can retrieve only published, public VSI pages.
+// Never accept a URL, path, hostname, or database selector from a visitor.
+const PUBLIC_PAGES = [
+  { path: "/discover", title: "About VSI" },
+  { path: "/programmes", title: "VSI Programmes" },
+  { path: "/partners", title: "VSI Partners" },
+  { path: "/team", title: "VSI Team" },
+  { path: "/volunteer", title: "Volunteering with VSI" },
+  { path: "/calendar/2027", title: "VSI Activity Calendar 2027" },
+  { path: "/elearning", title: "VSI Training and E-learning" },
+  { path: "/news", title: "VSI News and Updates" },
+  { path: "/privacy-policy", title: "VSI Privacy Policy" },
+  { path: "/data-protection", title: "VSI Data Protection" },
+  { path: "/legal-status", title: "VSI Legal Status" },
 ];
 
-function answerQuestion(question) {
-  const match = answers.find((item) => item.test.test(question));
-  if (match) return match.reply;
-  return "I can help with public information about VSI, including our organisation, programmes, volunteering, recruitment notices, activity calendar, training, partnerships, news and contact details. I don’t have confirmed information for that specific question. Please explore https://www.vsizambia.org or contact the secretariat at vsizambia@gmail.com or +260 968 623 786.";
+const STOP_WORDS = new Set([
+  "who", "what", "where", "when", "why", "how", "are", "the", "and", "for",
+  "with", "from", "does", "did", "can", "could", "would", "should", "tell",
+  "me", "about", "please", "you", "your", "our", "their", "they", "this",
+  "that", "these", "those", "have", "has", "was", "were", "is", "of", "to",
+  "in", "on", "at", "a", "an", "be", "we", "vsi",
+]);
+
+function jsonError(message, status) {
+  return NextResponse.json({ error: message }, {
+    status,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
+
+async function readLimitedBody(request) {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_REQUEST_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(Buffer.from(value));
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks, total).toString("utf8");
+}
+
+function decodeHtml(value) {
+  const named = {
+    amp: "&", nbsp: " ", quot: '"', apos: "'", lt: "<", gt: ">",
+    rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", ndash: "–",
+    mdash: "—", bull: "•", copy: "©", reg: "®",
+  };
+  return value
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, entity) => {
+      if (entity[0] === "#") {
+        const hex = entity[1]?.toLowerCase() === "x";
+        const code = Number.parseInt(entity.slice(hex ? 2 : 1), hex ? 16 : 10);
+        return Number.isFinite(code) && code > 0 && code <= 0x10ffff
+          ? String.fromCodePoint(code)
+          : " ";
+      }
+      return named[entity.toLowerCase()] ?? " ";
+    })
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, " ");
+}
+
+function htmlToSegments(html) {
+  const cleaned = html
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<(script|style|noscript|svg|iframe|form|nav|footer|header)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ")
+    .replace(/<(br|\/p|\/li|\/h[1-6]|\/tr|\/section|\/article|\/div|\/td|\/th)\b[^>]*>/gi, "\n")
+    .replace(/<[^>]+>/g, " ");
+  return decodeHtml(cleaned)
+    .split(/[\n\r]+/)
+    .map((part) => part.replace(/\s+/g, " ").trim())
+    .filter((part) => part.length >= 24 && part.length <= 900)
+    .filter((part) => !/^\s*(menu|skip to content|copyright|all rights reserved)\b/i.test(part));
+}
+
+async function readHtmlResponse(response) {
+  if (!response.ok) return null;
+  const contentType = response.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().includes("text/html")) return null;
+  const declaredLength = Number(response.headers.get("content-length") || 0);
+  if (declaredLength > MAX_PAGE_BYTES) return null;
+
+  const reader = response.body?.getReader();
+  if (!reader) return null;
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_PAGE_BYTES) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(Buffer.from(value));
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return Buffer.concat(chunks, total).toString("utf8");
+}
+
+async function fetchPublicPage(page) {
+  try {
+    const sourceUrl = new URL(page.path, SITE_ORIGIN);
+    let response = await fetch(sourceUrl, {
+      method: "GET",
+      headers: { Accept: "text/html" },
+      redirect: "manual",
+      signal: AbortSignal.timeout(PAGE_TIMEOUT_MS),
+      next: { revalidate: 300 },
+    });
+
+    // Permit at most one same-page redirect, and only to VSI's two official hosts.
+    if (response.status >= 300 && response.status < 400) {
+      const location = response.headers.get("location");
+      if (!location) return null;
+      const destination = new URL(location, sourceUrl);
+      if (
+        destination.protocol !== "https:" ||
+        !ALLOWED_HOSTS.has(destination.hostname) ||
+        destination.pathname !== page.path ||
+        destination.search
+      ) return null;
+      response = await fetch(destination, {
+        method: "GET",
+        headers: { Accept: "text/html" },
+        redirect: "error",
+        signal: AbortSignal.timeout(PAGE_TIMEOUT_MS),
+        next: { revalidate: 300 },
+      });
+    }
+
+    const html = await readHtmlResponse(response);
+    if (!html) return null;
+    const finalUrl = new URL(response.url || sourceUrl);
+    if (finalUrl.protocol !== "https:" || !ALLOWED_HOSTS.has(finalUrl.hostname)) return null;
+    return { ...page, url: sourceUrl.toString(), segments: htmlToSegments(html) };
+  } catch {
+    return null;
+  }
+}
+
+function termsFor(question) {
+  return [...new Set(
+    (question.toLowerCase().match(/[a-z0-9]{3,}/g) || [])
+      .filter((word) => !STOP_WORDS.has(word)),
+  )].slice(0, 12);
+}
+
+function findRelevantContent(question, pages) {
+  const terms = termsFor(question);
+  if (!terms.length) return [];
+
+  const normalizedQuestion = question.toLowerCase();
+  const ranked = [];
+  for (const page of pages.filter(Boolean)) {
+    const pageHint = page.path === "/partners" && /partner|collaborat/i.test(normalizedQuestion)
+      ? 5
+      : page.path === "/programmes" && /program|project|pillar/i.test(normalizedQuestion)
+        ? 5
+        : page.path === "/discover" && /vision|mission|about|who is vsi/i.test(normalizedQuestion)
+          ? 5
+          : 0;
+
+    for (const segment of page.segments) {
+      const lower = segment.toLowerCase();
+      const hits = terms.reduce((count, term) => count + (lower.includes(term) ? 1 : 0), 0);
+      if (!hits) continue;
+      const score = hits * 3 + pageHint;
+      ranked.push({ title: page.title, url: page.url, text: segment, score });
+    }
+    if (pageHint && page.segments.length) {
+      ranked.push({
+        title: page.title,
+        url: page.url,
+        text: page.segments.slice(0, 3).join(" ").slice(0, 700),
+        score: pageHint,
+      });
+    }
+  }
+
+  const unique = new Map();
+  for (const item of ranked.sort((a, b) => b.score - a.score)) {
+    const key = item.url + "|" + item.text.slice(0, 120);
+    if (!unique.has(key)) unique.set(key, item);
+  }
+  return [...unique.values()].slice(0, 5);
+}
+
+async function answerQuestion(question) {
+  const pages = await Promise.all(PUBLIC_PAGES.map(fetchPublicPage));
+  const results = findRelevantContent(question, pages);
+  if (!results.length) {
+    return "I couldn’t find a sufficiently relevant answer in the VSI public pages currently available to me. Please check https://www.vsizambia.org or contact the secretariat at vsizambia@gmail.com.";
+  }
+
+  const lines = results.map((item) => `**${item.title}**\n${item.text}\nSource: ${item.url}`);
+  return `Here is information I found in VSI’s published website:\n\n${lines.join("\n\n")}\n\nIf you need more detail, open the source page above.`;
 }
 
 export async function POST(request) {
   try {
+    const host = (request.headers.get("host") || "").toLowerCase().split(":")[0];
+    const vercelHost = (process.env.VERCEL_URL || "").toLowerCase().split(":")[0];
+    const allowedHosts = new Set([...ALLOWED_HOSTS, ...(vercelHost ? [vercelHost] : [])]);
+    if (!host || !allowedHosts.has(host)) {
+      return jsonError("Request not allowed.", 403);
+    }
+
     const origin = request.headers.get("origin");
-    const host = request.headers.get("host");
-    if (origin && host && new URL(origin).host !== host) {
-      return NextResponse.json({ error: "Request not allowed." }, { status: 403 });
+    if (origin) {
+      let parsedOrigin;
+      try {
+        parsedOrigin = new URL(origin);
+      } catch {
+        return jsonError("Request not allowed.", 403);
+      }
+      if (
+        parsedOrigin.protocol !== "https:" ||
+        parsedOrigin.host.toLowerCase() !== host ||
+        !allowedHosts.has(parsedOrigin.hostname.toLowerCase())
+      ) return jsonError("Request not allowed.", 403);
     }
 
-    const body = await request.json();
-    if (!Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > 8) {
-      return NextResponse.json({ error: "Please send a shorter conversation." }, { status: 400 });
+    if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+      return jsonError("Unsupported request format.", 415);
+    }
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (contentLength > MAX_REQUEST_BYTES) {
+      return jsonError("Please send a shorter question.", 413);
     }
 
-    const lastMessage = body.messages[body.messages.length - 1];
-    const question = typeof lastMessage?.content === "string" ? lastMessage.content.trim().slice(0, 1200) : "";
-    if (!question || lastMessage?.role !== "user") {
-      return NextResponse.json({ error: "Please enter a question." }, { status: 400 });
+    const rawBody = await readLimitedBody(request);
+    if (rawBody === null) return jsonError("Please send a shorter question.", 413);
+
+    let body;
+    try {
+      body = JSON.parse(rawBody);
+    } catch {
+      return jsonError("Invalid request.", 400);
+    }
+    if (!body || typeof body !== "object" || Array.isArray(body) || Object.keys(body).some((key) => key !== "question")) {
+      return jsonError("Invalid request.", 400);
     }
 
-    return NextResponse.json({ reply: answerQuestion(question) });
+    const question = typeof body.question === "string" ? body.question.trim() : "";
+    if (!question || question.length > 1200) {
+      return jsonError("Please enter a question of up to 1,200 characters.", 400);
+    }
+
+    const reply = await answerQuestion(question);
+    return NextResponse.json({ reply }, {
+      headers: { "Cache-Control": "no-store" },
+    });
   } catch {
-    return NextResponse.json({ error: "The assistant is temporarily unavailable. Please try again shortly." }, { status: 500 });
+    return jsonError("The assistant is temporarily unavailable. Please try again shortly.", 500);
   }
 }
