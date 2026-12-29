@@ -2,8 +2,8 @@
 
 **Organisation:** Visionary Students Initiative (VSI), Zambia  
 **System:** VSI Website / Volunteer Management System  
-**Version:** 1.0  
-**Prepared:** 2026-09-05  
+**Version:** 1.1  
+**Prepared:** 2026-12-29  
 **Status:** Internal compliance baseline — requires management/legal validation
 
 > This register maps the personal-data processing visible in the current VSI website codebase. It is an operational compliance document, not legal advice. The retention periods below are proposed VSI operating periods, not claims that Zambian law prescribes those exact periods.
@@ -18,7 +18,8 @@
 | Professional development | Development/training records, dates, provider/programme and hours, linked to volunteer | Record development received through VSI | Neon/PostgreSQL professional-development records | Authorised admin personnel | Medium | AMBER |
 | Event registration | Full name, designation, email, phone, organisation, gender, disability, province, district, residential area, event and fee selection | Event registration, participation planning and event administration | Neon/PostgreSQL event registration records | Authorised event/admin personnel | High where disability/sensitive information is involved | AMBER |
 | Profile/media photos | Identifiable volunteer images | Identity/profile administration and, where separately authorised, public communications | Vercel Blob; private profile-photo storage is implemented for volunteer applications | Admin; public only where intentionally published through approved media workflows | Medium-High | AMBER |
-| Website cookie/consent | Cookie-consent preference stored in browser local storage | Remember website privacy/cookie choice | User browser localStorage | User/browser only | Low | GREEN |
+| Privacy preference | Visitor's choice between essential technologies only and optional analytics | Remember and honour the visitor's privacy choice | User browser localStorage | User/browser only | Low | GREEN |
+| Optional website analytics | Page path/URL, event timestamp, referrer, broad location, device type, operating system, browser information and a short-lived visitor hash | Aggregated website-use measurement and service improvement | Vercel Web Analytics; loaded only after an affirmative analytics choice | Vercel and authorised VSI dashboard users; aggregated reporting | Medium-Low | AMBER |
 | Rate-limiting security data | Hashed client-IP rate-limit key and timestamp | Abuse prevention and form protection | Neon/PostgreSQL rate-limit tables | System/admin operators as needed | Medium | GREEN/AMBER |
 | Admin authentication | Admin credentials, session/authenticator data and security events associated with admin access | Protect privileged system access | Application auth/session mechanisms and provider infrastructure | Authorised administrators only | High | AMBER |
 
@@ -162,11 +163,13 @@ The application uses PostgreSQL/Neon for structured operational records. Current
 
 The current codebase visibly uses:
 
-- **Vercel** — application hosting/deployment infrastructure.
+- **Vercel** — application hosting/deployment infrastructure and optional Web Analytics (loaded only after visitor opt-in). The verified production deployment runs functions in `iad1` (Washington, D.C., USA); this is a processing location, not proof of the Blob storage region.
+- **Neon** — production PostgreSQL database in AWS `eu-west-2` (London, United Kingdom), confirmed from the connected production project.
+- **Vercel Blob** — private profile-photo/object storage; exact data-residency region and backup locations still require confirmation.
 - **Vercel Blob** — profile-photo/object storage.
 - **Neon/PostgreSQL** — production structured database.
 - **GitHub** — source-code repository and development workflow.
-- Browser localStorage — cookie/privacy preference storage on the user's device.
+- Browser localStorage — essential storage of the visitor's privacy preference; this is not a tracking cookie.
 
 VSI should maintain a processor register containing, for every provider:
 
@@ -186,6 +189,14 @@ VSI should maintain a processor register containing, for every provider:
 **Current assessment: RED/CRITICAL TO VERIFY** until the provider contracts, data locations and international-transfer position are documented.
 
 ## 10. International processing
+
+**Verified current infrastructure locations:**
+
+- Neon production PostgreSQL: AWS `eu-west-2` — London, United Kingdom.
+- Vercel production function runtime: `iad1` — Washington, D.C., United States.
+- Vercel Blob storage and backups: exact region not yet verified.
+
+These locations are outside Zambia. The Data Protection Commission's registration guidance states that cloud-based storage outside Zambia requires separate authorisation under section 70 of the Data Protection Act, and the DPC registration portal separately asks applicants to declare transfers outside Zambia. VSI must confirm and retain evidence of the applicable authorisations before treating the current architecture as compliant. **DPC authorisation status is not verified by this technical review.**
 
 The technical stack may involve infrastructure or support services outside Zambia. VSI should not assume that hosting location is equivalent to legal compliance.
 
@@ -284,7 +295,7 @@ This matrix must be translated into actual application permissions and checked a
 
 ## 16. Immediate RED actions
 
-1. **Confirm DPC registration status.**
+1. **URGENT — Confirm DPC registration and obtain/verify the separate DPC authorisation(s) required for the Neon London database, Vercel US processing, and any Vercel Blob storage or backups outside Zambia.**
 2. **Formally designate the VSI data-protection/DPO responsibility.**
 3. **Implement child/parental consent and age-handling controls if under-18 volunteers or participants are accepted.**
 4. **Approve the retention schedule and implement deletion/anonymisation jobs or documented manual procedures.**
@@ -304,7 +315,7 @@ This matrix must be translated into actual application permissions and checked a
 - Activity submission requires volunteer identity verification before submission.
 - Activity records have a verification state before they count toward service totals.
 - Event registration validates the event and fee option server-side and applies rate limiting.
-- The website now has dedicated Privacy Policy and Data Protection pages and a cookie/privacy notice.
+- The website has dedicated Privacy Policy and Data Protection pages, a sitewide privacy-preference notice with an essential-only choice, and optional analytics gated on affirmative visitor choice.
 - Admin authentication includes an authenticator/2FA step.
 
 ## 18. Evidence sources reviewed
