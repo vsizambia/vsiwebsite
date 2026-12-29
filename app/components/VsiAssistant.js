@@ -14,7 +14,7 @@ const topics = [
 
 const starter = {
   role: "assistant",
-  content: "Hello! I’m the VSI Virtual Assistant. I can help with information about VSI, our programmes, volunteering, recruitment and partnerships. What would you like to know?",
+  content: "Hello! I’m the VSI Virtual Assistant. I can guide you to information published on the VSI website about our organisation, programmes, volunteering, recruitment, partnerships and activities. What would you like to know?",
 };
 
 export default function VsiAssistant() {
@@ -61,7 +61,7 @@ export default function VsiAssistant() {
             <div className="vsi-assistant-avatar" aria-hidden="true">VSI</div>
             <div className="vsi-assistant-heading">
               <strong>VSI Virtual Assistant</strong>
-              <span><i /> Here to help, 24/7</span>
+              <span><i /> Public information · 24/7</span>
             </div>
             <button className="vsi-assistant-close" type="button" onClick={() => setOpen(false)} aria-label="Close chat">×</button>
           </header>
@@ -86,7 +86,7 @@ export default function VsiAssistant() {
             <input id="vsi-assistant-input" value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask VSI a question…" maxLength={1200} disabled={busy} />
             <button type="submit" disabled={busy || !input.trim()} aria-label="Send message">Send</button>
           </form>
-          <p className="vsi-assistant-note">Please don’t share passwords, verification codes or sensitive personal information. This assistant provides general public information only.</p>
+          <p className="vsi-assistant-note">I use VSI’s published website information and quick-help guidance. I cannot access personal records or process applications. Please don’t share passwords, verification codes or sensitive personal information.</p>
         </section>
       )}
       <button className={`vsi-assistant-launcher ${open ? "is-open" : ""}`} type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? "Close VSI chat" : "Chat with VSI"}>
