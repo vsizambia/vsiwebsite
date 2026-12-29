@@ -214,12 +214,12 @@ function findRelevantContent(question, pages) {
     /who|which|list|name|organisation|organization|institution/i.test(normalizedQuestion)
   ) {
     const register = partnerPage.partnerGroups
-      .map((group) => `**${group.label}**\\n${group.names.map((name) => `- ${name}`).join("\\n")}`)
-      .join("\\n\\n");
+      .map((group) => `${group.label.toUpperCase()}\n${group.names.map((name) => `• ${name}`).join("\n")}`)
+      .join("\n\n");
     return [{
       title: partnerPage.title,
       url: partnerPage.url,
-      text: `The published partnership register lists:\\n\\n${register}`,
+      text: `The published partnership register lists:\n\n${register}`,
       score: 100,
     }];
   }
@@ -260,7 +260,7 @@ async function answerQuestion(question) {
     return "I couldn’t find a sufficiently relevant answer in the VSI public pages currently available to me. Please check https://www.vsizambia.org or contact the secretariat at vsizambia@gmail.com.";
   }
 
-  const lines = results.map((item) => `**${item.title}**\n${item.text}\nSource: ${item.url}`);
+  const lines = results.map((item) => `${item.title}\n${item.text}\nSource: ${item.url}`);
   return `Here is information I found in VSI’s published website:\n\n${lines.join("\n\n")}\n\nIf you need more detail, open the source page above.`;
 }
 
