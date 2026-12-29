@@ -163,7 +163,9 @@ The application uses PostgreSQL/Neon for structured operational records. Current
 
 The current codebase visibly uses:
 
-- **Vercel** — application hosting/deployment infrastructure and optional Web Analytics (loaded only after visitor opt-in).
+- **Vercel** — application hosting/deployment infrastructure and optional Web Analytics (loaded only after visitor opt-in). The verified production deployment runs functions in `iad1` (Washington, D.C., USA); this is a processing location, not proof of the Blob storage region.
+- **Neon** — production PostgreSQL database in AWS `eu-west-2` (London, United Kingdom), confirmed from the connected production project.
+- **Vercel Blob** — private profile-photo/object storage; exact data-residency region and backup locations still require confirmation.
 - **Vercel Blob** — profile-photo/object storage.
 - **Neon/PostgreSQL** — production structured database.
 - **GitHub** — source-code repository and development workflow.
@@ -187,6 +189,14 @@ VSI should maintain a processor register containing, for every provider:
 **Current assessment: RED/CRITICAL TO VERIFY** until the provider contracts, data locations and international-transfer position are documented.
 
 ## 10. International processing
+
+**Verified current infrastructure locations:**
+
+- Neon production PostgreSQL: AWS `eu-west-2` — London, United Kingdom.
+- Vercel production function runtime: `iad1` — Washington, D.C., United States.
+- Vercel Blob storage and backups: exact region not yet verified.
+
+These locations are outside Zambia. The Data Protection Commission's registration guidance states that cloud-based storage outside Zambia requires separate authorisation under section 70 of the Data Protection Act, and the DPC registration portal separately asks applicants to declare transfers outside Zambia. VSI must confirm and retain evidence of the applicable authorisations before treating the current architecture as compliant. **DPC authorisation status is not verified by this technical review.**
 
 The technical stack may involve infrastructure or support services outside Zambia. VSI should not assume that hosting location is equivalent to legal compliance.
 
@@ -285,7 +295,7 @@ This matrix must be translated into actual application permissions and checked a
 
 ## 16. Immediate RED actions
 
-1. **Confirm DPC registration status.**
+1. **URGENT — Confirm DPC registration and obtain/verify the separate DPC authorisation(s) required for the Neon London database, Vercel US processing, and any Vercel Blob storage or backups outside Zambia.**
 2. **Formally designate the VSI data-protection/DPO responsibility.**
 3. **Implement child/parental consent and age-handling controls if under-18 volunteers or participants are accepted.**
 4. **Approve the retention schedule and implement deletion/anonymisation jobs or documented manual procedures.**
