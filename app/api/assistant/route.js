@@ -4,7 +4,7 @@ export const runtime = "nodejs";
 
 const answers = [
   {
-    test: /\b(about|who are|what is|what does|tell me about|organisation|organization)\b/i,
+    test: /\b(who are you|what is vsi|about vsi|organisation|organization)\b/i,
     reply: "Visionary Students Initiative (VSI) is a Zambian youth-led organisation working to place students and young people at the centre of national development through advocacy, leadership, research, innovation and community engagement. Explore the website: https://www.vsizambia.org/discover",
   },
   {
