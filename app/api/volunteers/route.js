@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { put } from "@vercel/blob";
 import { ensureVolunteerTable, volunteerPublicPool } from "../../../lib/db";
+import { ECZ_2026_LOCATION_HIERARCHY } from "../../data/ecz-2026-location-hierarchy";
 
 const db = volunteerPublicPool;
 import crypto from "node:crypto";
@@ -89,6 +90,13 @@ function ageOnToday(dateOfBirth) {
   return age;
 }
 
+function isValidZambiaResidence(provinceName, districtName, constituencyName, wardName) {
+  const province = ECZ_2026_LOCATION_HIERARCHY.find((item) => item.name === provinceName);
+  const district = province?.districts.find((item) => item.name === districtName);
+  const constituency = district?.constituencies.find((item) => item.name === constituencyName);
+  return Boolean(constituency?.wards.some((item) => item.name === wardName));
+}
+
 function parseDateOfBirth(value) {
   const raw = clean(value);
   if (!raw) return null;
@@ -119,6 +127,8 @@ export async function POST(request) {
     const dateOfBirth = parseDateOfBirth(body.dateOfBirth);
     const hoursPerWeek = Number(body.hoursPerWeek);
     if (!dateOfBirth) return NextResponse.json({ error: "Please enter a valid date of birth in DD/MM/YYYY format." }, { status: 400 });
+    if (ageOnToday(dateOfBirth) < 18) return NextResponse.json({ error: "VSI membership and volunteer applications are open only to people aged 18 or older." }, { status: 400 });
+    if (!isValidZambiaResidence(clean(body.province), clean(body.district), clean(body.constituency), clean(body.ward))) return NextResponse.json({ error: "VSI volunteer applicants must currently reside in Zambia. Please select a valid Zambian province, district, constituency and ward." }, { status: 400 });
     if (!Number.isInteger(hoursPerWeek) || hoursPerWeek < 1 || hoursPerWeek > 40) return NextResponse.json({ error: "Please select a valid number of volunteer hours per week." }, { status: 400 });
     if (body.membershipFeeAccepted !== true) return NextResponse.json({ error: "Please confirm the VSI membership fee of ZMW 30 monthly." }, { status: 400 });
     if (body.consent !== true) return NextResponse.json({ error: "Please acknowledge the Privacy Policy and volunteer data-processing notice." }, { status: 400 });
