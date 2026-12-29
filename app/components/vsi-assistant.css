@@ -22,4 +22,5 @@
 .vsi-assistant-form button{border:0;border-radius:10px;background:#ffc300;color:#094074;padding:0 15px;font-size:12px;font-weight:800;cursor:pointer}.vsi-assistant-form button:disabled{opacity:.5;cursor:not-allowed}
 .vsi-assistant-note{margin:0;padding:0 14px 12px;background:#fff;color:#738294;font-size:10px;line-height:1.4}
 .vsi-assistant-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:601px){.vsi-assistant-panel{position:fixed;right:24px;bottom:80px;width:min(390px,calc(100vw - 48px));height:min(540px,calc(100dvh - 120px))}}
 @media(max-width:600px){.vsi-assistant-root{right:14px;bottom:14px}.vsi-assistant-panel{position:fixed;right:10px;bottom:72px;width:calc(100vw - 20px);height:min(72dvh,620px);border-radius:17px}.vsi-assistant-launcher{padding:11px 15px}.vsi-assistant-launcher-mark{width:30px;height:30px}}
