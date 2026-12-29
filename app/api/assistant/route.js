@@ -95,6 +95,32 @@ function htmlToSegments(html) {
     .filter((part) => !/^\s*(menu|skip to content|copyright|all rights reserved)\b/i.test(part));
 }
 
+
+function htmlFragmentToText(fragment) {
+  const text = fragment
+    .replace(/<(script|style|noscript|svg)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi, " ")
+    .replace(/<[^>]+>/g, " ");
+  return decodeHtml(text).replace(/\\s+/g, " ").trim();
+}
+
+function extractPartnerRegister(html) {
+  const table = html.match(/<table\\b[^>]*class=["'][^"']*vsi-partners-table[^"']*["'][^>]*>([\\s\\S]*?)<\\/table>/i)?.[1];
+  if (!table) return [];
+  const groups = [];
+  let current = null;
+  for (const [, row] of table.matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)) {
+    const groupLabel = htmlFragmentToText(row.match(/<th\\b[^>]*>([\\s\\S]*?)<\\/th>/i)?.[1] || "");
+    if (/^(state actors|non-state actors)$/i.test(groupLabel)) {
+      current = { label: groupLabel, names: [] };
+      groups.push(current);
+      continue;
+    }
+    const cells = [...row.matchAll(/<td\\b[^>]*>([\\s\\S]*?)<\\/td>/gi)].map((match) => htmlFragmentToText(match[1]));
+    if (cells.length >= 2 && cells[0] && current) current.names.push(cells[0]);
+  }
+  return groups.filter((group) => group.names.length);
+}
+
 async function readHtmlResponse(response) {
   if (!response.ok) return null;
   const contentType = response.headers.get("content-type") || "";
@@ -158,7 +184,12 @@ async function fetchPublicPage(page) {
     if (!html) return null;
     const finalUrl = new URL(response.url || sourceUrl);
     if (finalUrl.protocol !== "https:" || !ALLOWED_HOSTS.has(finalUrl.hostname)) return null;
-    return { ...page, url: sourceUrl.toString(), segments: htmlToSegments(html) };
+    return {
+      ...page,
+      url: sourceUrl.toString(),
+      segments: htmlToSegments(html),
+      partnerGroups: page.path === "/partners" ? extractPartnerRegister(html) : [],
+    };
   } catch {
     return null;
   }
@@ -176,6 +207,23 @@ function findRelevantContent(question, pages) {
   if (!terms.length) return [];
 
   const normalizedQuestion = question.toLowerCase();
+  const partnerPage = pages.find((page) => page?.path === "/partners");
+  if (
+    partnerPage?.partnerGroups?.length &&
+    /partner|collaborat/i.test(normalizedQuestion) &&
+    /who|which|list|name|organisation|organization|institution/i.test(normalizedQuestion)
+  ) {
+    const register = partnerPage.partnerGroups
+      .map((group) => `**${group.label}**\\n${group.names.map((name) => `- ${name}`).join("\\n")}`)
+      .join("\\n\\n");
+    return [{
+      title: partnerPage.title,
+      url: partnerPage.url,
+      text: `The published partnership register lists:\\n\\n${register}`,
+      score: 100,
+    }];
+  }
+
   const ranked = [];
   for (const page of pages.filter(Boolean)) {
     const pageHint = page.path === "/partners" && /partner|collaborat/i.test(normalizedQuestion)
@@ -186,20 +234,14 @@ function findRelevantContent(question, pages) {
           ? 5
           : 0;
 
-    for (const segment of page.segments) {
+    const sourceSegments = page.path === "/partners" && page.partnerGroups?.length
+      ? page.partnerGroups.flatMap((group) => group.names)
+      : page.segments;
+    for (const segment of sourceSegments) {
       const lower = segment.toLowerCase();
       const hits = terms.reduce((count, term) => count + (lower.includes(term) ? 1 : 0), 0);
-      if (!hits) continue;
-      const score = hits * 3 + pageHint;
-      ranked.push({ title: page.title, url: page.url, text: segment, score });
-    }
-    if (pageHint && page.segments.length) {
-      ranked.push({
-        title: page.title,
-        url: page.url,
-        text: page.segments.slice(0, 3).join(" ").slice(0, 700),
-        score: pageHint,
-      });
+      if (!hits && !pageHint) continue;
+      ranked.push({ title: page.title, url: page.url, text: segment, score: hits * 3 + pageHint });
     }
   }
 
@@ -208,7 +250,7 @@ function findRelevantContent(question, pages) {
     const key = item.url + "|" + item.text.slice(0, 120);
     if (!unique.has(key)) unique.set(key, item);
   }
-  return [...unique.values()].slice(0, 5);
+  return [...unique.values()].slice(0, 8);
 }
 
 async function answerQuestion(question) {
