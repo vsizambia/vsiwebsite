@@ -2,14 +2,6 @@ import { NextResponse } from "next/server";
 import crypto from "node:crypto";
 import { safeguardingPublicPool } from "../../../../lib/db";
 
-// VSI safeguarding intake is suspended. Keep the implementation and records
-// intact for a possible future, formally approved reactivation, but deny every
-// direct invocation here as defence in depth alongside the middleware 404.
-export async function POST() {
-  return NextResponse.json({ error: "Not found." }, { status: 404 });
-}
-
-/* Suspended implementation retained below for controlled future review.
 
 const categories = new Set(["abuse","neglect","exploitation","sexual_exploitation_abuse","harassment","bullying","unsafe_practice","retaliation","other"]);
 const reporterTypes = new Set(["affected_person","witness","parent_guardian","staff_volunteer","partner","other"]);
@@ -25,6 +17,9 @@ const hashIp = (request) => {
 };
 
 export async function POST(request) {
+  // Suspended intake: preserve the implementation and existing case records,
+  // but deny direct route invocation as defence in depth alongside middleware.
+  return NextResponse.json({ error: "Not found." }, { status: 404 });
   if (!process.env.SAFEGUARDING_PUBLIC_DATABASE_URL) return NextResponse.json({ error: "The confidential reporting service is temporarily unavailable. Please use another trusted VSI safeguarding contact channel." }, { status: 503 });
   const length = Number(request.headers.get("content-length") || 0);
   if (length > MAX_BODY_BYTES) return NextResponse.json({ error: "The report is too large. Please shorten it and try again." }, { status: 413 });
@@ -81,4 +76,3 @@ export async function POST(request) {
   }
 }
 
-*/
