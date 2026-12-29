@@ -30,7 +30,8 @@ export default function Volunteer() {
       <div className="vsi-inner-statement-box vsi-volunteer-copy">
         <p><strong>GIVE YOUR TIME. GROW YOUR VOICE.</strong> Volunteering with Visionary Students Initiative is an opportunity to learn, serve, build practical skills and contribute to meaningful work with students, communities and partners across Zambia.</p>
         <p>VSI volunteers support programmes in education, environmental protection, mental health, civic leadership, community engagement, research, communications and other areas of national development.</p>
-        <p><strong>YOUR CONTRIBUTION MATTERS.</strong> Whether you bring professional expertise, student leadership, community experience or a willingness to learn, we welcome people who are ready to serve with integrity, respect and commitment.</p>
+        <p><strong>WHO CAN APPLY?</strong> VSI volunteer opportunities are open to people who are at least <strong>18 years old</strong> and currently reside in the <strong>Republic of Zambia</strong>. This requirement applies regardless of nationality. Applicants must be able to serve responsibly, uphold VSI values and meet the requirements of the role.</p>
+        <p><strong>YOUR CONTRIBUTION MATTERS.</strong> Whether you bring professional expertise, student leadership, community experience or a willingness to learn, we welcome eligible applicants who are ready to serve with integrity, respect and commitment.</p>
         <div className="vsi-volunteer-actions">
           <VolunteerApplicationPopup />
           <VolunteerGuidancePopups />
