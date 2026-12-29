@@ -9,6 +9,7 @@ import "./accessibility.css";
 import "./qa.css";
 import "./admin-dob.css";
 import { Analytics } from "@vercel/analytics/next";
+import VsiAssistant from "./components/VsiAssistant";
 
 const siteUrl = "https://www.vsizambia.org";
 
@@ -74,6 +75,7 @@ export default function RootLayout({ children }) {
         <Analytics />
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <div id="main-content">{children}</div>
+        <VsiAssistant />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       </body>
     </html>
