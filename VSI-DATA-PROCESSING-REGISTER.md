@@ -2,8 +2,8 @@
 
 **Organisation:** Visionary Students Initiative (VSI), Zambia  
 **System:** VSI Website / Volunteer Management System  
-**Version:** 1.0  
-**Prepared:** 2026-09-05  
+**Version:** 1.1  
+**Prepared:** 2026-12-29  
 **Status:** Internal compliance baseline — requires management/legal validation
 
 > This register maps the personal-data processing visible in the current VSI website codebase. It is an operational compliance document, not legal advice. The retention periods below are proposed VSI operating periods, not claims that Zambian law prescribes those exact periods.
@@ -18,7 +18,8 @@
 | Professional development | Development/training records, dates, provider/programme and hours, linked to volunteer | Record development received through VSI | Neon/PostgreSQL professional-development records | Authorised admin personnel | Medium | AMBER |
 | Event registration | Full name, designation, email, phone, organisation, gender, disability, province, district, residential area, event and fee selection | Event registration, participation planning and event administration | Neon/PostgreSQL event registration records | Authorised event/admin personnel | High where disability/sensitive information is involved | AMBER |
 | Profile/media photos | Identifiable volunteer images | Identity/profile administration and, where separately authorised, public communications | Vercel Blob; private profile-photo storage is implemented for volunteer applications | Admin; public only where intentionally published through approved media workflows | Medium-High | AMBER |
-| Website cookie/consent | Cookie-consent preference stored in browser local storage | Remember website privacy/cookie choice | User browser localStorage | User/browser only | Low | GREEN |
+| Privacy preference | Visitor's choice between essential technologies only and optional analytics | Remember and honour the visitor's privacy choice | User browser localStorage | User/browser only | Low | GREEN |
+| Optional website analytics | Page path/URL, event timestamp, referrer, broad location, device type, operating system, browser information and a short-lived visitor hash | Aggregated website-use measurement and service improvement | Vercel Web Analytics; loaded only after an affirmative analytics choice | Vercel and authorised VSI dashboard users; aggregated reporting | Medium-Low | AMBER |
 | Rate-limiting security data | Hashed client-IP rate-limit key and timestamp | Abuse prevention and form protection | Neon/PostgreSQL rate-limit tables | System/admin operators as needed | Medium | GREEN/AMBER |
 | Admin authentication | Admin credentials, session/authenticator data and security events associated with admin access | Protect privileged system access | Application auth/session mechanisms and provider infrastructure | Authorised administrators only | High | AMBER |
 
@@ -162,11 +163,11 @@ The application uses PostgreSQL/Neon for structured operational records. Current
 
 The current codebase visibly uses:
 
-- **Vercel** — application hosting/deployment infrastructure.
+- **Vercel** — application hosting/deployment infrastructure and optional Web Analytics (loaded only after visitor opt-in).
 - **Vercel Blob** — profile-photo/object storage.
 - **Neon/PostgreSQL** — production structured database.
 - **GitHub** — source-code repository and development workflow.
-- Browser localStorage — cookie/privacy preference storage on the user's device.
+- Browser localStorage — essential storage of the visitor's privacy preference; this is not a tracking cookie.
 
 VSI should maintain a processor register containing, for every provider:
 
@@ -304,7 +305,7 @@ This matrix must be translated into actual application permissions and checked a
 - Activity submission requires volunteer identity verification before submission.
 - Activity records have a verification state before they count toward service totals.
 - Event registration validates the event and fee option server-side and applies rate limiting.
-- The website now has dedicated Privacy Policy and Data Protection pages and a cookie/privacy notice.
+- The website has dedicated Privacy Policy and Data Protection pages, a sitewide privacy-preference notice with an essential-only choice, and optional analytics gated on affirmative visitor choice.
 - Admin authentication includes an authenticator/2FA step.
 
 ## 18. Evidence sources reviewed
