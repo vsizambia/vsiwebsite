@@ -17,6 +17,35 @@ const starter = {
   content: "Hello! I’m the VSI Virtual Assistant. I can guide you to information published on the VSI website about our organisation, programmes, volunteering, recruitment, partnerships and activities. What would you like to know?",
 };
 
+function renderLinkedText(value) {
+  const pattern = /(https?:\/\/[^\s<>"']+|www\.[^\s<>"']+|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/gi;
+  const parts = [];
+  let cursor = 0;
+  let match;
+  while ((match = pattern.exec(value)) !== null) {
+    let raw = match[0];
+    let url = raw;
+    let trailing = "";
+    while (/[.,;:!?)]$/.test(url)) {
+      trailing = url.slice(-1) + trailing;
+      url = url.slice(0, -1);
+    }
+    if (match.index > cursor) parts.push(value.slice(cursor, match.index));
+    const href = url.includes("@") && !url.startsWith("www.")
+      ? `mailto:${url}`
+      : url.startsWith("www.") ? `https://${url}` : url;
+    parts.push(
+      <a key={`${match.index}-${url}`} href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}>
+        {url}
+      </a>,
+    );
+    if (trailing) parts.push(trailing);
+    cursor = match.index + raw.length;
+  }
+  if (cursor < value.length) parts.push(value.slice(cursor));
+  return parts;
+}
+
 export default function VsiAssistant() {
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([starter]);
@@ -68,7 +97,7 @@ export default function VsiAssistant() {
           <div className="vsi-assistant-messages" role="log" aria-live="polite">
             {messages.map((message, index) => (
               <div className={`vsi-assistant-message ${message.role === "user" ? "is-user" : "is-bot"}`} key={index}>
-                {message.content}
+                {renderLinkedText(message.content)}
               </div>
             ))}
             {busy && <div className="vsi-assistant-message is-bot vsi-assistant-typing">VSI Assistant is typing…</div>}
