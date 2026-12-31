@@ -228,3 +228,9 @@
   border-radius:0 0 13px 13px;
 }
 .vsi-pdp-volunteer-table{border-collapse:separate;border-spacing:0}
+
+
+/* On phones, keep the reporting period visible and hide the two summary metrics. */
+@media(max-width:640px){
+  .vsi-pdp-meta-row .vsi-pdp-summary{display:none!important}
+}
