@@ -182,3 +182,35 @@
  .vsi-pdp-gender-card{grid-column:1/-1;grid-template-columns:1fr auto 1fr auto}
  .vsi-pdp-period{align-items:flex-start;flex-direction:column;gap:4px}
 }
+
+
+/* Keep the reporting period and both completion figures together in one row. */
+.vsi-pdp-meta-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px 16px;
+  width:100%;
+}
+.vsi-pdp-meta-row .vsi-pdp-period{margin-top:0;flex:0 0 auto}
+.vsi-pdp-meta-row .vsi-pdp-summary{
+  display:flex;
+  flex:1 1 auto;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0;
+}
+.vsi-pdp-meta-row .vsi-pdp-summary>div{
+  min-width:0;
+  flex:0 1 auto;
+  padding:9px 12px;
+  white-space:nowrap;
+}
+@media(max-width:760px){
+  .vsi-pdp-meta-row{align-items:stretch}
+  .vsi-pdp-meta-row .vsi-pdp-period{width:100%}
+  .vsi-pdp-meta-row .vsi-pdp-summary{justify-content:flex-start}
+  .vsi-pdp-meta-row .vsi-pdp-summary>div{white-space:normal}
+}

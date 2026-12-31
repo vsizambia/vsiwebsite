@@ -43,28 +43,28 @@ const completedCourses = [
 
 export default function ProfessionalDevelopmentProgrammeChart() {
   const totalCompletions = completedCourses.reduce((sum, course) => sum + course.volunteers.length, 0);
-  const uniqueVolunteers = new Set(completedCourses.flatMap((course) => course.volunteers)).size;
+  const uniqueVolunteers = new Set(completedCourses.flatMap((course) => course.volunteers.map((name) => name.trim().toLowerCase()))).size;
 
   return (
     <main className="vsi-partners-workspace vsi-pdp-workspace">
       <header className="vsi-partners-heading vsi-pdp-page-heading">
         <p className="vsi-partners-kicker">VOLUNTEER CAPACITY BUILDING</p>
-        <h1>VSI VOLUNTEER PROFESSIONAL DEVELOPMENT PROGRAMME</h1>
         <p className="vsi-partners-intro">
-          A record of volunteers who completed the professional development courses listed below.
+          A record of VSI volunteers who completed the professional development courses listed below.
         </p>
-        <div className="vsi-pdp-period" aria-label="Reporting period">
-          <span>REPORTING PERIOD</span>
-          <strong>1 SEPTEMBER – 31 DECEMBER 2026</strong>
+        <div className="vsi-pdp-meta-row">
+          <div className="vsi-pdp-period" aria-label="Reporting period">
+            <span>REPORTING PERIOD</span>
+            <strong>1 SEPTEMBER – 31 DECEMBER 2026</strong>
+          </div>
+          <div className="vsi-pdp-summary" aria-label="Completion summary">
+            <div><strong>{uniqueVolunteers}</strong><span>Distinct volunteers on this register</span></div>
+            <div><strong>{totalCompletions}</strong><span>Course completions in this period</span></div>
+          </div>
         </div>
       </header>
 
       <section className="vsi-partners-register" aria-labelledby="vsi-pdp-register-title">
-        <div className="vsi-pdp-summary" aria-label="Completion summary">
-          <div><strong>{uniqueVolunteers}</strong><span>Distinct volunteers on this register</span></div>
-          <div><strong>{totalCompletions}</strong><span>Course completions in this period</span></div>
-        </div>
-
         <div className="vsi-pdp-course-columns">
           <div className="vsi-pdp-course-column">
             {completedCourses.slice(0, 1).map((course) => (
