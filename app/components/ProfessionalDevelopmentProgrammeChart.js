@@ -1,67 +1,99 @@
-const courses = [
-  ["FAHR-PDP-001","Staff Training Needs Assessment","Staff Capacity & People Development","SDG 4 – Quality Education; SDG 8 – Decent Work and Economic Growth","Aspiration 1 – A prosperous Africa, based on inclusive growth and sustainable development"],
-  ["FAHR-PDP-002","Professional Skills Development Workshops","Staff Capacity & People Development","SDG 4 – Quality Education; SDG 8 – Decent Work and Economic Growth","Aspiration 1 – A prosperous Africa, based on inclusive growth and sustainable development"],
-  ["FAHR-PDP-003","Leadership and Management Development","Staff Capacity & People Development","SDG 4 – Quality Education; SDG 8 – Decent Work and Economic Growth; SDG 16 – Peace, Justice and Strong Institutions","Aspiration 3 – An Africa of good governance, democracy, respect for human rights, justice and the rule of law"],
-  ["FAHR-PDP-004","Performance Management and Staff Development","Staff Capacity & People Development","SDG 8 – Decent Work and Economic Growth; SDG 16 – Peace, Justice and Strong Institutions","Aspiration 3 – An Africa of good governance, democracy, respect for human rights, justice and the rule of law"],
-  ["FAHR-PDP-005","Mentorship and Coaching Programme","Staff Capacity & People Development","SDG 4 – Quality Education; SDG 8 – Decent Work and Economic Growth","Aspiration 1 – A prosperous Africa, based on inclusive growth and sustainable development"],
-  ["FAHR-PDP-006","Staff Digital Skills & Information Systems Training","Staff Capacity & People Development","SDG 4 – Quality Education; SDG 8 – Decent Work and Economic Growth; SDG 9 – Industry, Innovation and Infrastructure","Aspiration 1 – A prosperous Africa, based on inclusive growth and sustainable development"],
-  ["FAHR-PDP-007","Financial Management and Accountability Training","Finance & Administration","SDG 4 – Quality Education; SDG 8 – Decent Work and Economic Growth; SDG 16 – Peace, Justice and Strong Institutions","Aspiration 3 – An Africa of good governance, democracy, respect for human rights, justice and the rule of law"],
-  ["FAHR-PDP-008","Human Resource Policies and Workplace Ethics Training","Staff Capacity & People Development","SDG 5 – Gender Equality; SDG 8 – Decent Work and Economic Growth; SDG 16 – Peace, Justice and Strong Institutions","Aspiration 3 – An Africa of good governance, democracy, respect for human rights, justice and the rule of law"],
-  ["FAHR-PDP-009","Safeguarding, Protection and Staff Conduct Training","Safeguarding & Organisational Governance","SDG 5 – Gender Equality; SDG 10 – Reduced Inequalities; SDG 16 – Peace, Justice and Strong Institutions","Aspiration 3 – An Africa of good governance, democracy, respect for human rights, justice and the rule of law"],
-  ["FAHR-PDP-010","Occupational Health, Safety and Staff Wellbeing Training","Staff Capacity & People Development","SDG 3 – Good Health and Well-being; SDG 8 – Decent Work and Economic Growth","Aspiration 1 – A prosperous Africa, based on inclusive growth and sustainable development"],
-  ["FAHR-PDP-011","Communication, Teamwork and Workplace Effectiveness","Organisational Effectiveness","SDG 4 – Quality Education; SDG 8 – Decent Work and Economic Growth","Aspiration 1 – A prosperous Africa, based on inclusive growth and sustainable development"],
-  ["FAHR-PDP-012","Annual Professional Development Review","Staff Capacity & People Development","SDG 4 – Quality Education; SDG 8 – Decent Work and Economic Growth","Aspiration 1 – A prosperous Africa, based on inclusive growth and sustainable development"],
-  ["FAHR-PDP-013","Foundations of Mental Health and Psychosocial Support","Staff Capacity & People Development","SDG 3 – Good Health and Well-being; SDG 4 – Quality Education","Aspiration 1 – A prosperous Africa, based on inclusive growth and sustainable development"],
-  ["FAHR-PDP-014","Foundations of Project Management","Staff Capacity & People Development","SDG 4 – Quality Education; SDG 8 – Decent Work and Economic Growth; SDG 16 – Peace, Justice and Strong Institutions","Aspiration 3 – An Africa of good governance, democracy, respect for human rights, justice and the rule of law"],
-  ["FAHR-PDP-015","Adolescent HIV Management","Staff Capacity & People Development","SDG 3 – Good Health and Well-being; SDG 4 – Quality Education; SDG 5 – Gender Equality","Aspiration 1 – A prosperous Africa, based on inclusive growth and sustainable development"],
+const completedCourses = [
+  {
+    title: "Safeguarding, Protection and Staff Conduct Training",
+    code: "FAHR-PDP-009",
+    volunteers: [
+      "Alice mulele", "Bweupe Christina", "CHAPESHAMANO HAGGAI CHONGWE", "Chilando Blessings",
+      "Deborah Hamuka Mulenga", "Delroy Ngoma", "Esther simwanza", "Ineli Ngulube",
+      "Ivy Nambeye", "Joy Wakunguma", "Kalenga Chilupe", "Lisa Mutale", "Lisa Mutema",
+      "MONDE MWALUSI", "Mazuba Ngambi", "Memory Nachilima", "Mildred Katunga",
+      "Mirriam kasanda", "Musanda Chiholyonga", "Musonda Mwalula", "Musowe Maluba",
+      "Natalie Milambo", "Natasha Mulenga", "Nelly Sigwidi", "Niza Nakanyika",
+      "Oladeji godliness", "Patience Namukonda", "Prominent Nyasha Jena", "Rabecca Chipope",
+      "Rabecca Zulu", "Rosariah Mabo", "Saiton Zulu", "Sarah Kauta", "Sepo Muyamwa",
+      "Sumis Banda", "Timothy Kakhobwe", "Womba kangelu",
+    ],
+  },
+  {
+    title: "Foundations of Mental Health and Psychosocial Support",
+    code: "FAHR-PDP-013",
+    volunteers: [
+      "Joy Wakunguma", "Kalenga Chilupe", "Lisa Mutema", "MONDE MWALUSI",
+      "Natalie Milambo", "Niza Nakanyika", "Rosariah Mabo", "Sarah Kauta",
+      "Sepo Muyamwa", "Timothy Kakhobwe",
+    ],
+  },
+  {
+    title: "Foundations of Project Management",
+    code: "FAHR-PDP-014",
+    volunteers: [
+      "Ashley Kalepa", "Chilando Blessings", "Chilufya chisanga", "Joy Wakunguma",
+      "Kalenga Chilupe", "Lisa Mutema", "MONDE MWALUSI", "Natalie Milambo",
+      "Rabecca Chipope", "Rosariah Mabo", "Sarah Kauta", "Timothy Kakhobwe",
+    ],
+  },
+  {
+    title: "Adolescent HIV Management",
+    code: "FAHR-PDP-015",
+    volunteers: [
+      "Matthews Lungu", "Prominent Nyasha Jena", "Sarah Kauta",
+    ],
+  },
 ];
 
 export default function ProfessionalDevelopmentProgrammeChart() {
+  const totalCompletions = completedCourses.reduce((sum, course) => sum + course.volunteers.length, 0);
+  const uniqueVolunteers = new Set(completedCourses.flatMap((course) => course.volunteers)).size;
+
   return (
     <main className="vsi-partners-workspace vsi-pdp-workspace">
       <header className="vsi-partners-heading">
         <p className="vsi-partners-kicker">VOLUNTEER CAPACITY BUILDING</p>
-        <h1>VSI VOLUNTEER PROFESSIONAL DEVELOPMENT PROGRAMME CHART</h1>
+        <h1>VSI VOLUNTEER PROFESSIONAL DEVELOPMENT PROGRAMME</h1>
         <p className="vsi-partners-intro">
-          A structured learning framework for strengthening the knowledge, practical skills,
-          professional conduct and leadership capacity of VSI volunteers. The chart outlines
-          the programme areas and their alignment with the Sustainable Development Goals and
-          African Union Agenda 2063.
+          Volunteers recorded as having completed the professional development courses
+          below between 1 September and 31 December 2026.
         </p>
       </header>
+
       <section className="vsi-partners-register" aria-labelledby="vsi-pdp-register-title">
         <div className="vsi-partners-section-heading">
-          <h2 id="vsi-pdp-register-title">PROFESSIONAL DEVELOPMENT PROGRAMME REGISTER</h2>
-          <span>15 PROGRAMME AREAS</span>
+          <h2 id="vsi-pdp-register-title">COMPLETED COURSE REGISTER</h2>
+          <span>{completedCourses.length} COURSES</span>
         </div>
-        <div className="vsi-partners-table-wrap">
-          <table className="vsi-partners-table vsi-pdp-table">
-            <thead>
-              <tr>
-                <th scope="col">Programme Code</th>
-                <th scope="col">Course / Training Programme</th>
-                <th scope="col">Thematic Area</th>
-                <th scope="col">SDG Alignment</th>
-                <th scope="col">AU AGENDA 2063 ALIGNMENT</th>
-              </tr>
-            </thead>
-            <tbody>
-              {courses.map(([code,title,theme,sdgs,agenda]) => (
-                <tr key={code}>
-                  <td data-label="Programme Code">{code}</td>
-                  <td data-label="Course / Training Programme">{title}</td>
-                  <td data-label="Thematic Area">{theme}</td>
-                  <td data-label="SDG Alignment">{sdgs}</td>
-                  <td data-label="AU Agenda 2063 Alignment">{agenda}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+
+        <div className="vsi-pdp-summary" aria-label="Completion summary">
+          <div><strong>{uniqueVolunteers}</strong><span>Distinct volunteers</span></div>
+          <div><strong>{totalCompletions}</strong><span>Course completions</span></div>
+        </div>
+
+        <div className="vsi-pdp-course-list">
+          {completedCourses.map((course) => (
+            <section className="vsi-pdp-course" key={course.code}>
+              <div className="vsi-pdp-course-heading">
+                <div>
+                  <h3>{course.title}</h3>
+                  <span>{course.code}</span>
+                </div>
+                <strong>{course.volunteers.length} {course.volunteers.length === 1 ? "volunteer" : "volunteers"}</strong>
+              </div>
+              <div className="vsi-pdp-volunteer-table-wrap">
+                <table className="vsi-partners-table vsi-pdp-volunteer-table">
+                  <thead><tr><th scope="col">No.</th><th scope="col">Volunteer name</th></tr></thead>
+                  <tbody>
+                    {course.volunteers.map((name, index) => (
+                      <tr key={name}><td data-label="No.">{index + 1}</td><td data-label="Volunteer name">{name}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          ))}
         </div>
         <p className="vsi-pdp-note">
-          Programme codes and descriptions follow VSI’s professional development activity
-          catalogue. Specific training dates, delivery arrangements and participation
-          requirements may be communicated separately for each activity.
+          Each volunteer is listed once under each course completed. A volunteer who
+          completed more than one course therefore appears in more than one course table.
+          Volunteer identification numbers are not displayed.
         </p>
       </section>
     </main>
