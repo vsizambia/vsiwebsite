@@ -59,34 +59,7 @@ export default function ProfessionalDevelopmentProgrammeChart() {
         </div>
       </header>
 
-      <section className="vsi-pdp-organisational-stats" aria-labelledby="vsi-pdp-statistics-title">
-        <div className="vsi-pdp-stats-heading">
-          <h2 id="vsi-pdp-statistics-title">VSI VOLUNTEER STATISTICS</h2>
-          <span>LIVE ORGANISATIONAL FIGURES</span>
-        </div>
-        <div className="vsi-pdp-stat-grid">
-          <article className="vsi-pdp-stat-card">
-            <span className="vsi-pdp-stat-label">TOTAL VOLUNTEERS</span>
-            <strong>172</strong>
-          </article>
-          <article className="vsi-pdp-stat-card">
-            <span className="vsi-pdp-stat-label">VERIFIED SERVICE HOURS</span>
-            <strong>522.44</strong>
-          </article>
-          <article className="vsi-pdp-stat-card vsi-pdp-gender-card">
-            <span className="vsi-pdp-stat-label">VOLUNTEERS BY GENDER</span>
-            <div><strong>56</strong><span>Male</span></div>
-            <div><strong>116</strong><span>Female</span></div>
-          </article>
-        </div>
-      </section>
-
       <section className="vsi-partners-register" aria-labelledby="vsi-pdp-register-title">
-        <div className="vsi-partners-section-heading">
-          <h2 id="vsi-pdp-register-title">COMPLETED COURSE REGISTER</h2>
-          <span>{completedCourses.length} COURSES</span>
-        </div>
-
         <div className="vsi-pdp-summary" aria-label="Completion summary">
           <div><strong>{uniqueVolunteers}</strong><span>Distinct volunteers on this register</span></div>
           <div><strong>{totalCompletions}</strong><span>Course completions in this period</span></div>
