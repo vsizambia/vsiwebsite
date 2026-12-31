@@ -214,3 +214,17 @@
   .vsi-pdp-meta-row .vsi-pdp-summary{justify-content:flex-start}
   .vsi-pdp-meta-row .vsi-pdp-summary>div{white-space:normal}
 }
+
+
+/* Softer rounded edges for the PDP course tables and their containing cards. */
+.vsi-pdp-course{
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid #d8bd80;
+}
+.vsi-pdp-course-heading{border-radius:13px 13px 0 0}
+.vsi-pdp-volunteer-table-wrap{
+  overflow:hidden;
+  border-radius:0 0 13px 13px;
+}
+.vsi-pdp-volunteer-table{border-collapse:separate;border-spacing:0}
