@@ -106,7 +106,6 @@ export default function ProfessionalDevelopmentProgrammeChart() {
         <p className="vsi-pdp-note">
           Each volunteer is listed once under each course completed. A volunteer who
           completed more than one course therefore appears in more than one course table.
-          Volunteer identification numbers are not displayed.
         </p>
       </section>
     </main>
