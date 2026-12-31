@@ -64,3 +64,57 @@
  .vsi-pdp-volunteer-table tbody tr td::before{content:none}
  .vsi-pdp-volunteer-table tbody tr td:first-child{width:42px;text-align:center}
 }
+
+
+/* PDP course register: allow the document to grow and scroll instead of
+   inheriting the fixed-height, clipped dashboard behaviour. */
+.vsi-inner-page:has(.vsi-pdp-workspace){
+  height:auto!important;
+  min-height:100svh;
+  overflow:visible!important;
+  align-items:stretch;
+}
+.vsi-inner-main.vsi-inner-main-full:has(.vsi-pdp-workspace){
+  height:auto!important;
+  min-height:100svh;
+  overflow:visible!important;
+  display:flex;
+  flex-direction:column;
+}
+.vsi-inner-main-full:has(.vsi-pdp-workspace) .vsi-inner-dashboard-content{
+  flex:0 0 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  display:block;
+}
+.vsi-pdp-workspace{
+  width:100%;
+  min-height:100svh;
+  height:auto!important;
+  overflow:visible!important;
+  align-items:stretch;
+  justify-content:flex-start;
+  padding:clamp(20px,2.4vw,34px) clamp(16px,2.4vw,34px) 34px;
+}
+.vsi-pdp-course-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:18px;
+}
+.vsi-pdp-course{min-width:0;overflow:hidden}
+.vsi-pdp-course-heading{min-height:76px}
+.vsi-pdp-volunteer-table-wrap{width:100%;overflow-x:auto}
+.vsi-pdp-volunteer-table{min-width:0}
+.vsi-pdp-workspace .vsi-pdp-note{grid-column:1/-1}
+@media(max-width:900px){
+  .vsi-pdp-course-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vsi-pdp-workspace{min-height:0;padding:24px 18px 30px}
+}
+@media(max-width:640px){
+  .vsi-inner-page:has(.vsi-pdp-workspace){height:auto!important;overflow:visible!important}
+  .vsi-inner-main.vsi-inner-main-full:has(.vsi-pdp-workspace){height:auto!important;min-height:0;overflow:visible!important}
+  .vsi-inner-main-full:has(.vsi-pdp-workspace) .vsi-inner-dashboard-content{height:auto!important;overflow:visible!important}
+  .vsi-pdp-course-list{grid-template-columns:minmax(0,1fr);gap:14px}
+  .vsi-pdp-workspace{min-height:0;padding:24px 14px 28px}
+}
