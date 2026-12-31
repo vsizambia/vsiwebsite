@@ -67,28 +67,53 @@ export default function ProfessionalDevelopmentProgrammeChart() {
           <div><strong>{totalCompletions}</strong><span>Course completions</span></div>
         </div>
 
-        <div className="vsi-pdp-course-list">
-          {completedCourses.map((course) => (
-            <section className="vsi-pdp-course" key={course.code}>
-              <div className="vsi-pdp-course-heading">
-                <div>
-                  <h3>{course.title}</h3>
-                  <span>{course.code}</span>
+        <div className="vsi-pdp-course-columns">
+          <div className="vsi-pdp-course-column">
+            {completedCourses.slice(0, 1).map((course) => (
+              <section className="vsi-pdp-course" key={course.code}>
+                <div className="vsi-pdp-course-heading">
+                  <div>
+                    <h3>{course.title}</h3>
+                    <span>{course.code}</span>
+                  </div>
+                  <strong>{course.volunteers.length} {course.volunteers.length === 1 ? "volunteer" : "volunteers"}</strong>
                 </div>
-                <strong>{course.volunteers.length} {course.volunteers.length === 1 ? "volunteer" : "volunteers"}</strong>
-              </div>
-              <div className="vsi-pdp-volunteer-table-wrap">
-                <table className="vsi-partners-table vsi-pdp-volunteer-table">
-                  <thead><tr><th scope="col">No.</th><th scope="col">Volunteer name</th></tr></thead>
-                  <tbody>
-                    {course.volunteers.map((name, index) => (
-                      <tr key={name}><td data-label="No.">{index + 1}</td><td data-label="Volunteer name">{name}</td></tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          ))}
+                <div className="vsi-pdp-volunteer-table-wrap">
+                  <table className="vsi-partners-table vsi-pdp-volunteer-table">
+                    <thead><tr><th scope="col">No.</th><th scope="col">Volunteer name</th></tr></thead>
+                    <tbody>
+                      {course.volunteers.map((name, index) => (
+                        <tr key={name}><td data-label="No.">{index + 1}</td><td data-label="Volunteer name">{name}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            ))}
+          </div>
+          <div className="vsi-pdp-course-column">
+            {completedCourses.slice(1).map((course) => (
+              <section className="vsi-pdp-course" key={course.code}>
+                <div className="vsi-pdp-course-heading">
+                  <div>
+                    <h3>{course.title}</h3>
+                    <span>{course.code}</span>
+                  </div>
+                  <strong>{course.volunteers.length} {course.volunteers.length === 1 ? "volunteer" : "volunteers"}</strong>
+                </div>
+                <div className="vsi-pdp-volunteer-table-wrap">
+                  <table className="vsi-partners-table vsi-pdp-volunteer-table">
+                    <thead><tr><th scope="col">No.</th><th scope="col">Volunteer name</th></tr></thead>
+                    <tbody>
+                      {course.volunteers.map((name, index) => (
+                        <tr key={name}><td data-label="No.">{index + 1}</td><td data-label="Volunteer name">{name}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            ))}
+          </div>
         </div>
         <p className="vsi-pdp-note">
           Each volunteer is listed once under each course completed. A volunteer who
