@@ -47,14 +47,39 @@ export default function ProfessionalDevelopmentProgrammeChart() {
 
   return (
     <main className="vsi-partners-workspace vsi-pdp-workspace">
-      <header className="vsi-partners-heading">
+      <header className="vsi-partners-heading vsi-pdp-page-heading">
         <p className="vsi-partners-kicker">VOLUNTEER CAPACITY BUILDING</p>
         <h1>VSI VOLUNTEER PROFESSIONAL DEVELOPMENT PROGRAMME</h1>
         <p className="vsi-partners-intro">
-          Volunteers recorded as having completed the professional development courses
-          below between 1 September and 31 December 2026.
+          A record of volunteers who completed the professional development courses listed below.
         </p>
+        <div className="vsi-pdp-period" aria-label="Reporting period">
+          <span>REPORTING PERIOD</span>
+          <strong>1 SEPTEMBER – 31 DECEMBER 2026</strong>
+        </div>
       </header>
+
+      <section className="vsi-pdp-organisational-stats" aria-labelledby="vsi-pdp-statistics-title">
+        <div className="vsi-pdp-stats-heading">
+          <h2 id="vsi-pdp-statistics-title">VSI VOLUNTEER STATISTICS</h2>
+          <span>LIVE ORGANISATIONAL FIGURES</span>
+        </div>
+        <div className="vsi-pdp-stat-grid">
+          <article className="vsi-pdp-stat-card">
+            <span className="vsi-pdp-stat-label">TOTAL VOLUNTEERS</span>
+            <strong>172</strong>
+          </article>
+          <article className="vsi-pdp-stat-card">
+            <span className="vsi-pdp-stat-label">VERIFIED SERVICE HOURS</span>
+            <strong>522.44</strong>
+          </article>
+          <article className="vsi-pdp-stat-card vsi-pdp-gender-card">
+            <span className="vsi-pdp-stat-label">VOLUNTEERS BY GENDER</span>
+            <div><strong>56</strong><span>Male</span></div>
+            <div><strong>116</strong><span>Female</span></div>
+          </article>
+        </div>
+      </section>
 
       <section className="vsi-partners-register" aria-labelledby="vsi-pdp-register-title">
         <div className="vsi-partners-section-heading">
@@ -63,8 +88,8 @@ export default function ProfessionalDevelopmentProgrammeChart() {
         </div>
 
         <div className="vsi-pdp-summary" aria-label="Completion summary">
-          <div><strong>{uniqueVolunteers}</strong><span>Distinct volunteers</span></div>
-          <div><strong>{totalCompletions}</strong><span>Course completions</span></div>
+          <div><strong>{uniqueVolunteers}</strong><span>Distinct volunteers on this register</span></div>
+          <div><strong>{totalCompletions}</strong><span>Course completions in this period</span></div>
         </div>
 
         <div className="vsi-pdp-course-columns">
@@ -72,20 +97,15 @@ export default function ProfessionalDevelopmentProgrammeChart() {
             {completedCourses.slice(0, 1).map((course) => (
               <section className="vsi-pdp-course" key={course.code}>
                 <div className="vsi-pdp-course-heading">
-                  <div>
-                    <h3>{course.title}</h3>
-                    <span>{course.code}</span>
-                  </div>
+                  <div><h3>{course.title}</h3><span>{course.code}</span></div>
                   <strong>{course.volunteers.length} {course.volunteers.length === 1 ? "volunteer" : "volunteers"}</strong>
                 </div>
                 <div className="vsi-pdp-volunteer-table-wrap">
                   <table className="vsi-partners-table vsi-pdp-volunteer-table">
                     <thead><tr><th scope="col">No.</th><th scope="col">Volunteer name</th></tr></thead>
-                    <tbody>
-                      {course.volunteers.map((name, index) => (
-                        <tr key={name}><td data-label="No.">{index + 1}</td><td data-label="Volunteer name">{name}</td></tr>
-                      ))}
-                    </tbody>
+                    <tbody>{course.volunteers.map((name, index) => (
+                      <tr key={name}><td data-label="No.">{index + 1}</td><td data-label="Volunteer name">{name}</td></tr>
+                    ))}</tbody>
                   </table>
                 </div>
               </section>
@@ -95,20 +115,15 @@ export default function ProfessionalDevelopmentProgrammeChart() {
             {completedCourses.slice(1).map((course) => (
               <section className="vsi-pdp-course" key={course.code}>
                 <div className="vsi-pdp-course-heading">
-                  <div>
-                    <h3>{course.title}</h3>
-                    <span>{course.code}</span>
-                  </div>
+                  <div><h3>{course.title}</h3><span>{course.code}</span></div>
                   <strong>{course.volunteers.length} {course.volunteers.length === 1 ? "volunteer" : "volunteers"}</strong>
                 </div>
                 <div className="vsi-pdp-volunteer-table-wrap">
                   <table className="vsi-partners-table vsi-pdp-volunteer-table">
                     <thead><tr><th scope="col">No.</th><th scope="col">Volunteer name</th></tr></thead>
-                    <tbody>
-                      {course.volunteers.map((name, index) => (
-                        <tr key={name}><td data-label="No.">{index + 1}</td><td data-label="Volunteer name">{name}</td></tr>
-                      ))}
-                    </tbody>
+                    <tbody>{course.volunteers.map((name, index) => (
+                      <tr key={name}><td data-label="No.">{index + 1}</td><td data-label="Volunteer name">{name}</td></tr>
+                    ))}</tbody>
                   </table>
                 </div>
               </section>
