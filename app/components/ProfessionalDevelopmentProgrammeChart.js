@@ -22,7 +22,7 @@ async function getCompletedCourseRegisters() {
          AND a.activity_code = ANY($1::text[])
        ORDER BY a.activity_code, v.id, a.activity_date DESC, a.id DESC
      )
-     SELECT activity_code, full_name
+     SELECT activity_code, volunteer_record_id, full_name
      FROM completions
      ORDER BY activity_code, LOWER(TRIM(full_name)), full_name`,
     [COURSE_DEFINITIONS.map((course) => course.code)]
@@ -32,7 +32,7 @@ async function getCompletedCourseRegisters() {
     ...course,
     volunteers: result.rows
       .filter((row) => row.activity_code === course.code)
-      .map((row) => row.full_name),
+      .map((row) => ({ recordId: row.volunteer_record_id, name: row.full_name })),
   }));
 }
 
@@ -48,7 +48,7 @@ export default async function ProfessionalDevelopmentProgrammeChart() {
   }
 
   const totalCompletions = completedCourses.reduce((sum, course) => sum + course.volunteers.length, 0);
-  const uniqueVolunteers = new Set(completedCourses.flatMap((course) => course.volunteers.map((name) => name.trim().toLowerCase()))).size;
+  const uniqueVolunteers = new Set(completedCourses.flatMap((course) => course.volunteers.map((volunteer) => volunteer.recordId))).size;
 
   return (
     <main className="vsi-partners-workspace vsi-pdp-workspace">
@@ -87,8 +87,8 @@ export default async function ProfessionalDevelopmentProgrammeChart() {
                     <table className="vsi-partners-table vsi-pdp-volunteer-table">
                       <thead><tr><th scope="col">No.</th><th scope="col">Volunteer name</th></tr></thead>
                       <tbody>
-                        {course.volunteers.length ? course.volunteers.map((name, index) => (
-                          <tr key={`${course.code}-${index}-${name}`}><td data-label="No.">{index + 1}</td><td data-label="Volunteer name">{name}</td></tr>
+                        {course.volunteers.length ? course.volunteers.map((volunteer, index) => (
+                          <tr key={`${course.code}-${volunteer.recordId}`}><td data-label="No.">{index + 1}</td><td data-label="Volunteer name">{volunteer.name}</td></tr>
                         )) : <tr><td colSpan={2} className="vsi-pdp-empty">No verified completions recorded yet.</td></tr>}
                       </tbody>
                     </table>
@@ -107,8 +107,8 @@ export default async function ProfessionalDevelopmentProgrammeChart() {
                     <table className="vsi-partners-table vsi-pdp-volunteer-table">
                       <thead><tr><th scope="col">No.</th><th scope="col">Volunteer name</th></tr></thead>
                       <tbody>
-                        {course.volunteers.length ? course.volunteers.map((name, index) => (
-                          <tr key={`${course.code}-${index}-${name}`}><td data-label="No.">{index + 1}</td><td data-label="Volunteer name">{name}</td></tr>
+                        {course.volunteers.length ? course.volunteers.map((volunteer, index) => (
+                          <tr key={`${course.code}-${volunteer.recordId}`}><td data-label="No.">{index + 1}</td><td data-label="Volunteer name">{volunteer.name}</td></tr>
                         )) : <tr><td colSpan={2} className="vsi-pdp-empty">No verified completions recorded yet.</td></tr>}
                       </tbody>
                     </table>
