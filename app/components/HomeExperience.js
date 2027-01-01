@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import ConnectingDots from "./ConnectingDots";
 
 const socialLinks = [
   ["Facebook", "https://web.facebook.com/vsizambia", "/icons/facebook.svg"],
@@ -42,6 +43,7 @@ export default function HomeExperience() {
         <Image src="/images/Landing page background image.jpg" alt="" fill priority sizes="100vw" quality={82} style={{objectFit:"cover"}}/>
       </div>
       <div className="vsi-home-hero-shade"/>
+      <ConnectingDots />
       <nav className="vsi-home-side-nav" aria-label="Explore VSI">
         {nav.map((item) => <button key={item.label} type="button" style={{backgroundColor:item.color}} onMouseEnter={() => hoverItem(item)} onClick={() => clickItem(item)} aria-haspopup="dialog" aria-expanded={active?.label === item.label}>{item.label}</button>)}<a className="vsi-home-quick-link vsi-home-quick-join" href="/volunteer">JOIN US</a><a className="vsi-home-quick-link vsi-home-quick-calendar" href="/calendar/2027">ACTIVITY CALENDAR</a>
       </nav>
