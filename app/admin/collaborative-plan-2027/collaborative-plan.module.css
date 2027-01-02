@@ -1,0 +1,19 @@
+
+.quarterGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.quarterActivities{display:grid;gap:0}
+.activityCard{padding:15px 16px;border-bottom:1px solid #eee9df;background:#fff}
+.activityCard:last-child{border-bottom:0}
+.activityMeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.activityMeta small{color:#9aa8b5;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.activityCard h3{margin:0;color:#123d5c;font-size:14px;line-height:1.45}
+.activityCard p{margin:8px 0 0;color:#718292;font-size:11px;line-height:1.5}
+.activityCard p strong{color:#526779}
+.dec,.fic,.who,.joint{display:inline-flex;padding:5px 8px;border-radius:6px;font-size:10px;font-weight:900;letter-spacing:.03em}
+.dec{background:#eaf1f7;color:#174b70}
+.fic{background:#f4edda;color:#80652d}
+.who{background:#e8f3ee;color:#28704e}
+.joint{background:#eeeaf6;color:#654a8b}
+.targetNote{margin:14px 0 0;color:#718292;font-size:11px;line-height:1.6}
+.planFooter{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 2px}
+.planFooter a{color:#8b7138;font-size:12px;font-weight:850;text-decoration:none}
+@media(max-width:760px){.quarterGrid{grid-template-columns:1fr}}
