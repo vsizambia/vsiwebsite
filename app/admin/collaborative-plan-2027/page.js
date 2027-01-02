@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../../components/SiteChrome";
 import base from "../volunteers/admin.module.css";
-import styles from "../work-plan-2027/work-plan.module.css";
+import plan from "../work-plan-2027/work-plan.module.css";
+import styles from "./collaborative-plan.module.css";
 
 const quarters = [
   {
@@ -69,24 +70,24 @@ export default function CollaborativePlan2027() {
           <div><h1>2027 Collaborative Activities</h1><p>Quarterly implementation plan with DEC, FIC and WHO Zambia</p></div>
           <div className={base.heroOrb}>27</div>
         </section>
-        <div className={styles.workspace}>
-          <div className={styles.stats}>
-            <div className={styles.stat}><small>ANNUAL ACTIVITIES</small><strong>14</strong><span>Across four quarters</span></div>
-            <div className={styles.stat}><small>INSTITUTIONAL PARTNERS</small><strong>3</strong><span>DEC · FIC · WHO Zambia</span></div>
-            <div className={styles.stat}><small>JOINT ACTIVITIES</small><strong>2</strong><span>Three-agency initiatives</span></div>
-            <div className={styles.stat}><small>PEOPLE REACHED</small><strong>1,200</strong><span>Proposed annual target</span></div>
+        <div className={plan.workspace}>
+          <div className={plan.stats}>
+            <div className={plan.stat}><small>ANNUAL ACTIVITIES</small><strong>14</strong><span>Across four quarters</span></div>
+            <div className={plan.stat}><small>INSTITUTIONAL PARTNERS</small><strong>3</strong><span>DEC · FIC · WHO Zambia</span></div>
+            <div className={plan.stat}><small>JOINT ACTIVITIES</small><strong>2</strong><span>Three-agency initiatives</span></div>
+            <div className={plan.stat}><small>PEOPLE REACHED</small><strong>1,200</strong><span>Proposed annual target</span></div>
           </div>
 
-          <section className={styles.panel}>
-            <div className={styles.panelHead}>
+          <section className={plan.panel}>
+            <div className={plan.panelHead}>
               <div><h2>Quarterly implementation schedule</h2><p>Proposed activities and intended participant groups for January–December 2027.</p></div>
-              <span className={styles.status}>14 proposed activities</span>
+              <span className={plan.status}>14 proposed activities</span>
             </div>
-            <div className={styles.panelBody}>
-              <div className={styles.note}>Q1 also includes partnership meetings, confirmation of technical focal persons, approval of education materials and selection of implementation locations. These preparatory tasks are not counted as additional activities.</div>
+            <div className={plan.panelBody}>
+              <div className={plan.note}>Q1 also includes partnership meetings, confirmation of technical focal persons, approval of education materials and selection of implementation locations. These preparatory tasks are not counted as additional activities.</div>
               <div className={styles.quarterGrid}>
-                {quarters.map((quarter) => <section className={styles.group} key={quarter.id}>
-                  <div className={styles.groupHead}>
+                {quarters.map((quarter) => <section className={plan.group} key={quarter.id}>
+                  <div className={plan.groupHead}>
                     <strong>{quarter.id} · {quarter.period}</strong>
                     <span>{quarter.theme} · {quarter.activities.length} activities</span>
                   </div>
@@ -102,11 +103,11 @@ export default function CollaborativePlan2027() {
             </div>
           </section>
 
-          <section className={styles.panel}>
-            <div className={styles.panelHead}><div><h2>2027 performance targets</h2><p>Consolidated institutional and programme-level targets.</p></div></div>
-            <div className={styles.panelBody}>
-              <div className={styles.tableWrap}>
-                <table className={styles.table}>
+          <section className={plan.panel}>
+            <div className={plan.panelHead}><div><h2>2027 performance targets</h2><p>Consolidated institutional and programme-level targets.</p></div></div>
+            <div className={plan.panelBody}>
+              <div className={plan.tableWrap}>
+                <table className={plan.table}>
                   <thead><tr><th>Performance indicator</th><th>Annual target</th></tr></thead>
                   <tbody>{targets.map(([label, value]) => <tr key={label}><td>{label}</td><td><strong>{value}</strong></td></tr>)}</tbody>
                 </table>
